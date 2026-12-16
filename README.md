@@ -25,6 +25,7 @@
 - [Booking Lifecycle & Anti-Spoiler Guardrails](#booking-lifecycle--anti-spoiler-guardrails)
 - [Data Model](#data-model)
 - [Tech Stack](#tech-stack)
+- [Running Locally (All Services)](#running-locally-all-services)
 - [Unit Economics & RevPASH Impact](#unit-economics--revpash-impact)
 - [Demo Mode & MCP Trace Drawer](#demo-mode--mcp-trace-drawer)
 - [6-Day Hackathon Execution Plan](#6-day-hackathon-execution-plan)
@@ -319,6 +320,58 @@ erDiagram
 [![Google Gemini](https://img.shields.io/badge/Gemini_2.5_Flash-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 [![Swiggy Dineout MCP](https://img.shields.io/badge/Swiggy_Dineout_MCP-FC8019?style=for-the-badge&logo=swiggy&logoColor=white)](#live-swiggy-mcp-agent-pipeline)
 [![Swiggy Scenes MCP](https://img.shields.io/badge/Swiggy_Scenes_MCP-7C3AED?style=for-the-badge&logo=swiggy&logoColor=white)](#live-swiggy-mcp-agent-pipeline)
+
+---
+
+## Running Locally (All Services)
+
+### Prerequisites
+- **Node.js** `>= 20.x` and `npm`
+- **Python** `>= 3.11` and [`uv`](https://docs.astral.sh/uv/)
+- A **Supabase** project (with Data API enabled)
+- A **Google Gemini API Key** (`gemini-2.5-flash`)
+
+### 1. Database Setup (`supabase/`)
+1. Open your Supabase project's **SQL Editor**.
+2. Paste and run [`supabase/schema.sql`](./supabase/schema.sql) to create all 5 tables, triggers, RLS policies, RPCs, and Realtime publications.
+3. From **Project Settings -> API Keys / JWT Keys**, copy your Project URL, Anon/Publishable Key, Service Role/Secret Key, and JWT Secret.
+
+### 2. Backend Service (`backend/` — FastAPI + `uv`)
+```bash
+cd backend
+cp .env.example .env   # Fill SUPABASE_*, GEMINI_API_KEY, and vault secrets
+uv sync
+uv run uvicorn main:app --reload --port 8000
+```
+
+Verify API + Supabase connectivity:
+```bash
+curl -s http://localhost:8000/health
+```
+
+### 3. Frontend Dashboard (`dashboard/` — Next.js)
+Open a second terminal:
+```bash
+cd dashboard
+cp .env.example .env.local   # Fill NEXT_PUBLIC_SUPABASE_* and NEXT_PUBLIC_API_BASE_URL
+npm install
+npm run dev -- --port 3000
+```
+
+Open `http://localhost:3000` in your browser.
+
+### 4. Running Tests (`pytest` & Playwright `e2e/`)
+Backend unit & integration tests:
+```bash
+cd backend
+uv run pytest -v
+```
+
+End-to-end Playwright suite (with both backend on `:8000` and dashboard on `:3000` running):
+```bash
+cd e2e
+npx playwright test --workers=1
+```
 
 ---
 
