@@ -1,0 +1,18 @@
+{
+  "name": "mysterytable-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright end-to-end test suite for Swiggy MysteryTable (Phases 0-9)",
+  "scripts": {
+    "test": "playwright test --workers=1",
+    "test:phase0": "playwright test tests/phase0_health.spec.ts",
+    "test:headed": "playwright test --headed --workers=1",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^22.0.0",
+    "dotenv": "^16.4.7",
+    "typescript": "^5.7.0"
+  }
+}
