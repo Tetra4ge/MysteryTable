@@ -29,7 +29,6 @@ EXPECTED_TOOLS: dict[str, tuple[str, ...]] = {
     "swiggy-dineout": (
         "search_restaurants_dineout",
         "get_available_slots",
-        "get_restaurant_offers",
     ),
     "swiggy-scenes": ("discover_events",),
 }
@@ -256,24 +255,33 @@ async def capture_campus_snapshots(
             venue_ids = _extract_restaurant_ids(search_payload, limit=5)
 
             slots_by_venue: dict[str, Any] = {}
-            offers_by_venue: dict[str, Any] = {}
+            details_by_venue: dict[str, Any] = {}
 
             slots_tool = tool_map.get("get_available_slots")
-            offers_tool = tool_map.get("get_restaurant_offers")
+            details_tool = tool_map.get("get_restaurant_details")
 
             for vid in venue_ids:
                 if slots_tool is not None:
                     slot_args = _map_args_from_schema(
                         slots_tool,
-                        {"restaurant_id": vid, "date": target_date, "party_size": party_size},
+                        {
+                            "restaurant_id": vid,
+                            "lat": lat,
+                            "lng": lng,
+                            "date": target_date,
+                            "party_size": party_size,
+                        },
                     )
                     slots_by_venue[vid] = extract_tool_payload(
                         await dineout_session.call_tool("get_available_slots", slot_args)
                     )
-                if offers_tool is not None:
-                    offer_args = _map_args_from_schema(offers_tool, {"restaurant_id": vid})
-                    offers_by_venue[vid] = extract_tool_payload(
-                        await dineout_session.call_tool("get_restaurant_offers", offer_args)
+                if details_tool is not None:
+                    detail_args = _map_args_from_schema(
+                        details_tool,
+                        {"restaurant_id": vid, "lat": lat, "lng": lng},
+                    )
+                    details_by_venue[vid] = extract_tool_payload(
+                        await dineout_session.call_tool("get_restaurant_details", detail_args)
                     )
 
             dineout_path = SNAPSHOTS_DIR / f"dineout_{campus_id.replace('-', '_')}.json"
@@ -286,7 +294,7 @@ async def capture_campus_snapshots(
                         "coordinates": {"lat": lat, "lng": lng, "radius_km": radius_km},
                         "search_restaurants_dineout": search_payload,
                         "slots_by_venue": slots_by_venue,
-                        "offers_by_venue": offers_by_venue,
+                        "details_by_venue": details_by_venue,
                     },
                     indent=2,
                 )

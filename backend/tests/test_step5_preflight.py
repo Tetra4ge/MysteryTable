@@ -75,11 +75,6 @@ async def test_probe_mcp_server_connected_with_mock_session() -> None:
                     description="Get slots",
                     input_schema={"type": "object"},
                 ),
-                SimpleNamespace(
-                    name="get_restaurant_offers",
-                    description="Get offers",
-                    input_schema={"type": "object"},
-                ),
             ]
         )
     )
@@ -100,7 +95,7 @@ async def test_probe_mcp_server_connected_with_mock_session() -> None:
         )
 
     assert report["status"] == "connected"
-    assert report["tool_count"] == 3
+    assert report["tool_count"] == 2
     assert report["missing_expected_tools"] == []
 
 
