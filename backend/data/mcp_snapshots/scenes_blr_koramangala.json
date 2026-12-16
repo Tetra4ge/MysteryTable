@@ -1,0 +1,48 @@
+{
+  "source": "seed_snapshot",
+  "campus_id": "blr-koramangala",
+  "captured_at": "2026-12-16T18:55:00+05:30",
+  "coordinates": {
+    "lat": 12.9352,
+    "lng": 77.6245,
+    "radius_km": 5.0
+  },
+  "discover_events": [
+    {
+      "event_id": "scn_krm_201",
+      "title": "Indie Acoustic Sunset Open-Mic",
+      "category": "Open Mic",
+      "venue_name": "Atta Galatta Rooftop",
+      "address": "17th Cross, Indiranagar / Koramangala Border, Bengaluru",
+      "lat": 12.9372,
+      "lng": 77.6285,
+      "start_time_display": "6:30 PM",
+      "price_inr": 149,
+      "booking_url": "https://www.swiggy.com/scenes"
+    },
+    {
+      "event_id": "scn_krm_202",
+      "title": "Campus Comedy Underground Showcase",
+      "category": "Comedy Gig",
+      "venue_name": "The Loft Studio Koramangala",
+      "address": "60 Feet Road, Koramangala 5th Block, Bengaluru",
+      "lat": 12.9331,
+      "lng": 77.6209,
+      "start_time_display": "7:15 PM",
+      "price_inr": 199,
+      "booking_url": "https://www.swiggy.com/scenes"
+    },
+    {
+      "event_id": "scn_krm_203",
+      "title": "Vinyl & Indie Film Terrace Screening",
+      "category": "Screening",
+      "venue_name": "Courtyard Collective",
+      "address": "1st Main, Koramangala 3rd Block, Bengaluru",
+      "lat": 12.9295,
+      "lng": 77.6275,
+      "start_time_display": "7:30 PM",
+      "price_inr": 179,
+      "booking_url": "https://www.swiggy.com/scenes"
+    }
+  ]
+}

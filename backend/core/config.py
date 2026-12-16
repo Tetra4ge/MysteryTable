@@ -18,25 +18,28 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    # Note: pydantic-settings automatically loads backend/.env and OS environment
+    # variables, overriding the fallback defaults below at runtime.
+
     # Server & CORS
     APP_ENV: str = "development"
     API_HOST: str = "0.0.0.0"
     API_PORT: int = 8000
     CORS_ORIGINS: str = "http://localhost:3000"
 
-    # Supabase
+    # Supabase (loaded from backend/.env)
     SUPABASE_URL: str = ""
     SUPABASE_SERVICE_ROLE_KEY: str = ""
     SUPABASE_JWT_SECRET: str = ""
 
-    # AI Orchestration (Gemini 2.5 Flash)
+    # AI Orchestration (loaded from backend/.env)
     GEMINI_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-2.5-flash"
 
-    # Swiggy MCP Servers
+    # Swiggy MCP Servers (loaded from backend/.env; no hardcoded endpoints)
     SWIGGY_MCP_TRANSPORT: str = "streamable_http"
-    SWIGGY_DINEOUT_MCP_URL: str = "https://mcp.swiggy.com/dineout"
-    SWIGGY_SCENES_MCP_URL: str = "https://mcp.swiggy.com/scenes"
+    SWIGGY_DINEOUT_MCP_URL: str = ""
+    SWIGGY_SCENES_MCP_URL: str = ""
     SWIGGY_MCP_AUTH_TOKEN: str = ""
     ENABLE_MCP_REPLAY_FALLBACK: bool = True
 

@@ -1,0 +1,100 @@
+{
+  "source": "seed_snapshot",
+  "campus_id": "blr-koramangala",
+  "captured_at": "2026-12-16T18:55:00+05:30",
+  "coordinates": {
+    "lat": 12.9352,
+    "lng": 77.6245,
+    "radius_km": 5.0
+  },
+  "search_restaurants_dineout": [
+    {
+      "venue_id": "dine_krm_101",
+      "name": "Third Wave Coffee Roasters",
+      "rating": 4.4,
+      "distance_km": 1.4,
+      "address": "80 Feet Road, Koramangala 4th Block, Bengaluru",
+      "locality": "Koramangala 4th Block",
+      "lat": 12.9341,
+      "lng": 77.6292,
+      "cuisines": ["Cafe", "Continental", "Cold Brews"],
+      "vibe_tags": ["Chill Aesthetic Cafe"],
+      "avg_cost_for_two_inr": 750
+    },
+    {
+      "venue_id": "dine_krm_102",
+      "name": "Biergarten & Boardroom Cafe",
+      "rating": 4.5,
+      "distance_km": 2.3,
+      "address": "17th Main Road, Koramangala 6th Block, Bengaluru",
+      "locality": "Koramangala 6th Block",
+      "lat": 12.9389,
+      "lng": 77.6211,
+      "cuisines": ["Cafe", "Peri-Peri Grill", "Mocktails"],
+      "vibe_tags": ["Boardgame & Coffee Spot", "Chill Aesthetic Cafe"],
+      "avg_cost_for_two_inr": 900
+    },
+    {
+      "venue_id": "dine_krm_103",
+      "name": "The Terrace Deck Kitchen",
+      "rating": 4.3,
+      "distance_km": 2.9,
+      "address": "100 Feet Road, Koramangala 1st Block, Bengaluru",
+      "locality": "Koramangala 1st Block",
+      "lat": 12.9278,
+      "lng": 77.6329,
+      "cuisines": ["Mediterranean", "Sliders", "Shakes"],
+      "vibe_tags": ["Rooftop Hangout"],
+      "avg_cost_for_two_inr": 1000
+    },
+    {
+      "venue_id": "dine_krm_104",
+      "name": "Dialogues Cafe & Games",
+      "rating": 4.6,
+      "distance_km": 1.8,
+      "address": "4th Cross, Koramangala 4th Block, Bengaluru",
+      "locality": "Koramangala 4th Block",
+      "lat": 12.9367,
+      "lng": 77.6258,
+      "cuisines": ["Sandwich Platters", "Waffles", "Iced Teas"],
+      "vibe_tags": ["Boardgame & Coffee Spot", "Chill Aesthetic Cafe"],
+      "avg_cost_for_two_inr": 650
+    }
+  ],
+  "slots_by_venue": {
+    "dine_krm_101": [
+      { "slot_time": "15:30", "display_time": "3:30 PM", "available_seats": 14, "is_off_peak": true },
+      { "slot_time": "16:00", "display_time": "4:00 PM", "available_seats": 16, "is_off_peak": true },
+      { "slot_time": "16:30", "display_time": "4:30 PM", "available_seats": 12, "is_off_peak": true }
+    ],
+    "dine_krm_102": [
+      { "slot_time": "15:30", "display_time": "3:30 PM", "available_seats": 18, "is_off_peak": true },
+      { "slot_time": "16:00", "display_time": "4:00 PM", "available_seats": 20, "is_off_peak": true },
+      { "slot_time": "17:00", "display_time": "5:00 PM", "available_seats": 12, "is_off_peak": true }
+    ],
+    "dine_krm_103": [
+      { "slot_time": "16:00", "display_time": "4:00 PM", "available_seats": 12, "is_off_peak": true },
+      { "slot_time": "16:30", "display_time": "4:30 PM", "available_seats": 14, "is_off_peak": true },
+      { "slot_time": "17:30", "display_time": "5:30 PM", "available_seats": 10, "is_off_peak": true }
+    ],
+    "dine_krm_104": [
+      { "slot_time": "15:00", "display_time": "3:00 PM", "available_seats": 16, "is_off_peak": true },
+      { "slot_time": "16:00", "display_time": "4:00 PM", "available_seats": 14, "is_off_peak": true },
+      { "slot_time": "16:30", "display_time": "4:30 PM", "available_seats": 10, "is_off_peak": true }
+    ]
+  },
+  "offers_by_venue": {
+    "dine_krm_101": [
+      { "offer_id": "off_101_a", "title": "Flat 40% off Afternoon Table Bill", "discount_pct": 40, "min_bill_inr": 500 }
+    ],
+    "dine_krm_102": [
+      { "offer_id": "off_102_a", "title": "Flat 45% off Happy Hour Combos", "discount_pct": 45, "min_bill_inr": 600 }
+    ],
+    "dine_krm_103": [
+      { "offer_id": "off_103_a", "title": "Flat 35% off Weekday Sunset Seating", "discount_pct": 35, "min_bill_inr": 700 }
+    ],
+    "dine_krm_104": [
+      { "offer_id": "off_104_a", "title": "Flat 50% off Student Afternoon Slots", "discount_pct": 50, "min_bill_inr": 400 }
+    ]
+  }
+}

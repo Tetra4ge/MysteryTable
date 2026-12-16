@@ -515,3 +515,23 @@ begin
   end if;
 end;
 $$;
+
+-- ----------------------------------------------------------------------------
+-- 8. Explicit Schema & Table Privileges (Required when auto-grants are off)
+-- ----------------------------------------------------------------------------
+
+grant usage on schema public to anon, authenticated, service_role;
+
+-- Service role (FastAPI backend): full privileges across all tables/sequences
+grant all privileges on all tables in schema public to service_role;
+grant all privileges on all sequences in schema public to service_role;
+grant all privileges on all routines in schema public to service_role;
+
+-- Authenticated students: least-privilege table grants (enforced by RLS)
+grant select, update on public.student_profiles to authenticated;
+grant select on public.squad_rooms to authenticated;
+grant select, update on public.squad_members to authenticated;
+
+-- Zero table grants on sealed tables for browser roles
+revoke all on public.mystery_matches from anon, authenticated;
+revoke all on public.mcp_trace_logs from anon, authenticated;
