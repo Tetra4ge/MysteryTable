@@ -1,0 +1,124 @@
+import { getSupabaseBrowserClient, isSupabaseBrowserConfigured } from "@/lib/supabaseClient";
+import type { HealthResponse } from "@/types/squad";
+
+const API_BASE_URL = (
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000"
+).replace(/\/$/, "");
+
+export class ApiError extends Error {
+  status: number;
+  code: string;
+
+  constructor(message: string, status: number, code = "API_ERROR") {
+    super(message);
+    this.name = "ApiError";
+    this.status = status;
+    this.code = code;
+  }
+}
+
+async function resolveAccessToken(): Promise<string | null> {
+  if (typeof window === "undefined" || !isSupabaseBrowserConfigured()) {
+    return null;
+  }
+  try {
+    const supabase = getSupabaseBrowserClient();
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    return session?.access_token ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function apiFetch<T>(
+  path: string,
+  options: RequestInit & { requireAuth?: boolean; timeoutMs?: number } = {}
+): Promise<T> {
+  const { requireAuth = false, timeoutMs = 8000, headers, ...rest } = options;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const requestHeaders = new Headers(headers);
+    if (!requestHeaders.has("Content-Type") && rest.body) {
+      requestHeaders.set("Content-Type", "application/json");
+    }
+
+    if (requireAuth) {
+      const token = await resolveAccessToken();
+      if (!token) {
+        throw new ApiError("Authentication required.", 401, "UNAUTHENTICATED");
+      }
+      requestHeaders.set("Authorization", `Bearer ${token}`);
+    }
+
+    const response = await fetch(`${API_BASE_URL}${path}`, {
+      ...rest,
+      headers: requestHeaders,
+      cache: "no-store",
+      signal: controller.signal,
+    });
+
+    const contentType = response.headers.get("content-type") ?? "";
+    const payload = contentType.includes("application/json")
+      ? await response.json()
+      : null;
+
+    if (!response.ok) {
+      const errCode = payload?.error?.code ?? "HTTP_ERROR";
+      const errMessage =
+        payload?.error?.message ?? `Request failed with HTTP ${response.status}`;
+      throw new ApiError(errMessage, response.status, errCode);
+    }
+
+    return payload as T;
+  } catch (err) {
+    if (err instanceof ApiError) {
+      throw err;
+    }
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw new ApiError("Backend request timed out.", 504, "REQUEST_TIMEOUT");
+    }
+    throw new ApiError(
+      err instanceof Error ? err.message : "Failed to reach backend API.",
+      503,
+      "NETWORK_ERROR"
+    );
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function fetchHealth(): Promise<HealthResponse> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/health`, {
+      cache: "no-store",
+      signal: controller.signal,
+    });
+
+    const body = (await response.json()) as HealthResponse;
+    if (!response.ok && body?.checks) {
+      return body;
+    }
+    if (!response.ok) {
+      throw new ApiError(`Health check returned HTTP ${response.status}`, response.status);
+    }
+    return body;
+  } catch (err) {
+    if (err instanceof ApiError) {
+      throw err;
+    }
+    throw new ApiError(
+      err instanceof Error ? err.message : "FastAPI backend unreachable.",
+      503,
+      "BACKEND_UNREACHABLE"
+    );
+  } finally {
+    clearTimeout(timer);
+  }
+}
