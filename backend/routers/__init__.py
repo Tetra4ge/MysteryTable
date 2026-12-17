@@ -1,5 +1,5 @@
 """FastAPI route modules."""
 
-from routers import health
+from routers import auth, health, squads
 
-__all__ = ["health"]
+__all__ = ["auth", "health", "squads"]

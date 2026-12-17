@@ -14,6 +14,7 @@ from mcp_client import SwiggyMcpConnector
 from mcp_client.preflight import validate_snapshots
 from routers.auth import router as auth_router
 from routers.health import router as health_router
+from routers.squads import router as squads_router
 
 logging.basicConfig(
     level=logging.INFO,
@@ -85,6 +86,7 @@ app.add_middleware(
 
 app.include_router(health_router)
 app.include_router(auth_router)
+app.include_router(squads_router)
 
 
 @app.exception_handler(HTTPException)
