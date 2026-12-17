@@ -30,7 +30,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const [studentProfile, setStudentProfile] = useState<StudentProfile | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(() => isSupabaseBrowserConfigured());
   const [profileError, setProfileError] = useState<string | null>(null);
 
   const hydrateProfile = useCallback(async (activeUser: User | null) => {
@@ -65,7 +65,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!isSupabaseBrowserConfigured()) {
-      setLoading(false);
       return;
     }
 

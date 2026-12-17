@@ -166,8 +166,8 @@ def _fetch_or_provision_profile(claims: dict[str, Any]) -> StudentProfileOut:
         .execute()
     )
 
-    if res.data:
-        return StudentProfileOut(**res.data[0])
+    if res.data and isinstance(res.data[0], dict):
+        return StudentProfileOut.model_validate(res.data[0])
 
     user_meta = claims.get("user_metadata") or {}
     campus_id = resolve_campus_hub(user_meta.get("campus_id")).campus_id if isinstance(user_meta, dict) else DEFAULT_CAMPUS_ID
@@ -196,8 +196,8 @@ def _fetch_or_provision_profile(claims: dict[str, Any]) -> StudentProfileOut:
         )
         .execute()
     )
-    if inserted.data:
-        return StudentProfileOut(**inserted.data[0])
+    if inserted.data and isinstance(inserted.data[0], dict):
+        return StudentProfileOut.model_validate(inserted.data[0])
 
     return StudentProfileOut(
         id=user_id,

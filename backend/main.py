@@ -10,6 +10,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from core.config import settings
+from mcp_client import SwiggyMcpConnector
+from mcp_client.preflight import validate_snapshots
 from routers.auth import router as auth_router
 from routers.health import router as health_router
 
@@ -39,11 +41,15 @@ def _mask_url(raw_url: str) -> str:
 
 
 @asynccontextmanager
-async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    """Log masked startup configuration and manage app lifecycle."""
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """Initialize MCP connector, log masked startup configuration, and manage shutdown."""
+    connector = SwiggyMcpConnector(settings=settings)
+    app.state.swiggy_mcp = connector
+    snapshot_summary = validate_snapshots()
+
     logger.info(
         "Starting Swiggy MysteryTable API | env=%s | cors=%s | supabase=%s (configured=%s) | "
-        "mcp_transport=%s | dineout_mcp=%s | scenes_mcp=%s | gemini_model=%s (configured=%s) | demo_controls=%s",
+        "mcp_transport=%s | dineout_mcp=%s | scenes_mcp=%s | mcp_snapshots=%s | gemini_model=%s (configured=%s) | demo_controls=%s",
         settings.APP_ENV,
         settings.cors_origins_list,
         _mask_url(settings.SUPABASE_URL),
@@ -51,12 +57,16 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         settings.SWIGGY_MCP_TRANSPORT,
         _mask_url(settings.SWIGGY_DINEOUT_MCP_URL),
         _mask_url(settings.SWIGGY_SCENES_MCP_URL),
+        snapshot_summary.get("count", 0),
         settings.GEMINI_MODEL,
         settings.is_gemini_configured,
         settings.ENABLE_DEMO_CONTROLS,
     )
-    yield
-    logger.info("Shutting down Swiggy MysteryTable API")
+    try:
+        yield
+    finally:
+        await connector.close()
+        logger.info("Shutting down Swiggy MysteryTable API")
 
 
 app = FastAPI(
