@@ -17,14 +17,19 @@ export default function SquadRoomPage() {
 
   const {
     room,
+    mysteryMatch,
     vibeCounts,
     loading: roomLoading,
     needsJoin,
     error,
     mutating,
+    matchLoading,
+    matchError,
+    matchSuggestions,
     joinCurrentRoom,
     updateDietaryPref,
     updateVibeVote,
+    triggerMatch,
   } = useSquadRealtime(roomCode, studentProfile);
 
   const [joinDietary, setJoinDietary] = useState<DietaryPref>("VEG");
@@ -125,6 +130,11 @@ export default function SquadRoomPage() {
           currentUserId={studentProfile.id}
           onChangeDietary={(pref) => void updateDietaryPref(pref)}
           onChangeVibe={(vibe) => void updateVibeVote(vibe)}
+          onTriggerMatch={() => void triggerMatch()}
+          matching={matchLoading}
+          matchError={matchError}
+          matchSuggestions={matchSuggestions}
+          mysteryMatch={mysteryMatch}
         />
       ) : null}
     </div>
