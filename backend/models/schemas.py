@@ -186,3 +186,6 @@ class SquadStateOut(BaseModel):
     mystery_match: MaskedMatchView | None = None
     revealed_pass: dict[str, Any] | None = None
     server_time: str
+
+
+MatchTriggerResponse = SquadStateOut

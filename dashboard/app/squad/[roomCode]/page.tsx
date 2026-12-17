@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { AlertCircle, ArrowLeft, Flame, Leaf, Users } from "lucide-react";
@@ -10,7 +10,16 @@ import { LoadingPulse } from "@/components/ui/LoadingPulse";
 import { useSquadRealtime } from "@/hooks/useSquadRealtime";
 import type { DietaryPref } from "@/types/squad";
 
-export default function SquadRoomPage() {
+function SquadRoomSkeleton() {
+  return (
+    <div className="space-y-4">
+      <LoadingPulse className="h-28 w-full rounded-2xl" />
+      <LoadingPulse className="h-64 w-full rounded-2xl" />
+    </div>
+  );
+}
+
+function SquadRoomContent() {
   const params = useParams<{ roomCode: string }>();
   const roomCode = (params?.roomCode ?? "").toUpperCase();
   const { studentProfile, loading: authLoading } = useAuth();
@@ -35,12 +44,7 @@ export default function SquadRoomPage() {
   const [joinDietary, setJoinDietary] = useState<DietaryPref>("VEG");
 
   if (authLoading || roomLoading) {
-    return (
-      <div className="space-y-4">
-        <LoadingPulse className="h-28 w-full rounded-2xl" />
-        <LoadingPulse className="h-64 w-full rounded-2xl" />
-      </div>
-    );
+    return <SquadRoomSkeleton />;
   }
 
   return (
@@ -138,5 +142,13 @@ export default function SquadRoomPage() {
         />
       ) : null}
     </div>
+  );
+}
+
+export default function SquadRoomPage() {
+  return (
+    <Suspense fallback={<SquadRoomSkeleton />}>
+      <SquadRoomContent />
+    </Suspense>
   );
 }

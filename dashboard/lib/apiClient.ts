@@ -154,3 +154,5 @@ export async function triggerYieldMatch(roomCode: string): Promise<SquadStateOut
     timeoutMs: 25000,
   });
 }
+
+export const matchMysteryTable = triggerYieldMatch;
