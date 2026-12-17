@@ -51,11 +51,26 @@ class Settings(BaseSettings):
     ENABLE_DEMO_CONTROLS: bool = True
     ENABLE_DEMO_STUDENT_BYPASS: bool = True
 
+    # Campus Gate Allowlist
+    ALLOWED_CAMPUS_DOMAINS: str = (
+        "campus.ac.in,bits-pilani.ac.in,iiitb.ac.in,christuniversity.in"
+    )
+
     @computed_field
     @property
     def cors_origins_list(self) -> list[str]:
         """Parse comma-separated CORS_ORIGINS into a clean origin list."""
         return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+
+    @computed_field
+    @property
+    def allowed_campus_domains_list(self) -> list[str]:
+        """Parse comma-separated ALLOWED_CAMPUS_DOMAINS into lowercase domain names."""
+        return [
+            domain.strip().lower()
+            for domain in self.ALLOWED_CAMPUS_DOMAINS.split(",")
+            if domain.strip()
+        ]
 
     @property
     def is_supabase_configured(self) -> bool:
