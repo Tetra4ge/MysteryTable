@@ -128,8 +128,6 @@ class SwiggyMcpConnector:
             slots_map = snapshot.get("slots_by_venue")
             if isinstance(slots_map, dict):
                 entry = slots_map.get(venue_id)
-                if entry is None and slots_map:
-                    entry = next(iter(slots_map.values()))
                 if isinstance(entry, dict):
                     return entry
                 if isinstance(entry, list):
@@ -140,8 +138,6 @@ class SwiggyMcpConnector:
             details_map = snapshot.get("details_by_venue")
             if isinstance(details_map, dict):
                 entry = details_map.get(venue_id)
-                if entry is None and details_map:
-                    entry = next(iter(details_map.values()))
                 if isinstance(entry, dict):
                     return entry
             return {"restaurantId": venue_id, "offers": []}
