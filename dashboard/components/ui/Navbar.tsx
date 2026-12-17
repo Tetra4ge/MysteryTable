@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { UtensilsCrossed } from "lucide-react";
+import { GraduationCap, LogOut, Sparkles, UtensilsCrossed } from "lucide-react";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { fetchHealth } from "@/lib/apiClient";
+import { getCampusHub } from "@/lib/campus";
 import { StatusBadge, type BadgeVariant } from "@/components/ui/StatusBadge";
 import type { HealthResponse } from "@/types/squad";
 
@@ -14,6 +16,7 @@ type HealthState =
   | { kind: "offline"; message: string };
 
 export function Navbar() {
+  const { user, studentProfile, loading: authLoading, signOut } = useAuth();
   const [health, setHealth] = useState<HealthState>({ kind: "loading" });
 
   const checkNow = useCallback(async (): Promise<HealthState> => {
@@ -101,12 +104,49 @@ export function Navbar() {
             </StatusBadge>
           </button>
 
-          <Link
-            href="/login"
-            className="hidden rounded-lg border border-[#232938] bg-[#141821] px-3 py-1.5 text-xs font-semibold text-zinc-200 transition hover:border-[#FC8019]/60 hover:text-white sm:inline-flex"
-          >
-            Campus Login
-          </Link>
+          {!authLoading && (user || studentProfile) ? (
+            <div className="flex items-center gap-2">
+              <Link
+                href="/lobby"
+                data-testid="verified-student-pill"
+                className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition hover:border-emerald-400/60"
+              >
+                <GraduationCap className="h-3.5 w-3.5 text-emerald-400" />
+                <span className="max-w-[120px] truncate">
+                  {studentProfile?.display_name ??
+                    user?.email?.split("@")[0] ??
+                    "Verified Student"}
+                </span>
+                <span className="hidden text-emerald-400/70 md:inline">•</span>
+                <span className="hidden text-[11px] text-zinc-300 md:inline">
+                  {getCampusHub(studentProfile?.campus_id).name.split("/")[0].trim()}
+                </span>
+                <span className="hidden items-center gap-1 rounded-full bg-[#FC8019]/15 px-2 py-0.5 text-[10px] font-bold text-[#FC8019] sm:inline-flex">
+                  <Sparkles className="h-2.5 w-2.5" />
+                  {studentProfile?.monthly_rerolls_remaining ?? 1} Re-Roll
+                </span>
+              </Link>
+
+              <button
+                type="button"
+                data-testid="sign-out-btn"
+                onClick={() => void signOut()}
+                title="Sign out of MysteryTable"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#232938] bg-[#141821] px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition hover:border-rose-500/50 hover:text-rose-300"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Sign Out</span>
+              </button>
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              data-testid="campus-login-link"
+              className="rounded-lg border border-[#232938] bg-[#141821] px-3 py-1.5 text-xs font-semibold text-zinc-200 transition hover:border-[#FC8019]/60 hover:text-white"
+            >
+              Campus Login
+            </Link>
+          )}
         </div>
       </div>
     </header>
