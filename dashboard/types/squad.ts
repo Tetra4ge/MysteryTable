@@ -175,3 +175,49 @@ export interface AfternoonSlotOption {
   label: string;
   iso: string;
 }
+
+export interface SquadMemberOut {
+  id: string;
+  room_id: string;
+  user_id: string;
+  display_name: string;
+  dietary_pref: DietaryPref;
+  vibe_vote: string | null;
+  payment_status: PaymentStatus;
+  paid_amount_inr: number;
+  paid_at: string | null;
+}
+
+export interface RevealedPass {
+  mystery_token: string;
+  venue: RevealedVenue;
+  veg_count: number;
+  non_veg_count: number;
+  veg_combo_items: string[];
+  non_veg_combo_items: string[];
+  estimated_retail_value_inr: number;
+  paid_per_head_inr: number;
+  qr_signature?: string | null;
+  qr_payload?: string | null;
+  paired_scenes_event?: ScenesEvent | null;
+}
+
+export interface SquadStateOut {
+  room_id: string;
+  room_code: string;
+  host_id: string;
+  status: RoomStatus;
+  campus_id: string;
+  squad_size: number;
+  budget_tier_inr: BudgetTierInr;
+  vibe_tag: VibeTag;
+  leading_vibe: string;
+  slot_time: string;
+  hold_expires_at: string | null;
+  veg_count: number;
+  non_veg_count: number;
+  members: SquadMemberOut[];
+  mystery_match: MysteryClues | null;
+  revealed_pass: RevealedPass | null;
+  server_time: string;
+}

@@ -517,3 +517,6 @@ async def fetch_candidates_slots_and_details(
         )
 
     return enrichments
+
+
+fetch_candidates_slots_and_offers = fetch_candidates_slots_and_details

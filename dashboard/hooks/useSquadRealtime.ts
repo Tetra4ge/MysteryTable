@@ -1,14 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ApiError, fetchSquadState, triggerYieldMatch } from "@/lib/apiClient";
 import { computeSquadTallies, mapLobbyRpcError } from "@/lib/lobbyHelpers";
 import { getSupabaseBrowserClient, isSupabaseBrowserConfigured } from "@/lib/supabaseClient";
 import type {
   DietaryPref,
+  MysteryClues,
   PresenceUser,
   SquadMemberView,
   SquadRoom,
   SquadRoomView,
+  SquadStateOut,
   StudentProfile,
   VibeTag,
 } from "@/types/squad";
@@ -33,16 +36,22 @@ export interface UseSquadRealtimeOptions {
 
 export interface UseSquadRealtimeResult {
   room: SquadRoomView | null;
+  squadState: SquadStateOut | null;
+  mysteryMatch: MysteryClues | null;
   vibeCounts: Record<VibeTag, number>;
   onlineUserIds: Set<string>;
   loading: boolean;
   needsJoin: boolean;
   error: string | null;
   mutating: boolean;
+  matchLoading: boolean;
+  matchError: string | null;
+  matchSuggestions: string[];
   refresh: () => Promise<void>;
   joinCurrentRoom: (dietaryPref: DietaryPref) => Promise<boolean>;
   updateDietaryPref: (dietaryPref: DietaryPref) => Promise<void>;
   updateVibeVote: (vibeVote: VibeTag) => Promise<void>;
+  triggerMatch: () => Promise<SquadStateOut | null>;
 }
 
 function extractDisplayName(row: RawMemberRow): string {
@@ -64,6 +73,7 @@ export function useSquadRealtime(
   const normalizedCode = roomCode.trim().toUpperCase();
   const [rawRoom, setRawRoom] = useState<SquadRoom | null>(null);
   const [rawMembers, setRawMembers] = useState<SquadMemberView[]>([]);
+  const [squadState, setSquadState] = useState<SquadStateOut | null>(null);
   const [onlineUserIds, setOnlineUserIds] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState<boolean>(() =>
     Boolean(normalizedCode && isSupabaseBrowserConfigured())
@@ -71,6 +81,9 @@ export function useSquadRealtime(
   const [needsJoin, setNeedsJoin] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [mutating, setMutating] = useState(false);
+  const [matchLoading, setMatchLoading] = useState(false);
+  const [matchError, setMatchError] = useState<string | null>(null);
+  const [matchSuggestions, setMatchSuggestions] = useState<string[]>([]);
 
   const onMatchReadyRef = useRef(options.onMatchReady);
   const onPassRevealedRef = useRef(options.onPassRevealed);
@@ -138,6 +151,18 @@ export function useSquadRealtime(
       }));
 
       setRawMembers(mapped);
+
+      if (typedRoom.status !== "LOBBY_OPEN") {
+        try {
+          const stateOut = await fetchSquadState(normalizedCode);
+          setSquadState(stateOut);
+        } catch {
+          // Keep lobby state if backend match projection is transiently unreachable
+        }
+      } else {
+        setSquadState(null);
+      }
+
       setError(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load squad room.");
@@ -325,6 +350,33 @@ export function useSquadRealtime(
     [rawRoom, currentUser, hydrateRoom]
   );
 
+  const triggerMatch = useCallback(async (): Promise<SquadStateOut | null> => {
+    if (!normalizedCode) return null;
+    setMatchLoading(true);
+    setMatchError(null);
+    setMatchSuggestions([]);
+    try {
+      const nextState = await triggerYieldMatch(normalizedCode);
+      setSquadState(nextState);
+      setRawRoom((prev) =>
+        prev ? { ...prev, status: nextState.status } : prev
+      );
+      return nextState;
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setMatchError(err.message);
+        setMatchSuggestions(err.suggestions ?? []);
+      } else {
+        setMatchError(
+          err instanceof Error ? err.message : "Failed to run Swiggy AI Yield Match."
+        );
+      }
+      return null;
+    } finally {
+      setMatchLoading(false);
+    }
+  }, [normalizedCode]);
+
   const { room, vibeCounts } = useMemo(() => {
     const emptyCounts: Record<VibeTag, number> = {
       "Chill Aesthetic Cafe": 0,
@@ -362,15 +414,21 @@ export function useSquadRealtime(
 
   return {
     room,
+    squadState,
+    mysteryMatch: squadState?.mystery_match ?? null,
     vibeCounts,
     onlineUserIds,
     loading,
     needsJoin,
     error,
     mutating,
+    matchLoading,
+    matchError,
+    matchSuggestions,
     refresh: hydrateRoom,
     joinCurrentRoom,
     updateDietaryPref,
     updateVibeVote,
+    triggerMatch,
   };
 }

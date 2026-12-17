@@ -1,5 +1,5 @@
 import { getSupabaseBrowserClient, isSupabaseBrowserConfigured } from "@/lib/supabaseClient";
-import type { HealthResponse, StudentProfile } from "@/types/squad";
+import type { HealthResponse, SquadStateOut, StudentProfile } from "@/types/squad";
 
 const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000"
@@ -8,12 +8,14 @@ const API_BASE_URL = (
 export class ApiError extends Error {
   status: number;
   code: string;
+  suggestions?: string[];
 
-  constructor(message: string, status: number, code = "API_ERROR") {
+  constructor(message: string, status: number, code = "API_ERROR", suggestions?: string[]) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.code = code;
+    this.suggestions = suggestions;
   }
 }
 
@@ -70,7 +72,10 @@ export async function apiFetch<T>(
       const errCode = payload?.error?.code ?? "HTTP_ERROR";
       const errMessage =
         payload?.error?.message ?? `Request failed with HTTP ${response.status}`;
-      throw new ApiError(errMessage, response.status, errCode);
+      const suggestions = Array.isArray(payload?.error?.suggestions)
+        ? (payload.error.suggestions as string[])
+        : undefined;
+      throw new ApiError(errMessage, response.status, errCode, suggestions);
     }
 
     return payload as T;
@@ -134,3 +139,20 @@ export async function updateMyCampus(campusId: string): Promise<StudentProfile> 
     requireAuth: true,
   });
 }
+
+export async function fetchSquadState(roomCode: string): Promise<SquadStateOut> {
+  return apiFetch<SquadStateOut>(`/api/squads/${encodeURIComponent(roomCode)}`, {
+    requireAuth: true,
+    timeoutMs: 10000,
+  });
+}
+
+export async function triggerYieldMatch(roomCode: string): Promise<SquadStateOut> {
+  return apiFetch<SquadStateOut>(`/api/squads/${encodeURIComponent(roomCode)}/match`, {
+    method: "POST",
+    requireAuth: true,
+    timeoutMs: 25000,
+  });
+}
+
+export const matchMysteryTable = triggerYieldMatch;
