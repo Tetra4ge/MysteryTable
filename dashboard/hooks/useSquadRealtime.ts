@@ -65,15 +65,20 @@ export function useSquadRealtime(
   const [rawRoom, setRawRoom] = useState<SquadRoom | null>(null);
   const [rawMembers, setRawMembers] = useState<SquadMemberView[]>([]);
   const [onlineUserIds, setOnlineUserIds] = useState<Set<string>>(new Set());
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState<boolean>(() =>
+    Boolean(normalizedCode && isSupabaseBrowserConfigured())
+  );
   const [needsJoin, setNeedsJoin] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [mutating, setMutating] = useState(false);
 
   const onMatchReadyRef = useRef(options.onMatchReady);
   const onPassRevealedRef = useRef(options.onPassRevealed);
-  onMatchReadyRef.current = options.onMatchReady;
-  onPassRevealedRef.current = options.onPassRevealed;
+
+  useEffect(() => {
+    onMatchReadyRef.current = options.onMatchReady;
+    onPassRevealedRef.current = options.onPassRevealed;
+  });
 
   const hydrateRoom = useCallback(async () => {
     if (!normalizedCode || !isSupabaseBrowserConfigured()) {
@@ -142,9 +147,20 @@ export function useSquadRealtime(
   }, [normalizedCode]);
 
   useEffect(() => {
-    setLoading(true);
-    void hydrateRoom();
-  }, [hydrateRoom, currentUser?.id]);
+    if (!normalizedCode || !isSupabaseBrowserConfigured()) {
+      return;
+    }
+    let cancelled = false;
+    void Promise.resolve().then(() => {
+      if (!cancelled) {
+        setLoading(true);
+        return hydrateRoom();
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [hydrateRoom, normalizedCode, currentUser?.id]);
 
   // Subscribe to Supabase Realtime channel for postgres_changes, presence & broadcasts
   const roomId = rawRoom?.id ?? null;

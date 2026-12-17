@@ -39,7 +39,8 @@ export default function LobbyPage() {
   );
 
   // Create squad form state
-  const [campusId, setCampusId] = useState<string>(DEFAULT_CAMPUS_ID);
+  const [selectedCampusId, setSelectedCampusId] = useState<string | null>(null);
+  const campusId = selectedCampusId ?? studentProfile?.campus_id ?? DEFAULT_CAMPUS_ID;
   const [squadSize, setSquadSize] = useState<number>(4);
   const [budgetTier, setBudgetTier] = useState<BudgetTierInr>(199);
   const [slotTimeIso, setSlotTimeIso] = useState<string>(defaultSlotIso);
@@ -56,17 +57,12 @@ export default function LobbyPage() {
 
   // Active rooms
   const [activeRooms, setActiveRooms] = useState<SquadRoom[]>([]);
-  const [roomsLoading, setRoomsLoading] = useState(true);
-
-  useEffect(() => {
-    if (studentProfile?.campus_id) {
-      setCampusId(studentProfile.campus_id);
-    }
-  }, [studentProfile?.campus_id]);
+  const [roomsLoadedForUserId, setRoomsLoadedForUserId] = useState<string | null>(null);
+  const canQueryRooms = Boolean(user && isSupabaseBrowserConfigured());
+  const roomsLoading = canQueryRooms && roomsLoadedForUserId !== user?.id;
 
   useEffect(() => {
     if (!user || !isSupabaseBrowserConfigured()) {
-      setRoomsLoading(false);
       return;
     }
 
@@ -87,7 +83,7 @@ export default function LobbyPage() {
         }
       } finally {
         if (!cancelled) {
-          setRoomsLoading(false);
+          setRoomsLoadedForUserId(user.id);
         }
       }
     };
@@ -274,7 +270,7 @@ export default function LobbyPage() {
                 <select
                   id="create-campus"
                   value={campusId}
-                  onChange={(e) => setCampusId(e.target.value)}
+                  onChange={(e) => setSelectedCampusId(e.target.value)}
                   className="w-full rounded-xl border border-[#232938] bg-[#0B0D12] px-3 py-2.5 text-sm text-zinc-100 focus:border-[#FC8019] focus:outline-none"
                 >
                   {CAMPUS_HUBS.map((hub) => (

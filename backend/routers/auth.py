@@ -38,8 +38,8 @@ def _update_student_campus_sync(
         .eq("id", student_id)
         .execute()
     )
-    if res.data:
-        return StudentProfileOut(**res.data[0])
+    if res.data and isinstance(res.data[0], dict):
+        return StudentProfileOut.model_validate(res.data[0])
     return None
 
 
