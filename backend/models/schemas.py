@@ -189,3 +189,38 @@ class SquadStateOut(BaseModel):
 
 
 MatchTriggerResponse = SquadStateOut
+
+
+class LockPassRequest(BaseModel):
+    """Prepaid per-head checkout payload for locking a squad member's share."""
+
+    payment_method: Literal["SWIGGY_UPI", "SIMULATED_UPI"] = "SIMULATED_UPI"
+
+
+class LockPassResponse(BaseModel):
+    """Response returned after locking a squad member's per-head pass share."""
+
+    room_code: str
+    status: str
+    paid_count: int = Field(ge=0)
+    total_members: int = Field(ge=1)
+    hold_expires_at: str | None = None
+    member_payment_status: Literal["PENDING", "PAID", "REFUNDED"]
+    paid_amount_inr: int = Field(ge=0)
+
+
+class ReRollResponse(BaseModel):
+    """Response returned after spending 1 monthly Re-Roll Token pre-T-45."""
+
+    room_code: str
+    tokens_remaining: int = Field(ge=0)
+    mystery_match: MaskedMatchView
+
+
+class CancelDineCashResponse(BaseModel):
+    """Response returned when cancelling pre-T-45 to closed-loop Swiggy DineCash."""
+
+    room_code: str
+    status: str
+    credited_dinecash_inr: int = Field(ge=0)
+    new_dinecash_balance_inr: int = Field(ge=0)

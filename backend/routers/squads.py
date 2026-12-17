@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 import httpx
@@ -16,12 +16,16 @@ from core.supabase_admin import get_supabase_admin
 from mcp_client import SwiggyMcpConnector
 from models.schemas import (
     BlurredZone,
+    CancelDineCashResponse,
+    LockPassRequest,
+    LockPassResponse,
     MaskedMatchView,
+    ReRollResponse,
     SquadMemberOut,
     SquadStateOut,
     StudentProfileOut,
 )
-from services.clue_masker import decrypt_venue_payload
+from services.clue_masker import build_signed_qr_payload, decrypt_venue_payload
 from services.yield_matcher import (
     NoEligibleVenuesError,
     YieldMatchResult,
@@ -299,6 +303,220 @@ def _build_squad_state(
     )
 
 
+def _parse_iso_utc(raw_value: Any) -> datetime | None:
+    if not raw_value:
+        return None
+    if isinstance(raw_value, datetime):
+        return raw_value.replace(tzinfo=timezone.utc) if raw_value.tzinfo is None else raw_value.astimezone(timezone.utc)
+    text = str(raw_value).strip()
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
+
+
+def _expire_hold_sync(room_id: str) -> None:
+    admin = get_supabase_admin()
+    admin.table("squad_members").update(
+        {"payment_status": "REFUNDED", "paid_amount_inr": 0, "paid_at": None}
+    ).eq("room_id", room_id).execute()
+    admin.table("mystery_matches").delete().eq("room_id", room_id).execute()
+    admin.table("squad_rooms").update(
+        {"status": "LOBBY_OPEN", "hold_expires_at": None}
+    ).eq("id", room_id).execute()
+
+
+async def enforce_hold_expiry_if_needed(
+    room: dict[str, Any],
+    members: list[dict[str, Any]],
+    match_row: dict[str, Any] | None,
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any] | None, bool]:
+    """Reset an expired PAYMENT_HOLD back to LOBBY_OPEN and refund pending shares."""
+    if str(room.get("status")) != "PAYMENT_HOLD":
+        return room, members, match_row, False
+
+    hold_expires_at = _parse_iso_utc(room.get("hold_expires_at"))
+    if hold_expires_at is None or datetime.now(timezone.utc) <= hold_expires_at:
+        return room, members, match_row, False
+
+    room_id = str(room["id"])
+    await asyncio.to_thread(_expire_hold_sync, room_id)
+
+    updated_room = dict(room)
+    updated_room["status"] = "LOBBY_OPEN"
+    updated_room["hold_expires_at"] = None
+
+    updated_members = [
+        {**m, "payment_status": "REFUNDED", "paid_amount_inr": 0, "paid_at": None}
+        for m in members
+    ]
+
+    await broadcast_room_event(
+        room_code=str(room["room_code"]),
+        event="ROOM_UPDATED",
+        payload={"room_code": str(room["room_code"]), "status": "LOBBY_OPEN", "reason": "HOLD_EXPIRED"},
+    )
+    return updated_room, updated_members, None, True
+
+
+def _commit_lock_pass_sync(
+    room_id: str,
+    member_id: str,
+    paid_amount_inr: int,
+    now_iso: str,
+    new_room_status: str,
+    hold_expires_at: str | None,
+    qr_signature: str | None,
+) -> None:
+    admin = get_supabase_admin()
+    admin.table("squad_members").update(
+        {
+            "payment_status": "PAID",
+            "paid_amount_inr": paid_amount_inr,
+            "paid_at": now_iso,
+        }
+    ).eq("id", member_id).execute()
+
+    if qr_signature is not None:
+        admin.table("mystery_matches").update({"qr_signature": qr_signature}).eq("room_id", room_id).execute()
+
+    admin.table("squad_rooms").update(
+        {"status": new_room_status, "hold_expires_at": hold_expires_at}
+    ).eq("id", room_id).execute()
+
+
+def _get_student_reroll_state_sync(user_id: str) -> tuple[int, str]:
+    admin = get_supabase_admin()
+    res = (
+        admin.table("student_profiles")
+        .select("monthly_rerolls_remaining, reroll_month_key")
+        .eq("id", user_id)
+        .limit(1)
+        .execute()
+    )
+    rows = res.data or []
+    if not rows or not isinstance(rows[0], dict):
+        return 0, ""
+    row = rows[0]
+    return int(row.get("monthly_rerolls_remaining") or 0), str(row.get("reroll_month_key") or "")
+
+
+def _reset_monthly_reroll_sync(user_id: str, month_key: str) -> None:
+    admin = get_supabase_admin()
+    admin.table("student_profiles").update(
+        {"monthly_rerolls_remaining": 1, "reroll_month_key": month_key}
+    ).eq("id", user_id).execute()
+
+
+def _commit_reroll_sync(
+    room_id: str,
+    user_id: str,
+    tokens_remaining: int,
+    month_key: str,
+    excluded_venue_ids: list[str],
+    result: YieldMatchResult,
+    budget_tier_inr: int,
+    qr_signature: str | None,
+) -> dict[str, Any]:
+    admin = get_supabase_admin()
+    admin.table("student_profiles").update(
+        {"monthly_rerolls_remaining": tokens_remaining, "reroll_month_key": month_key}
+    ).eq("id", user_id).execute()
+
+    admin.table("squad_rooms").update(
+        {"excluded_venue_ids": excluded_venue_ids}
+    ).eq("id", room_id).execute()
+
+    public_clues_blob: dict[str, Any] = {
+        "clues": result.public_clues,
+        "cuisine_tags": result.masked_view.cuisine_tags,
+        "estimated_retail_value_inr": result.masked_view.estimated_retail_value_inr,
+        "budget_tier_inr": budget_tier_inr,
+    }
+
+    update_payload: dict[str, Any] = {
+        "mystery_token": result.mystery_token,
+        "matched_venue_id": result.matched_venue_id,
+        "encrypted_venue_payload": result.encrypted_venue_payload,
+        "public_clues": public_clues_blob,
+        "blurred_zone": result.blurred_zone.model_dump(),
+        "reveal_at": result.reveal_at.isoformat(),
+        "is_revealed": False,
+    }
+    if qr_signature is not None:
+        update_payload["qr_signature"] = qr_signature
+
+    match_res = (
+        admin.table("mystery_matches")
+        .update(update_payload)
+        .eq("room_id", room_id)
+        .execute()
+    )
+    saved_rows = match_res.data or []
+    if saved_rows and isinstance(saved_rows[0], dict):
+        return saved_rows[0]
+    return {"room_id": room_id, **update_payload}
+
+
+def _commit_cancel_dinecash_sync(
+    room_id: str,
+    members: list[dict[str, Any]],
+    caller_user_id: str,
+) -> tuple[int, int]:
+    admin = get_supabase_admin()
+    caller_credited = 0
+    caller_new_balance = 0
+
+    for member in members:
+        if str(member.get("payment_status")).upper() != "PAID":
+            continue
+        paid_amt = int(member.get("paid_amount_inr") or 0)
+        credit = round(paid_amt * 0.90)
+        uid = str(member["user_id"])
+
+        prof_res = (
+            admin.table("student_profiles")
+            .select("dinecash_balance_inr")
+            .eq("id", uid)
+            .limit(1)
+            .execute()
+        )
+        prof_rows = prof_res.data or []
+        curr_bal = int(prof_rows[0].get("dinecash_balance_inr") or 0) if prof_rows else 0
+        next_bal = curr_bal + credit
+
+        admin.table("student_profiles").update(
+            {"dinecash_balance_inr": next_bal}
+        ).eq("id", uid).execute()
+        admin.table("squad_members").update(
+            {"payment_status": "REFUNDED"}
+        ).eq("id", str(member["id"])).execute()
+
+        if uid == caller_user_id:
+            caller_credited = credit
+            caller_new_balance = next_bal
+
+    if caller_credited == 0:
+        prof_res = (
+            admin.table("student_profiles")
+            .select("dinecash_balance_inr")
+            .eq("id", caller_user_id)
+            .limit(1)
+            .execute()
+        )
+        prof_rows = prof_res.data or []
+        caller_new_balance = int(prof_rows[0].get("dinecash_balance_inr") or 0) if prof_rows else 0
+
+    admin.table("squad_rooms").update(
+        {"status": "CANCELLED_DINECASH", "hold_expires_at": None}
+    ).eq("id", room_id).execute()
+
+    return caller_credited, caller_new_balance
+
+
 @router.get("/{room_code}", response_model=SquadStateOut)
 async def get_squad_state(
     room_code: str,
@@ -320,6 +538,7 @@ async def get_squad_state(
             "Only joined squad members can view this room.",
         )
 
+    room, members, match_row, _expired = await enforce_hold_expiry_if_needed(room, members, match_row)
     return _build_squad_state(room, members, match_row)
 
 
@@ -392,3 +611,326 @@ async def match_squad_table(
     )
 
     return _build_squad_state(updated_room, members, saved_match)
+
+
+@router.post("/{room_code}/lock-pass", response_model=LockPassResponse)
+async def lock_squad_pass(
+    room_code: str,
+    payload: LockPassRequest | None = None,
+    student: StudentProfileOut = Depends(require_verified_student),
+) -> LockPassResponse:
+    """Lock the authenticated squad member's prepaid per-head share."""
+    _ = payload or LockPassRequest()
+    bundle = await asyncio.to_thread(_load_room_bundle_sync, room_code)
+    if bundle is None:
+        raise _http_error(status.HTTP_404_NOT_FOUND, "ROOM_NOT_FOUND", "Squad room not found.")
+
+    room, members, match_row = bundle
+    caller_member = next((m for m in members if str(m.get("user_id") or "") == student.id), None)
+    if caller_member is None:
+        raise _http_error(
+            status.HTTP_403_FORBIDDEN,
+            "NOT_A_SQUAD_MEMBER",
+            "Only joined squad members can lock a pass share.",
+        )
+
+    room, members, match_row, hold_expired = await enforce_hold_expiry_if_needed(
+        room, members, match_row
+    )
+    if hold_expired:
+        raise _http_error(
+            status.HTTP_409_CONFLICT,
+            "HOLD_EXPIRED",
+            "15-minute payment hold expired and pending shares were refunded. Re-match to continue.",
+        )
+
+    room_status = str(room["status"])
+    if room_status not in ("YIELD_MATCHED", "PAYMENT_HOLD", "MYSTERY_LOCKED"):
+        raise _http_error(
+            status.HTTP_409_CONFLICT,
+            "INVALID_ROOM_STATE",
+            f"Room cannot accept pass payments in state {room_status}.",
+        )
+
+    total_members = max(1, len(members))
+    budget_tier = int(room["budget_tier_inr"])
+
+    if str(caller_member.get("payment_status")).upper() == "PAID":
+        paid_count = sum(1 for m in members if str(m.get("payment_status")).upper() == "PAID")
+        return LockPassResponse(
+            room_code=str(room["room_code"]),
+            status=room_status,
+            paid_count=paid_count,
+            total_members=total_members,
+            hold_expires_at=str(room["hold_expires_at"]) if room.get("hold_expires_at") else None,
+            member_payment_status="PAID",
+            paid_amount_inr=int(caller_member.get("paid_amount_inr") or budget_tier),
+        )
+
+    if room_status == "MYSTERY_LOCKED":
+        raise _http_error(
+            status.HTTP_409_CONFLICT,
+            "INVALID_ROOM_STATE",
+            "Mystery pass is already locked for this squad.",
+        )
+
+    now = datetime.now(timezone.utc)
+    now_iso = now.isoformat()
+    updated_members = [
+        {**m, "payment_status": "PAID", "paid_amount_inr": budget_tier, "paid_at": now_iso}
+        if str(m["id"]) == str(caller_member["id"])
+        else m
+        for m in members
+    ]
+    paid_count = sum(1 for m in updated_members if str(m.get("payment_status")).upper() == "PAID")
+
+    qr_sig: str | None = None
+    if paid_count >= total_members:
+        new_status = "MYSTERY_LOCKED"
+        hold_expires_at: str | None = None
+        veg_count, non_veg_count = compute_dietary_split(updated_members)
+        _, qr_sig = build_signed_qr_payload(
+            room_code=str(room["room_code"]),
+            pax_count=total_members,
+            veg_count=veg_count,
+            non_veg_count=non_veg_count,
+            budget_tier_inr=budget_tier,
+        )
+    else:
+        new_status = "PAYMENT_HOLD"
+        existing_hold = room.get("hold_expires_at")
+        hold_expires_at = (
+            str(existing_hold)
+            if existing_hold
+            else (now + timedelta(minutes=15)).isoformat()
+        )
+
+    await asyncio.to_thread(
+        _commit_lock_pass_sync,
+        str(room["id"]),
+        str(caller_member["id"]),
+        budget_tier,
+        now_iso,
+        new_status,
+        hold_expires_at,
+        qr_sig,
+    )
+
+    await broadcast_room_event(
+        room_code=str(room["room_code"]),
+        event="PAYMENT_UPDATED",
+        payload={
+            "room_code": str(room["room_code"]),
+            "status": new_status,
+            "paid_count": paid_count,
+            "total_members": total_members,
+            "hold_expires_at": hold_expires_at,
+        },
+    )
+
+    return LockPassResponse(
+        room_code=str(room["room_code"]),
+        status=new_status,
+        paid_count=paid_count,
+        total_members=total_members,
+        hold_expires_at=hold_expires_at,
+        member_payment_status="PAID",
+        paid_amount_inr=budget_tier,
+    )
+
+
+@router.post("/{room_code}/reroll", response_model=ReRollResponse)
+async def reroll_mystery_match(
+    room_code: str,
+    request: Request,
+    student: StudentProfileOut = Depends(require_verified_student),
+) -> ReRollResponse:
+    """Spend 1 monthly Re-Roll Token pre-T-45 to swap to a different hidden restaurant."""
+    bundle = await asyncio.to_thread(_load_room_bundle_sync, room_code)
+    if bundle is None:
+        raise _http_error(status.HTTP_404_NOT_FOUND, "ROOM_NOT_FOUND", "Squad room not found.")
+
+    room, members, match_row = bundle
+    is_member = str(room["host_id"]) == student.id or any(
+        str(m.get("user_id") or "") == student.id for m in members
+    )
+    if not is_member:
+        raise _http_error(
+            status.HTTP_403_FORBIDDEN,
+            "NOT_A_SQUAD_MEMBER",
+            "Only joined squad members can use a Re-Roll Token.",
+        )
+
+    room, members, match_row, hold_expired = await enforce_hold_expiry_if_needed(
+        room, members, match_row
+    )
+    if hold_expired:
+        raise _http_error(
+            status.HTTP_409_CONFLICT,
+            "HOLD_EXPIRED",
+            "15-minute payment hold expired. Re-match the lobby first.",
+        )
+
+    room_status = str(room["status"])
+    if match_row is None or room_status not in (
+        "YIELD_MATCHED",
+        "PAYMENT_HOLD",
+        "MYSTERY_LOCKED",
+        "UNVEILED_T45",
+    ):
+        raise _http_error(
+            status.HTTP_409_CONFLICT,
+            "INVALID_ROOM_STATE",
+            f"Room cannot be re-rolled in state {room_status}.",
+        )
+
+    now = datetime.now(timezone.utc)
+    reveal_at = _parse_iso_utc(match_row.get("reveal_at"))
+    if bool(match_row.get("is_revealed")) or room_status == "UNVEILED_T45" or (
+        reveal_at is not None and now >= reveal_at
+    ):
+        raise _http_error(
+            status.HTTP_409_CONFLICT,
+            "POST_REVEAL_LOCKED",
+            "Venue has already been unveiled at T-45. Passes are locked for kitchen prep.",
+        )
+
+    current_month = now.strftime("%Y-%m")
+    tokens_available, stored_month = await asyncio.to_thread(
+        _get_student_reroll_state_sync, student.id
+    )
+    if stored_month != current_month:
+        tokens_available = 1
+        await asyncio.to_thread(_reset_monthly_reroll_sync, student.id, current_month)
+
+    if tokens_available < 1:
+        raise _http_error(
+            status.HTTP_409_CONFLICT,
+            "NO_REROLL_TOKENS",
+            "You have used your 1 free monthly Re-Roll Token for this month.",
+        )
+
+    prior_venue_id = str(match_row.get("matched_venue_id") or "")
+    existing_excluded = [str(v) for v in (room.get("excluded_venue_ids") or []) if v]
+    excluded = list(dict.fromkeys([*existing_excluded, prior_venue_id])) if prior_venue_id else existing_excluded
+
+    connector: SwiggyMcpConnector = (
+        getattr(request.app.state, "swiggy_mcp", None) or SwiggyMcpConnector(settings)
+    )
+    try:
+        new_result = await run_yield_match(
+            connector=connector,
+            room={**room, "excluded_venue_ids": excluded},
+            members=members,
+        )
+    except NoEligibleVenuesError as exc:
+        raise _http_error(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            "NO_ALTERNATIVE_VENUES",
+            exc.message,
+            suggestions=exc.suggestions,
+        )
+
+    tokens_remaining = tokens_available - 1
+    budget_tier = int(room["budget_tier_inr"])
+    qr_sig: str | None = None
+    if room_status == "MYSTERY_LOCKED":
+        veg_count, non_veg_count = compute_dietary_split(members)
+        _, qr_sig = build_signed_qr_payload(
+            room_code=str(room["room_code"]),
+            pax_count=max(1, len(members)),
+            veg_count=veg_count,
+            non_veg_count=non_veg_count,
+            budget_tier_inr=budget_tier,
+        )
+
+    await asyncio.to_thread(
+        _commit_reroll_sync,
+        str(room["id"]),
+        student.id,
+        tokens_remaining,
+        current_month,
+        excluded,
+        new_result,
+        budget_tier,
+        qr_sig,
+    )
+
+    await broadcast_room_event(
+        room_code=str(room["room_code"]),
+        event="MATCH_REROLLED",
+        payload={
+            "room_code": str(room["room_code"]),
+            "mystery_token": new_result.mystery_token,
+            "status": room_status,
+        },
+    )
+
+    return ReRollResponse(
+        room_code=str(room["room_code"]),
+        tokens_remaining=tokens_remaining,
+        mystery_match=new_result.masked_view,
+    )
+
+
+@router.post("/{room_code}/cancel", response_model=CancelDineCashResponse)
+async def cancel_to_dinecash(
+    room_code: str,
+    student: StudentProfileOut = Depends(require_verified_student),
+) -> CancelDineCashResponse:
+    """Cancel pre-T-45 lock and convert 90% of paid shares into closed-loop Swiggy DineCash."""
+    bundle = await asyncio.to_thread(_load_room_bundle_sync, room_code)
+    if bundle is None:
+        raise _http_error(status.HTTP_404_NOT_FOUND, "ROOM_NOT_FOUND", "Squad room not found.")
+
+    room, members, match_row = bundle
+    is_member = str(room["host_id"]) == student.id or any(
+        str(m.get("user_id") or "") == student.id for m in members
+    )
+    if not is_member:
+        raise _http_error(
+            status.HTTP_403_FORBIDDEN,
+            "NOT_A_SQUAD_MEMBER",
+            "Only joined squad members can cancel this pass.",
+        )
+
+    room_status = str(room["status"])
+    if room_status not in ("YIELD_MATCHED", "PAYMENT_HOLD", "MYSTERY_LOCKED", "UNVEILED_T45"):
+        raise _http_error(
+            status.HTTP_409_CONFLICT,
+            "INVALID_ROOM_STATE",
+            f"Room cannot be cancelled in state {room_status}.",
+        )
+
+    now = datetime.now(timezone.utc)
+    reveal_at = _parse_iso_utc(match_row.get("reveal_at")) if match_row else None
+    if (
+        (match_row and bool(match_row.get("is_revealed")))
+        or room_status == "UNVEILED_T45"
+        or (reveal_at is not None and now >= reveal_at)
+    ):
+        raise _http_error(
+            status.HTTP_409_CONFLICT,
+            "POST_REVEAL_LOCKED",
+            "Venue has already been unveiled at T-45. Prepaid passes are non-refundable.",
+        )
+
+    credited, new_balance = await asyncio.to_thread(
+        _commit_cancel_dinecash_sync,
+        str(room["id"]),
+        members,
+        student.id,
+    )
+
+    await broadcast_room_event(
+        room_code=str(room["room_code"]),
+        event="ROOM_UPDATED",
+        payload={"room_code": str(room["room_code"]), "status": "CANCELLED_DINECASH"},
+    )
+
+    return CancelDineCashResponse(
+        room_code=str(room["room_code"]),
+        status="CANCELLED_DINECASH",
+        credited_dinecash_inr=credited,
+        new_dinecash_balance_inr=new_balance,
+    )
