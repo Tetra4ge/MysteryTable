@@ -68,7 +68,13 @@ test.describe("Phase 2: Squad Lobby, Room Creation & Realtime Multiplayer Voting
       await expect(pageA.getByTestId("dietary-tally")).toContainText("1 Veg");
       await expect(pageA.getByTestId("dietary-tally")).toContainText("1 Non-Veg");
       await expect(pageA.getByTestId("squad-member-row")).toHaveCount(2);
-      await expect(pageA.getByTestId("online-dot").first()).toBeVisible();
+      const studentBRowOnA = pageA
+        .getByTestId("squad-member-row")
+        .filter({ hasText: "Student B" });
+      await expect(studentBRowOnA.getByTestId("online-dot")).toBeVisible({
+        timeout: 8000,
+      });
+      await expect(pageA.getByTestId("online-dot")).toHaveCount(2);
 
       // Test 3: Browser B toggles dietary to VEG and votes Boardgame & Coffee Spot
       await pageB.getByTestId("dietary-toggle-veg").click();
@@ -81,9 +87,15 @@ test.describe("Phase 2: Squad Lobby, Room Creation & Realtime Multiplayer Voting
       await expect(
         pageA.getByTestId("vibe-vote-boardgame-coffee-spot")
       ).toContainText("Boardgame & Coffee Spot (1)");
+
+      // Closing Browser B removes Student B's online presence dot on Browser A
+      await contextB.close();
+      await expect(studentBRowOnA.getByTestId("online-dot")).toHaveCount(0, {
+        timeout: 10000,
+      });
     } finally {
       await contextA.close();
-      await contextB.close();
+      await contextB.close().catch(() => {});
     }
   });
 
