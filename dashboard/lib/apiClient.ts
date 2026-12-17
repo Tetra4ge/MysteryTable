@@ -91,18 +91,6 @@ export async function apiFetch<T>(
   }
 }
 
-export async function fetchCurrentStudent(): Promise<StudentProfile> {
-  return apiFetch<StudentProfile>("/auth/me", { requireAuth: true });
-}
-
-export async function updateMyCampus(campusId: string): Promise<StudentProfile> {
-  return apiFetch<StudentProfile>("/auth/me", {
-    method: "PATCH",
-    body: JSON.stringify({ campus_id: campusId }),
-    requireAuth: true,
-  });
-}
-
 export async function fetchHealth(): Promise<HealthResponse> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 5000);
