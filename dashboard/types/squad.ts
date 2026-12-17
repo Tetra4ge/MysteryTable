@@ -140,3 +140,38 @@ export interface SquadRoom {
   status: RoomStatus;
   created_at: string;
 }
+
+export interface PresenceUser {
+  user_id: string;
+  display_name: string;
+  online_at?: string;
+}
+
+export interface DietarySplit {
+  veg_count: number;
+  non_veg_count: number;
+}
+
+export interface SquadMemberView extends SquadMember {
+  display_name: string;
+  is_online: boolean;
+}
+
+export interface SquadRoomView extends SquadRoom {
+  members: SquadMemberView[];
+  veg_count: number;
+  non_veg_count: number;
+  leading_vibe: VibeTag;
+}
+
+export interface BudgetTierOption {
+  tier: BudgetTierInr;
+  title: string;
+  subtitle: string;
+}
+
+export interface AfternoonSlotOption {
+  time24: string;
+  label: string;
+  iso: string;
+}
