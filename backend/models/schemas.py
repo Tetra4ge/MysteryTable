@@ -120,3 +120,69 @@ class McpToolExecution(BaseModel):
     latency_ms: int = Field(ge=0)
     is_cached_replay: bool = False
     fallback_reason: str | None = None
+
+
+class BlurredZone(BaseModel):
+    """Jittered circular zone shown on Leaflet prior to T-45 unveil."""
+
+    anchor_lat: float
+    anchor_lng: float
+    radius_meters: int = Field(default=950, ge=100)
+
+
+class SynthesizedComboOutput(BaseModel):
+    """Structured Gemini 2.5 Flash output for fixed-tier Veg/Non-Veg combos and clues."""
+
+    veg_combo_items: list[str]
+    non_veg_combo_items: list[str]
+    estimated_retail_value_inr: int = Field(ge=199)
+    public_clues: list[str] = Field(min_length=2, max_length=4)
+    cuisine_highlight_tags: list[str] = Field(default_factory=list)
+
+
+class MaskedMatchView(BaseModel):
+    """Zero-spoiler match summary returned to squad clients before T-45."""
+
+    mystery_token: str
+    is_revealed: bool = False
+    reveal_at: str
+    clues: list[str]
+    cuisine_tags: list[str] = Field(default_factory=list)
+    estimated_retail_value_inr: int = Field(ge=0)
+    blurred_zone: BlurredZone
+
+
+class SquadMemberOut(BaseModel):
+    """Serialized squad member state returned inside SquadStateOut."""
+
+    id: str
+    room_id: str
+    user_id: str
+    display_name: str = "Campus Student"
+    dietary_pref: Literal["VEG", "NON_VEG"] = "VEG"
+    vibe_vote: str | None = None
+    payment_status: Literal["PENDING", "PAID", "REFUNDED"] = "PENDING"
+    paid_amount_inr: int = Field(default=0, ge=0)
+    paid_at: str | None = None
+
+
+class SquadStateOut(BaseModel):
+    """Authoritative zero-spoiler squad room projection returned by /api/squads/{room_code}."""
+
+    room_id: str
+    room_code: str
+    host_id: str
+    status: str
+    campus_id: str
+    squad_size: int
+    budget_tier_inr: int
+    vibe_tag: str
+    leading_vibe: str
+    slot_time: str
+    hold_expires_at: str | None = None
+    veg_count: int = Field(ge=0)
+    non_veg_count: int = Field(ge=0)
+    members: list[SquadMemberOut]
+    mystery_match: MaskedMatchView | None = None
+    revealed_pass: dict[str, Any] | None = None
+    server_time: str
