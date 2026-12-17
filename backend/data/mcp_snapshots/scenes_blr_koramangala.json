@@ -1,0 +1,79 @@
+{
+  "source": "live_mcp_capture",
+  "campus_id": "blr-koramangala",
+  "captured_at": "2026-12-16T19:15:36+05:30",
+  "coordinates": {
+    "lat": 12.9352,
+    "lng": 77.6245,
+    "radius_km": 5.0
+  },
+  "discover_events": {
+    "events": [
+      {
+        "eventId": "100116232",
+        "eventName": "Brunch Ka Scene The Grand North Indian Food Gathering Jollygunj",
+        "venueName": "Jollygunj",
+        "area": "Whitefield",
+        "date": "Sun, 06 Dec onwards",
+        "price": "Starts at \u20b9499"
+      },
+      {
+        "eventId": "100122230",
+        "eventName": "Francis Mercier Live",
+        "venueName": "Cavore",
+        "area": "Ashok Nagar",
+        "date": "Wed, 23 Dec",
+        "price": "Starts at \u20b92500"
+      },
+      {
+        "eventId": "100110671",
+        "eventName": "Mini Golf Madness",
+        "venueName": "Mini Golf Madness - Bangalore",
+        "area": "Indiranagar",
+        "date": "Wed, 16 Dec onwards",
+        "price": "Starts at \u20b9749"
+      },
+      {
+        "eventId": "100138883",
+        "eventName": "Ascend 2027 NYE At The Golden Circle",
+        "venueName": "The Golden Circle Brewery",
+        "area": "Sarjapur Road",
+        "date": "Thu, 31 Dec",
+        "price": "Starts at \u20b9999"
+      },
+      {
+        "eventId": "100139095",
+        "eventName": "New Year Bash At Tropika",
+        "venueName": "Tropika Brewing Co.",
+        "area": "Marathahalli",
+        "date": "Thu, 31 Dec",
+        "price": "Starts at \u20b9799"
+      },
+      {
+        "eventId": "100141262",
+        "eventName": "The Circus Never Sleeps - After Party Edition",
+        "venueName": "GRASA",
+        "area": "Honnenahalli",
+        "date": "Fri, 18 Dec onwards",
+        "price": "Starts at \u20b9999"
+      },
+      {
+        "eventId": "100141037",
+        "eventName": "Christmas Eve Under The Stars",
+        "venueName": "Whitefield Baking Co. - Bengaluru Marriott",
+        "area": "Whitefield",
+        "date": "Thu, 24 Dec",
+        "price": "Starts at \u20b97079"
+      },
+      {
+        "eventId": "100139430",
+        "eventName": "Gajendra Verma Live at Cavore",
+        "venueName": "Cavore",
+        "area": "Ashok Nagar",
+        "date": "Sat, 19 Dec",
+        "price": "Starts at \u20b92000"
+      }
+    ],
+    "collectionChips": []
+  }
+}

@@ -1,0 +1,142 @@
+export type RoomStatus =
+  | "LOBBY_OPEN"
+  | "YIELD_MATCHED"
+  | "PAYMENT_HOLD"
+  | "MYSTERY_LOCKED"
+  | "UNVEILED_T45"
+  | "CHECKED_IN"
+  | "CANCELLED_DINECASH";
+
+export type BudgetTierInr = 199 | 299 | 399;
+
+export type DietaryPref = "VEG" | "NON_VEG";
+
+export type VibeTag =
+  | "Chill Aesthetic Cafe"
+  | "Boardgame & Coffee Spot"
+  | "Rooftop Hangout";
+
+export type PaymentStatus = "PENDING" | "PAID" | "REFUNDED";
+
+export interface SupabaseHealthCheck {
+  status: "connected" | "unconfigured" | "error";
+  latency_ms?: number;
+  detail?: string;
+}
+
+export interface McpConfigHealth {
+  transport: string;
+  dineout_configured: boolean;
+  scenes_configured: boolean;
+  replay_fallback_enabled: boolean;
+}
+
+export interface LlmConfigHealth {
+  model: string;
+  configured: boolean;
+}
+
+export interface HealthResponse {
+  status: "ok" | "degraded";
+  service: string;
+  environment: string;
+  timestamp: string;
+  checks: {
+    supabase_db: SupabaseHealthCheck;
+    mcp_config: McpConfigHealth;
+    llm_config: LlmConfigHealth;
+  };
+}
+
+export interface StudentProfile {
+  id: string;
+  email: string;
+  display_name: string;
+  college_domain: string;
+  campus_id: string;
+  is_verified: boolean;
+  monthly_rerolls_remaining: number;
+  dinecash_balance_inr: number;
+}
+
+export interface SquadMember {
+  id: string;
+  room_id: string;
+  user_id: string;
+  display_name?: string;
+  dietary_pref: DietaryPref;
+  vibe_vote: VibeTag | null;
+  payment_status: PaymentStatus;
+  paid_amount_inr: number;
+  paid_at: string | null;
+  is_online?: boolean;
+}
+
+export interface BlurredZone {
+  anchor_lat: number;
+  anchor_lng: number;
+  radius_meters: number;
+}
+
+export interface MysteryClues {
+  mystery_token: string;
+  is_revealed: boolean;
+  reveal_at: string;
+  clues: string[];
+  cuisine_tags?: string[];
+  estimated_retail_value_inr?: number;
+  blurred_zone: BlurredZone;
+}
+
+export interface RevealedVenue {
+  venue_id: string;
+  name: string;
+  rating: number;
+  address: string;
+  locality: string;
+  lat: number;
+  lng: number;
+  distance_km: number;
+}
+
+export interface ScenesEvent {
+  event_id: string;
+  title: string;
+  category: string;
+  venue_name: string;
+  address: string;
+  lat: number;
+  lng: number;
+  distance_from_cafe_km?: number | null;
+  start_time_display: string;
+  price_inr?: number | null;
+  booking_url?: string | null;
+}
+
+export interface McpTraceLog {
+  trace_id: string;
+  step_index: number;
+  mcp_server: "swiggy-dineout" | "swiggy-scenes";
+  tool_name: string;
+  latency_ms: number;
+  is_cached_replay: boolean;
+  request_payload: Record<string, unknown>;
+  response_payload: Record<string, unknown>;
+  created_at: string;
+}
+
+export interface SquadRoom {
+  id: string;
+  room_code: string;
+  host_id: string;
+  campus_id: string;
+  campus_lat: number;
+  campus_lng: number;
+  squad_size: number;
+  budget_tier_inr: BudgetTierInr;
+  vibe_tag: VibeTag;
+  slot_time: string;
+  hold_expires_at: string | null;
+  status: RoomStatus;
+  created_at: string;
+}
