@@ -5,10 +5,12 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from urllib.parse import urlparse
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from core.config import settings
+from routers.auth import router as auth_router
 from routers.health import router as health_router
 
 logging.basicConfig(
@@ -72,3 +74,15 @@ app.add_middleware(
 )
 
 app.include_router(health_router)
+app.include_router(auth_router)
+
+
+@app.exception_handler(HTTPException)
+async def structured_http_exception_handler(_request: Request, exc: HTTPException) -> JSONResponse:
+    """Unwrap structured {"error": ...} HTTPException details to match ErrorResponse."""
+    if isinstance(exc.detail, dict) and "error" in exc.detail:
+        return JSONResponse(status_code=exc.status_code, content=exc.detail)
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"error": {"code": f"HTTP_{exc.status_code}", "message": str(exc.detail)}},
+    )
