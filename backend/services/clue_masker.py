@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import hmac
 import json
 import logging
 import math
@@ -211,3 +212,43 @@ def compute_reveal_at(
     )
     lead_minutes = 60 if (commute_guard_t60 and distance_km > 3.5) else 45
     return aware_slot - timedelta(minutes=lead_minutes)
+
+
+def build_signed_qr_payload(
+    room_code: str,
+    pax_count: int,
+    veg_count: int,
+    non_veg_count: int,
+    budget_tier_inr: int,
+    signing_secret: str | None = None,
+) -> tuple[str, str]:
+    """Build deterministic HMAC-SHA256 signed QR check-in payload for a locked squad pass."""
+    secret = (signing_secret if signing_secret is not None else settings.QR_SIGNING_SECRET).strip()
+    if not secret:
+        raise RuntimeError("QR_SIGNING_SECRET is not configured in backend/.env.")
+
+    raw = f"MYST|{room_code.strip().upper()}|{pax_count}PAX|{veg_count}V{non_veg_count}NV|{budget_tier_inr}"
+    sig = hmac.new(
+        secret.encode("utf-8"),
+        raw.encode("utf-8"),
+        hashlib.sha256,
+    ).hexdigest()[:12]
+    return f"{raw}|{sig}", sig
+
+
+def verify_qr_payload(qr_payload: str, signing_secret: str | None = None) -> bool:
+    """Verify an HMAC-SHA256 signed QR check-in payload."""
+    parts = qr_payload.split("|")
+    if len(parts) != 6 or parts[0] != "MYST":
+        return False
+    raw = "|".join(parts[:5])
+    provided_sig = parts[5]
+    secret = (signing_secret if signing_secret is not None else settings.QR_SIGNING_SECRET).strip()
+    if not secret:
+        return False
+    expected_sig = hmac.new(
+        secret.encode("utf-8"),
+        raw.encode("utf-8"),
+        hashlib.sha256,
+    ).hexdigest()[:12]
+    return hmac.compare_digest(provided_sig, expected_sig)

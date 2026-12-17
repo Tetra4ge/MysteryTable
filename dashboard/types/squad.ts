@@ -221,3 +221,26 @@ export interface SquadStateOut {
   revealed_pass: RevealedPass | null;
   server_time: string;
 }
+
+export interface LockPassResponse {
+  room_code: string;
+  status: RoomStatus;
+  paid_count: number;
+  total_members: number;
+  hold_expires_at: string | null;
+  member_payment_status: PaymentStatus;
+  paid_amount_inr: number;
+}
+
+export interface ReRollResponse {
+  room_code: string;
+  tokens_remaining: number;
+  mystery_match: MysteryClues;
+}
+
+export interface CancelDineCashResponse {
+  room_code: string;
+  status: RoomStatus;
+  credited_dinecash_inr: number;
+  new_dinecash_balance_inr: number;
+}

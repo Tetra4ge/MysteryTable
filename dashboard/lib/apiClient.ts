@@ -1,5 +1,12 @@
 import { getSupabaseBrowserClient, isSupabaseBrowserConfigured } from "@/lib/supabaseClient";
-import type { HealthResponse, SquadStateOut, StudentProfile } from "@/types/squad";
+import type {
+  CancelDineCashResponse,
+  HealthResponse,
+  LockPassResponse,
+  ReRollResponse,
+  SquadStateOut,
+  StudentProfile,
+} from "@/types/squad";
 
 const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000"
@@ -156,3 +163,31 @@ export async function triggerYieldMatch(roomCode: string): Promise<SquadStateOut
 }
 
 export const matchMysteryTable = triggerYieldMatch;
+
+export async function lockSquadPass(
+  roomCode: string,
+  paymentMethod: "SWIGGY_UPI" | "SIMULATED_UPI" = "SIMULATED_UPI"
+): Promise<LockPassResponse> {
+  return apiFetch<LockPassResponse>(`/api/squads/${encodeURIComponent(roomCode)}/lock-pass`, {
+    method: "POST",
+    body: JSON.stringify({ payment_method: paymentMethod }),
+    requireAuth: true,
+    timeoutMs: 10000,
+  });
+}
+
+export async function rerollMysteryMatch(roomCode: string): Promise<ReRollResponse> {
+  return apiFetch<ReRollResponse>(`/api/squads/${encodeURIComponent(roomCode)}/reroll`, {
+    method: "POST",
+    requireAuth: true,
+    timeoutMs: 25000,
+  });
+}
+
+export async function cancelToDineCash(roomCode: string): Promise<CancelDineCashResponse> {
+  return apiFetch<CancelDineCashResponse>(`/api/squads/${encodeURIComponent(roomCode)}/cancel`, {
+    method: "POST",
+    requireAuth: true,
+    timeoutMs: 10000,
+  });
+}

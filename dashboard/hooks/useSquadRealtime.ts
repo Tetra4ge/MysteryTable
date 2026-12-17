@@ -32,6 +32,8 @@ interface RawMemberRow {
 export interface UseSquadRealtimeOptions {
   onMatchReady?: (payload: Record<string, unknown>) => void;
   onPassRevealed?: (payload: Record<string, unknown>) => void;
+  onPaymentUpdated?: (payload: Record<string, unknown>) => void;
+  onMatchRerolled?: (payload: Record<string, unknown>) => void;
 }
 
 export interface UseSquadRealtimeResult {
@@ -87,10 +89,14 @@ export function useSquadRealtime(
 
   const onMatchReadyRef = useRef(options.onMatchReady);
   const onPassRevealedRef = useRef(options.onPassRevealed);
+  const onPaymentUpdatedRef = useRef(options.onPaymentUpdated);
+  const onMatchRerolledRef = useRef(options.onMatchRerolled);
 
   useEffect(() => {
     onMatchReadyRef.current = options.onMatchReady;
     onPassRevealedRef.current = options.onPassRevealed;
+    onPaymentUpdatedRef.current = options.onPaymentUpdated;
+    onMatchRerolledRef.current = options.onMatchRerolled;
   });
 
   const hydrateRoom = useCallback(async () => {
@@ -250,6 +256,17 @@ export function useSquadRealtime(
       .on("broadcast", { event: "MATCH_READY" }, ({ payload }) => {
         void hydrateRoom();
         onMatchReadyRef.current?.((payload ?? {}) as Record<string, unknown>);
+      })
+      .on("broadcast", { event: "PAYMENT_UPDATED" }, ({ payload }) => {
+        void hydrateRoom();
+        onPaymentUpdatedRef.current?.((payload ?? {}) as Record<string, unknown>);
+      })
+      .on("broadcast", { event: "MATCH_REROLLED" }, ({ payload }) => {
+        void hydrateRoom();
+        onMatchRerolledRef.current?.((payload ?? {}) as Record<string, unknown>);
+      })
+      .on("broadcast", { event: "ROOM_UPDATED" }, () => {
+        void hydrateRoom();
       })
       .on("broadcast", { event: "PASS_REVEALED" }, ({ payload }) => {
         void hydrateRoom();
