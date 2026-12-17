@@ -1,13 +1,31 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { AlertCircle, ArrowLeft, Flame, Leaf, Users } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowLeft,
+  CheckCircle2,
+  Clock,
+  Flame,
+  Leaf,
+  Lock,
+  Users,
+  Wallet,
+} from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { PassCheckoutModal } from "@/components/checkout/PassCheckoutModal";
+import { ReRollButton } from "@/components/checkout/ReRollButton";
 import { SquadLobby } from "@/components/lobby/SquadLobby";
 import { LoadingPulse } from "@/components/ui/LoadingPulse";
 import { useSquadRealtime } from "@/hooks/useSquadRealtime";
+import {
+  ApiError,
+  cancelToDineCash,
+  lockSquadPass,
+  rerollMysteryMatch,
+} from "@/lib/apiClient";
 import type { DietaryPref } from "@/types/squad";
 
 function SquadRoomSkeleton() {
@@ -19,13 +37,22 @@ function SquadRoomSkeleton() {
   );
 }
 
+function formatHoldTimer(holdExpiresAt: string | null, nowMs: number): string {
+  if (!holdExpiresAt) return "15:00";
+  const diffSec = Math.max(0, Math.floor((new Date(holdExpiresAt).getTime() - nowMs) / 1000));
+  const mins = Math.floor(diffSec / 60);
+  const secs = diffSec % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
 function SquadRoomContent() {
   const params = useParams<{ roomCode: string }>();
   const roomCode = (params?.roomCode ?? "").toUpperCase();
-  const { studentProfile, loading: authLoading } = useAuth();
+  const { studentProfile, loading: authLoading, refreshProfile } = useAuth();
 
   const {
     room,
+    squadState,
     mysteryMatch,
     vibeCounts,
     loading: roomLoading,
@@ -35,17 +62,150 @@ function SquadRoomContent() {
     matchLoading,
     matchError,
     matchSuggestions,
+    refresh,
     joinCurrentRoom,
     updateDietaryPref,
     updateVibeVote,
     triggerMatch,
-  } = useSquadRealtime(roomCode, studentProfile);
+  } = useSquadRealtime(roomCode, studentProfile, {
+    onMatchRerolled: () => {
+      void refreshProfile();
+    },
+  });
 
   const [joinDietary, setJoinDietary] = useState<DietaryPref>("VEG");
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState<string | null>(null);
+  const [rerolling, setRerolling] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
+  const [actionBanner, setActionBanner] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [nowMs, setNowMs] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (room?.status !== "PAYMENT_HOLD" || !room.hold_expires_at) {
+      return;
+    }
+    const id = setInterval(() => setNowMs(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, [room?.status, room?.hold_expires_at]);
 
   if (authLoading || roomLoading) {
     return <SquadRoomSkeleton />;
   }
+
+  const members = room?.members ?? [];
+  const totalMembers = Math.max(1, members.length);
+  const paidCount = members.filter((m) => m.payment_status === "PAID").length;
+  const myMember = studentProfile
+    ? members.find((m) => m.user_id === studentProfile.id) ?? null
+    : null;
+  const myPaid = myMember?.payment_status === "PAID";
+
+  const showPaymentProgress =
+    room &&
+    (room.status === "YIELD_MATCHED" ||
+      room.status === "PAYMENT_HOLD" ||
+      room.status === "MYSTERY_LOCKED");
+
+  const isPastRevealWindow = Boolean(
+    mysteryMatch &&
+      (mysteryMatch.is_revealed ||
+        new Date(mysteryMatch.reveal_at).getTime() <=
+          (squadState?.server_time ? new Date(squadState.server_time).getTime() : Date.now()))
+  );
+
+  async function handleConfirmPay(paymentMethod: "SWIGGY_UPI" | "SIMULATED_UPI") {
+    if (!room) return;
+    setPaying(true);
+    setPayError(null);
+    setActionError(null);
+    try {
+      const res = await lockSquadPass(room.room_code, paymentMethod);
+      setCheckoutOpen(false);
+      setActionBanner(
+        res.status === "MYSTERY_LOCKED"
+          ? "All squad shares locked! Mystery Pass is ready for T-45 unveil."
+          : `Your ₹${res.paid_amount_inr} share is locked (${res.paid_count}/${res.total_members} paid).`
+      );
+      await refresh();
+    } catch (err) {
+      setPayError(
+        err instanceof ApiError ? err.message : "Failed to lock your share. Please try again."
+      );
+    } finally {
+      setPaying(false);
+    }
+  }
+
+  async function handleConfirmReroll() {
+    if (!room) return;
+    setRerolling(true);
+    setActionError(null);
+    setActionBanner(null);
+    try {
+      const res = await rerollMysteryMatch(room.room_code);
+      setActionBanner(
+        `Swapped to a new hidden cafe! (${res.tokens_remaining} monthly Re-Roll left)`
+      );
+      await Promise.all([refresh(), refreshProfile()]);
+    } catch (err) {
+      setActionError(
+        err instanceof ApiError ? err.message : "Unable to re-roll mystery venue."
+      );
+    } finally {
+      setRerolling(false);
+    }
+  }
+
+  async function handleCancelDineCash() {
+    if (!room) return;
+    setCancelling(true);
+    setActionError(null);
+    setActionBanner(null);
+    try {
+      const res = await cancelToDineCash(room.room_code);
+      setActionBanner(
+        `Pass cancelled pre-T-45. ₹${res.credited_dinecash_inr} credited to Swiggy DineCash.`
+      );
+      await Promise.all([refresh(), refreshProfile()]);
+    } catch (err) {
+      setActionError(
+        err instanceof ApiError ? err.message : "Unable to cancel pass."
+      );
+    } finally {
+      setCancelling(false);
+    }
+  }
+
+  const matchActionSlot =
+    room && mysteryMatch && !mysteryMatch.is_revealed ? (
+      <div className="flex flex-wrap items-center gap-2.5">
+        {myPaid ? (
+          <span
+            data-testid="my-share-locked-badge"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-bold text-emerald-300"
+          >
+            <CheckCircle2 className="h-3.5 w-3.5" />
+            My Share Locked (₹{room.budget_tier_inr})
+          </span>
+        ) : (
+          <button
+            type="button"
+            data-testid="open-checkout-btn"
+            onClick={() => {
+              setPayError(null);
+              setCheckoutOpen(true);
+            }}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#FC8019] px-4 py-2 text-xs font-bold text-zinc-950 shadow-md shadow-[#FC8019]/20 transition hover:bg-[#ff9138]"
+          >
+            <Lock className="h-3.5 w-3.5" />
+            Lock My Share (₹{room.budget_tier_inr})
+          </button>
+        )}
+      </div>
+    ) : undefined;
 
   return (
     <div className="space-y-5" data-testid="squad-room-page">
@@ -57,14 +217,24 @@ function SquadRoomContent() {
         Back to Lobby
       </Link>
 
-      {error && (
+      {(error || actionError) && (
         <div
           role="alert"
           data-testid="squad-room-error"
           className="flex items-start gap-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 p-3.5 text-xs text-rose-200"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
-          <span>{error}</span>
+          <span>{actionError || error}</span>
+        </div>
+      )}
+
+      {actionBanner && (
+        <div
+          data-testid="squad-action-banner"
+          className="flex items-center gap-2.5 rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3.5 text-xs text-emerald-200"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+          <span>{actionBanner}</span>
         </div>
       )}
 
@@ -128,18 +298,129 @@ function SquadRoomContent() {
           </button>
         </div>
       ) : room && studentProfile ? (
-        <SquadLobby
-          room={room}
-          vibeCounts={vibeCounts}
-          currentUserId={studentProfile.id}
-          onChangeDietary={(pref) => void updateDietaryPref(pref)}
-          onChangeVibe={(vibe) => void updateVibeVote(vibe)}
-          onTriggerMatch={() => void triggerMatch()}
-          matching={matchLoading}
-          matchError={matchError}
-          matchSuggestions={matchSuggestions}
-          mysteryMatch={mysteryMatch}
-        />
+        <div className="space-y-5">
+          {showPaymentProgress && (
+            <div
+              data-testid="payment-progress"
+              className={`rounded-2xl border p-4 ${
+                room.status === "MYSTERY_LOCKED"
+                  ? "border-emerald-500/40 bg-emerald-500/10"
+                  : room.status === "PAYMENT_HOLD"
+                    ? "border-amber-500/40 bg-amber-500/10"
+                    : "border-[#232938] bg-[#141821]"
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  {room.status === "MYSTERY_LOCKED" ? (
+                    <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                  ) : room.status === "PAYMENT_HOLD" ? (
+                    <Clock className="h-4 w-4 text-amber-400" />
+                  ) : (
+                    <Wallet className="h-4 w-4 text-[#FC8019]" />
+                  )}
+                  <span className="text-xs font-bold text-zinc-100">
+                    {room.status === "MYSTERY_LOCKED"
+                      ? `${paidCount} / ${totalMembers} Paid — Mystery Pass Locked!`
+                      : room.status === "PAYMENT_HOLD"
+                        ? `${paidCount} / ${totalMembers} Paid — Hold expires in ${formatHoldTimer(room.hold_expires_at, nowMs)}`
+                        : `${paidCount} / ${totalMembers} Paid — Pay per-head share to lock table`}
+                  </span>
+                </div>
+
+                {!myPaid && room.status !== "MYSTERY_LOCKED" && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPayError(null);
+                      setCheckoutOpen(true);
+                    }}
+                    className="cursor-pointer rounded-lg bg-[#FC8019] px-3 py-1.5 text-[11px] font-bold text-zinc-950 hover:bg-[#ff9138]"
+                  >
+                    Pay ₹{room.budget_tier_inr}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {room.status === "CANCELLED_DINECASH" && (
+            <div
+              data-testid="cancelled-dinecash-banner"
+              className="rounded-2xl border border-zinc-700 bg-[#141821] p-5 text-center space-y-1.5"
+            >
+              <p className="text-sm font-bold text-zinc-100">
+                Pass Cancelled &amp; Converted to Swiggy DineCash
+              </p>
+              <p className="text-xs text-zinc-400">
+                90% of prepaid shares were credited to members&apos; Swiggy DineCash wallet.
+              </p>
+            </div>
+          )}
+
+          <SquadLobby
+            room={room}
+            vibeCounts={vibeCounts}
+            currentUserId={studentProfile.id}
+            onChangeDietary={(pref) => void updateDietaryPref(pref)}
+            onChangeVibe={(vibe) => void updateVibeVote(vibe)}
+            onTriggerMatch={() => void triggerMatch()}
+            matching={matchLoading}
+            matchError={matchError}
+            matchSuggestions={matchSuggestions}
+            mysteryMatch={mysteryMatch}
+            matchActionSlot={matchActionSlot}
+          />
+
+          {mysteryMatch && !mysteryMatch.is_revealed && room.status !== "CANCELLED_DINECASH" && (
+            <div className="rounded-2xl border border-[#232938] bg-[#141821] p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
+                  Pre-Reveal Squad Guardrails
+                </h3>
+                <span className="text-[11px] text-zinc-400">
+                  DineCash Balance: ₹{studentProfile.dinecash_balance_inr}
+                </span>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-start">
+                <ReRollButton
+                  tokensRemaining={studentProfile.monthly_rerolls_remaining}
+                  isRevealed={mysteryMatch.is_revealed}
+                  isPastRevealWindow={isPastRevealWindow}
+                  rerolling={rerolling}
+                  onConfirmReroll={handleConfirmReroll}
+                />
+
+                {!isPastRevealWindow && (
+                  <button
+                    type="button"
+                    data-testid="cancel-dinecash-btn"
+                    disabled={cancelling}
+                    onClick={() => void handleCancelDineCash()}
+                    className="cursor-pointer rounded-xl border border-zinc-700 bg-[#0B0D12] px-3.5 py-2.5 text-xs font-semibold text-zinc-300 transition hover:border-rose-500/50 hover:text-rose-200 disabled:opacity-50"
+                  >
+                    {cancelling ? "Converting..." : "Cancel to DineCash (90%)"}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          <PassCheckoutModal
+            open={checkoutOpen}
+            roomCode={room.room_code}
+            budgetTierInr={room.budget_tier_inr}
+            estimatedRetailValueInr={mysteryMatch?.estimated_retail_value_inr}
+            dietaryPref={myMember?.dietary_pref ?? "VEG"}
+            paidCount={paidCount}
+            totalMembers={totalMembers}
+            submitting={paying}
+            error={payError}
+            onClose={() => setCheckoutOpen(false)}
+            onConfirmPay={handleConfirmPay}
+          />
+        </div>
       ) : null}
     </div>
   );
