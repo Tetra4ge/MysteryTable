@@ -72,18 +72,18 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#232938] bg-[#0B0D12]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FC8019] text-zinc-950 shadow-lg shadow-[#FC8019]/20">
-            <UtensilsCrossed className="h-5 w-5" />
+    <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#080709]/85 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <Link href="/" className="group flex items-center gap-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E5C185]/30 bg-gradient-to-br from-[#FC8019] to-[#D9630B] text-zinc-950 shadow-lg shadow-[#FC8019]/15 transition-transform duration-300 group-hover:scale-105">
+            <UtensilsCrossed className="h-4 w-4" />
           </span>
           <div className="flex flex-col leading-tight">
-            <span className="text-sm font-bold tracking-tight text-zinc-50 sm:text-base">
+            <span className="font-display text-lg font-semibold tracking-wide text-[#F5EFE6] sm:text-xl">
               Swiggy MysteryTable
             </span>
-            <span className="text-[11px] font-medium text-zinc-400">
-              Dineout + Scenes Campus Beta
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#A89F94]">
+              Dineout × Scenes Supper Club
             </span>
           </div>
         </Link>

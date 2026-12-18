@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b0d12;
-  --foreground: #f4f4f5;
-  --surface: #141821;
-  --surface-border: #232938;
+  --background: #080709;
+  --foreground: #f5efe6;
+  --surface: #111014;
+  --surface-border: rgba(245, 239, 230, 0.09);
   --swiggy-orange: #fc8019;
+  --champagne-gold: #e5c185;
   --scenes-violet: #7c3aed;
   --lock-emerald: #10b981;
 }
@@ -16,15 +17,38 @@
   --color-surface: var(--surface);
   --color-surface-border: var(--surface-border);
   --color-swiggy-orange: var(--swiggy-orange);
+  --color-champagne-gold: var(--champagne-gold);
   --color-scenes-violet: var(--scenes-violet);
   --color-lock-emerald: var(--lock-emerald);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 html,
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
 }
