@@ -10,21 +10,21 @@ export type BadgeVariant =
   | "neutral";
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  healthy: "border-emerald-500/30 bg-emerald-500/15 text-emerald-300",
-  degraded: "border-amber-500/30 bg-amber-500/15 text-amber-300",
-  offline: "border-rose-500/30 bg-rose-500/15 text-rose-300",
-  mystery: "border-[#FC8019]/40 bg-[#FC8019]/15 text-[#FFA152]",
-  scenes: "border-[#7C3AED]/40 bg-[#7C3AED]/15 text-violet-300",
-  neutral: "border-zinc-700 bg-zinc-800/70 text-zinc-300",
+  healthy: "border-white/[0.1] bg-[#141417] text-[#E6E3DC]",
+  degraded: "border-amber-400/25 bg-[#161411] text-amber-200",
+  offline: "border-rose-400/25 bg-[#161112] text-rose-200",
+  mystery: "border-white/[0.12] bg-[#161514] text-[#F3F1EC]",
+  scenes: "border-white/[0.12] bg-[#141418] text-[#E6E3DC]",
+  neutral: "border-white/[0.08] bg-[#121215] text-[#9E9A93]",
 };
 
 const DOT_CLASSES: Record<BadgeVariant, string> = {
   healthy: "bg-emerald-400",
   degraded: "bg-amber-400",
   offline: "bg-rose-400",
-  mystery: "bg-[#FC8019]",
+  mystery: "bg-[#E86A28]",
   scenes: "bg-violet-400",
-  neutral: "bg-zinc-400",
+  neutral: "bg-[#6E6B65]",
 };
 
 interface StatusBadgeProps extends HTMLAttributes<HTMLSpanElement> {
@@ -43,13 +43,13 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-[4px] border px-3 py-1 text-xs font-medium tracking-tight transition-colors",
+        "inline-flex items-center gap-2 rounded-[4px] border px-2.5 py-1 text-[11px] font-medium tracking-wide tabular-nums transition-colors",
         VARIANT_CLASSES[variant],
         className
       )}
       {...props}
     >
-      <span className="relative flex h-2 w-2">
+      <span className="relative flex h-1.5 w-1.5">
         {pulse && (
           <span
             className={cn(
@@ -60,7 +60,7 @@ export function StatusBadge({
         )}
         <span
           className={cn(
-            "relative inline-flex h-2 w-2 rounded-full",
+            "relative inline-flex h-1.5 w-1.5 rounded-full",
             DOT_CLASSES[variant]
           )}
         />

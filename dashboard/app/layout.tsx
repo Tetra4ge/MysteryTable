@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { DM_Sans, Newsreader } from "next/font/google";
 import { Navbar } from "@/components/ui/Navbar";
 import { SmoothScrollProvider } from "@/components/ui/SmoothScrollProvider";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import "./globals.css";
 
-const cormorantDisplay = Cormorant_Garamond({
+const newsreaderDisplay = Newsreader({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
 });
 
-const jakartaSans = Plus_Jakarta_Sans({
+const dmSans = DM_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -32,13 +32,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorantDisplay.variable} ${jakartaSans.variable} dark h-full antialiased`}
+      className={`${newsreaderDisplay.variable} ${dmSans.variable} dark h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col overflow-x-hidden bg-[#080709] text-[#F5EFE6] selection:bg-[#FC8019]/30 selection:text-[#F5EFE6]">
+      <body className="flex min-h-full flex-col overflow-x-hidden bg-[#0A0A0C] text-[#F3F1EC] selection:bg-[#E86A28]/30 selection:text-[#F3F1EC]">
         <SmoothScrollProvider>
           <AuthProvider>
             <Navbar />
-            <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 [&:has([data-landing-root])]:max-w-none [&:has([data-landing-root])]:px-0 [&:has([data-landing-root])]:py-0">
+            <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 [&:has([data-landing-root])]:max-w-none [&:has([data-landing-root])]:px-0 [&:has([data-landing-root])]:py-0">
               {children}
             </main>
           </AuthProvider>
