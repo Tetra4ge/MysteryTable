@@ -9,7 +9,7 @@ export function LoadingPulse({ className }: LoadingPulseProps) {
     <div
       aria-hidden="true"
       className={cn(
-        "animate-pulse rounded-lg bg-zinc-800/80",
+        "animate-pulse rounded-[4px] bg-white/[0.06]",
         className
       )}
     />

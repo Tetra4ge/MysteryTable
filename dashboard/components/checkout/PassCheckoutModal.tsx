@@ -1,16 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  CheckCircle2,
-  Flame,
-  Leaf,
-  Loader2,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { Loader2, X } from "lucide-react";
 import type { BudgetTierInr, DietaryPref } from "@/types/squad";
 
 interface PassCheckoutModalProps {
@@ -59,17 +50,16 @@ export function PassCheckoutModal({
       role="dialog"
       aria-modal="true"
       data-testid="pass-checkout-modal"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
     >
-      <div className="w-full max-w-md rounded-2xl border border-[#232938] bg-[#141821] p-6 shadow-2xl">
-        <div className="flex items-start justify-between gap-3">
+      <div className="w-full max-w-md overflow-hidden rounded-[4px] border border-white/[0.12] bg-[#101013] shadow-2xl">
+        <div className="flex items-start justify-between gap-3 border-b border-white/[0.08] px-6 py-5">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FC8019]/15 px-2.5 py-1 text-[11px] font-bold text-[#FC8019]">
-              <Sparkles className="h-3 w-3" />
+            <span className="text-[10px] font-semibold tracking-[0.2em] text-[#8F8B84] uppercase">
               All-Inclusive Per-Head Pass
             </span>
-            <h2 className="mt-2 text-lg font-bold text-zinc-50">
-              Lock Your Share • <span className="font-mono">{roomCode}</span>
+            <h2 className="font-display mt-1 text-2xl font-medium text-[#F3F1EC]">
+              Lock Your Share · <span className="font-mono text-lg">{roomCode}</span>
             </h2>
           </div>
 
@@ -78,48 +68,44 @@ export function PassCheckoutModal({
             onClick={onClose}
             disabled={submitting}
             aria-label="Close checkout modal"
-            className="cursor-pointer rounded-lg p-1.5 text-zinc-400 transition hover:bg-[#1C2230] hover:text-zinc-200 disabled:opacity-50"
+            className="cursor-pointer rounded-[4px] p-1.5 text-[#8F8B84] transition hover:bg-white/[0.06] hover:text-[#F3F1EC] disabled:opacity-50"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="mt-5 space-y-4">
+        <div className="space-y-4 p-6">
           {/* Price Summary */}
-          <div className="rounded-xl border border-[#232938] bg-[#0B0D12] p-4">
+          <div className="rounded-[4px] border border-white/[0.08] bg-[#0A0A0C] p-4">
             <div className="flex items-baseline justify-between">
               <div>
-                <p className="text-xs font-medium text-zinc-400">Your Fixed Per-Head Total</p>
-                <p className="mt-0.5 text-2xl font-extrabold text-zinc-50">
+                <p className="text-xs font-medium text-[#8F8B84]">Fixed Per-Head Total</p>
+                <p className="mt-1 text-3xl font-semibold text-[#F3F1EC] tabular-nums">
                   ₹{budgetTierInr}
-                  <span className="ml-1.5 text-xs font-semibold text-emerald-400">
+                  <span className="ml-2 text-xs font-medium text-emerald-400">
                     ({savingsPct}% off ~₹{retailValue} value)
                   </span>
                 </p>
               </div>
-              <span className="rounded-lg bg-emerald-500/15 px-2 py-1 text-[11px] font-bold text-emerald-300">
+              <span className="text-[11px] font-medium text-[#D6D2CA] tabular-nums">
                 {paidCount} / {totalMembers} Paid
               </span>
             </div>
-            <p className="mt-2 text-[11px] text-zinc-400">
-              Includes GST &amp; taxes —{" "}
-              <span className="font-semibold text-zinc-200">₹0 due at the restaurant</span>.
+            <p className="mt-2.5 text-[11px] text-[#8F8B84]">
+              Includes GST &amp; café service —{" "}
+              <span className="font-medium text-[#F3F1EC]">₹0 due at the table</span>.
             </p>
           </div>
 
           {/* Dietary Allocation */}
-          <div className="flex items-center justify-between rounded-xl border border-[#232938] bg-[#0B0D12] px-4 py-3">
-            <span className="text-xs text-zinc-400">Locked Meal Allocation</span>
-            <span
-              className={`inline-flex items-center gap-1.5 text-xs font-bold ${
-                dietaryPref === "VEG" ? "text-emerald-300" : "text-[#FC8019]"
-              }`}
-            >
-              {dietaryPref === "VEG" ? (
-                <Leaf className="h-3.5 w-3.5" />
-              ) : (
-                <Flame className="h-3.5 w-3.5" />
-              )}
+          <div className="flex items-center justify-between rounded-[4px] border border-white/[0.08] bg-[#0A0A0C] px-4 py-3">
+            <span className="text-xs text-[#8F8B84]">Locked Meal Allocation</span>
+            <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#F3F1EC]">
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  dietaryPref === "VEG" ? "bg-emerald-400" : "bg-[#E86A28]"
+                }`}
+              />
               {dietaryPref === "VEG" ? "1x Veg Tasting Combo" : "1x Non-Veg Tasting Combo"}
             </span>
           </div>
@@ -136,31 +122,27 @@ export function PassCheckoutModal({
                 key={opt.id}
                 type="button"
                 onClick={() => setPaymentMethod(opt.id)}
-                className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border py-2.5 text-xs font-semibold transition ${
+                className={`cursor-pointer rounded-[4px] border py-2.5 text-xs font-semibold transition-colors ${
                   paymentMethod === opt.id
-                    ? "border-[#FC8019] bg-[#FC8019]/15 text-[#FC8019]"
-                    : "border-[#232938] bg-[#0B0D12] text-zinc-300 hover:border-zinc-600"
+                    ? "border-[#F3F1EC] bg-[#F3F1EC] text-[#0A0A0C]"
+                    : "border-white/[0.1] bg-[#0A0A0C] text-[#9E9A93] hover:border-white/[0.25]"
                 }`}
               >
-                <Smartphone className="h-3.5 w-3.5" />
                 {opt.label}
               </button>
             ))}
           </div>
 
           {/* Anti-Spoiler & Guardrail Policy */}
-          <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/10 p-3 text-[11px] leading-relaxed text-amber-200">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
-            <span>
-              Prepaid pass locks permanently <strong>45 mins before dining</strong>. 1 free
-              monthly Re-Roll Token (or 90% DineCash refund) is available prior to T-45 reveal.
-            </span>
+          <div className="border-l-2 border-white/[0.2] bg-[#0D0D10] py-2.5 pr-3 pl-3.5 text-[11px] leading-relaxed text-[#8F8B84]">
+            Prepaid pass locks permanently <strong className="text-[#F3F1EC]">45 mins before dining</strong>.
+            One complimentary monthly Re-Roll (or 90% DineCash refund) stays available prior to reveal.
           </div>
 
           {error && (
             <div
               role="alert"
-              className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200"
+              className="rounded-[4px] border border-rose-400/30 bg-[#171012] px-3 py-2 text-xs text-rose-200"
             >
               {error}
             </div>
@@ -171,7 +153,7 @@ export function PassCheckoutModal({
             data-testid="confirm-pay-btn"
             disabled={submitting}
             onClick={() => void onConfirmPay(paymentMethod)}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FC8019] px-4 py-3 text-sm font-bold text-zinc-950 shadow-lg shadow-[#FC8019]/20 transition hover:bg-[#ff9138] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-[4px] bg-[#E86A28] px-4 py-3 text-sm font-semibold text-[#0A0A0C] transition hover:bg-[#f27a38] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? (
               <>
@@ -179,10 +161,7 @@ export function PassCheckoutModal({
                 Locking ₹{budgetTierInr} Pass...
               </>
             ) : (
-              <>
-                <CheckCircle2 className="h-4 w-4" />
-                Pay &amp; Lock ₹{budgetTierInr} Share
-              </>
+              <span>Pay &amp; Lock ₹{budgetTierInr} Share</span>
             )}
           </button>
         </div>

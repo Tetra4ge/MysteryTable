@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { RefreshCw, Server, Database, Cpu, Sparkles } from "lucide-react";
+import { RefreshCw, Server, Database, Cpu } from "lucide-react";
 import { fetchHealth } from "@/lib/apiClient";
 import { LoadingPulse } from "@/components/ui/LoadingPulse";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -57,7 +57,7 @@ export function SystemHealthCard() {
   return (
     <section
       aria-label="Live System Connectivity"
-      className="rounded-2xl border border-[#232938] bg-[#141821] p-5 shadow-xl"
+      className="rounded-[4px] border border-white/[0.09] bg-[#101013] p-5"
     >
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
@@ -73,7 +73,7 @@ export function SystemHealthCard() {
           type="button"
           onClick={() => void loadHealth()}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#232938] bg-[#0B0D12] px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-zinc-600 hover:text-white disabled:opacity-50"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-[4px] border border-white/[0.1] bg-[#0A0A0C] px-3 py-1.5 text-xs font-medium text-[#D6D2CA] transition hover:border-white/[0.24] hover:text-[#F3F1EC] disabled:opacity-50"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
           Re-check
@@ -88,7 +88,7 @@ export function SystemHealthCard() {
           <LoadingPulse className="h-16" />
         </div>
       ) : error ? (
-        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4">
+        <div className="rounded-[4px] border border-rose-500/30 bg-rose-500/10 p-4">
           <div className="flex items-center justify-between gap-2">
             <StatusBadge variant="offline">FastAPI Unreachable</StatusBadge>
             <span className="text-xs text-rose-200/80">localhost:8000</span>
@@ -97,10 +97,10 @@ export function SystemHealthCard() {
         </div>
       ) : health ? (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border border-[#232938] bg-[#0B0D12]/80 p-3.5">
+          <div className="rounded-[4px] border border-white/[0.08] bg-[#0C0C0F] p-3.5">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400">
-                <Server className="h-3.5 w-3.5 text-[#FC8019]" />
+                <Server className="h-3.5 w-3.5 text-[#E86A28]" />
                 FastAPI Service
               </span>
               <StatusBadge variant={health.status === "ok" ? "healthy" : "degraded"}>
@@ -112,7 +112,7 @@ export function SystemHealthCard() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#232938] bg-[#0B0D12]/80 p-3.5">
+          <div className="rounded-[4px] border border-white/[0.08] bg-[#0C0C0F] p-3.5">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400">
                 <Database className="h-3.5 w-3.5 text-emerald-400" />
@@ -135,7 +135,7 @@ export function SystemHealthCard() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#232938] bg-[#0B0D12]/80 p-3.5">
+          <div className="rounded-[4px] border border-white/[0.08] bg-[#0C0C0F] p-3.5">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400">
                 <Cpu className="h-3.5 w-3.5 text-violet-400" />
@@ -158,10 +158,10 @@ export function SystemHealthCard() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#232938] bg-[#0B0D12]/80 p-3.5">
+          <div className="rounded-[4px] border border-white/[0.08] bg-[#0C0C0F] p-3.5">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400">
-                <Sparkles className="h-3.5 w-3.5 text-[#FC8019]" />
+                <Cpu className="h-3.5 w-3.5 text-[#8F8B84]" />
                 Yield Synthesizer
               </span>
               <StatusBadge

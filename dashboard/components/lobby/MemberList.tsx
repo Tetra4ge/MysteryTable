@@ -1,6 +1,6 @@
 "use client";
 
-import { Crown, UserPlus } from "lucide-react";
+import { UserPlus } from "lucide-react";
 import type { SquadMemberView } from "@/types/squad";
 
 interface MemberListProps {
@@ -19,7 +19,7 @@ export function MemberList({
   const openSeats = Math.max(0, squadSize - members.length);
 
   return (
-    <div className="space-y-2.5" data-testid="member-list">
+    <div className="divide-y divide-white/[0.07] border-t border-white/[0.07]" data-testid="member-list">
       {members.map((member) => {
         const isHost = member.user_id === hostId;
         const isSelf = member.user_id === currentUserId;
@@ -29,51 +29,49 @@ export function MemberList({
           <div
             key={member.id}
             data-testid="squad-member-row"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#232938] bg-[#0B0D12] px-4 py-3"
+            className="flex flex-wrap items-center justify-between gap-3 py-3.5"
           >
             <div className="flex items-center gap-3">
-              <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-[#1D2330] text-sm font-bold text-zinc-100">
+              <div className="relative flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/[0.1] bg-[#0A0A0C] text-xs font-semibold text-[#F3F1EC]">
                 {initial}
                 {member.is_online && (
                   <span
                     data-testid="online-dot"
                     title="Online in room"
-                    className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#0B0D12] bg-emerald-400"
+                    className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#101013] bg-emerald-400"
                   />
                 )}
               </div>
 
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-semibold text-zinc-100">
+                  <span className="text-sm font-medium text-[#F3F1EC]">
                     {member.display_name}
                   </span>
                   {isSelf && (
-                    <span className="rounded-md bg-[#232938] px-1.5 py-0.5 text-[10px] font-semibold text-zinc-300">
-                      You
+                    <span className="text-[10px] font-medium tracking-wider text-[#8F8B84] uppercase">
+                      · You
                     </span>
                   )}
                   {isHost && (
-                    <span className="inline-flex items-center gap-1 rounded-md bg-[#FC8019]/15 px-1.5 py-0.5 text-[10px] font-bold text-[#FC8019]">
-                      <Crown className="h-2.5 w-2.5" />
-                      Host
+                    <span className="text-[10px] font-semibold tracking-wider text-[#E86A28] uppercase">
+                      · Host
                     </span>
                   )}
                 </div>
-                <div className="text-[11px] text-zinc-400">
-                  {member.vibe_vote ? `Voted: ${member.vibe_vote}` : "No vibe vote yet"}
+                <div className="text-[11px] text-[#8F8B84]">
+                  {member.vibe_vote ? `Voted: ${member.vibe_vote}` : "No atmosphere vote yet"}
                 </div>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <span
-                className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
-                  member.dietary_pref === "VEG"
-                    ? "border border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                    : "border border-[#FC8019]/30 bg-[#FC8019]/10 text-[#FC8019]"
-                }`}
-              >
+              <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-white/[0.09] bg-[#0A0A0C] px-2.5 py-1 text-[11px] font-medium text-[#D6D2CA]">
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    member.dietary_pref === "VEG" ? "bg-emerald-400" : "bg-[#E86A28]"
+                  }`}
+                />
                 {member.dietary_pref === "VEG" ? "Veg" : "Non-Veg"}
               </span>
             </div>
@@ -84,12 +82,12 @@ export function MemberList({
       {Array.from({ length: openSeats }).map((_, idx) => (
         <div
           key={`open-seat-${idx}`}
-          className="flex items-center gap-3 rounded-xl border border-dashed border-[#232938] bg-[#0B0D12]/40 px-4 py-3 text-xs text-zinc-500"
+          className="flex items-center gap-3 py-3.5 text-xs text-[#5A5752]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-dashed border-[#232938] text-zinc-600">
-            <UserPlus className="h-4 w-4" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/[0.07] bg-[#0A0A0C] text-[#5A5752]">
+            <UserPlus className="h-3.5 w-3.5" />
           </span>
-          <span>Waiting for friend to join...</span>
+          <span>Open seat · awaiting invite</span>
         </div>
       ))}
     </div>

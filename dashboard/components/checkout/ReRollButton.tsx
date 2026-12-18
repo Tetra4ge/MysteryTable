@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Lock, RefreshCw, Sparkles } from "lucide-react";
+import { Lock, RefreshCw } from "lucide-react";
 
 interface ReRollButtonProps {
   tokensRemaining: number;
@@ -40,10 +40,10 @@ export function ReRollButton({
         data-testid="reroll-btn"
         disabled={disabled}
         onClick={() => setConfirmOpen((prev) => !prev)}
-        className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition ${
+        className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[4px] border px-3.5 py-2.5 text-xs font-semibold transition ${
           disabled
-            ? "cursor-not-allowed border-[#232938] bg-[#0B0D12] text-zinc-500"
-            : "border-[#FC8019]/40 bg-[#FC8019]/10 text-[#FC8019] hover:border-[#FC8019] hover:bg-[#FC8019]/20"
+            ? "cursor-not-allowed border-white/[0.08] bg-[#0A0A0C] text-[#5A5752]"
+            : "border-white/[0.16] bg-[#141417] text-[#F3F1EC] hover:border-white/[0.35]"
         }`}
       >
         {lockedAtT45 ? (
@@ -57,18 +57,18 @@ export function ReRollButton({
       {confirmOpen && !disabled && (
         <div
           data-testid="reroll-confirm-popover"
-          className="rounded-xl border border-[#FC8019]/30 bg-[#0B0D12] p-3.5 text-xs text-zinc-300 space-y-3"
+          className="space-y-3 rounded-[4px] border border-white/[0.12] bg-[#0A0A0C] p-3.5 text-xs text-[#D6D2CA]"
         >
           <p className="leading-relaxed">
-            Swap to a different hidden cafe matching your squad? Uses{" "}
-            <strong className="text-[#FC8019]">1 monthly Re-Roll Token</strong> and permanently
+            Swap to a different hidden café matching your squad? Uses{" "}
+            <strong className="text-[#F3F1EC]">1 monthly Re-Roll Token</strong> and permanently
             excludes the current venue.
           </p>
           <div className="flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={() => setConfirmOpen(false)}
-              className="cursor-pointer rounded-lg border border-[#232938] px-3 py-1.5 text-[11px] font-semibold text-zinc-300 hover:bg-[#141821]"
+              className="cursor-pointer rounded-[4px] border border-white/[0.1] px-3 py-1.5 text-[11px] font-medium text-[#D6D2CA] hover:border-white/[0.25]"
             >
               Keep Current
             </button>
@@ -79,9 +79,8 @@ export function ReRollButton({
                 setConfirmOpen(false);
                 void onConfirmReroll();
               }}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#FC8019] px-3 py-1.5 text-[11px] font-bold text-zinc-950 hover:bg-[#ff9138]"
+              className="inline-flex cursor-pointer items-center rounded-[4px] bg-[#E86A28] px-3 py-1.5 text-[11px] font-semibold text-[#0A0A0C] hover:bg-[#f27a38]"
             >
-              <Sparkles className="h-3 w-3" />
               Confirm Re-Roll
             </button>
           </div>
