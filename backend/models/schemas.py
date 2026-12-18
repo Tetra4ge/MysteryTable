@@ -266,3 +266,37 @@ class RevealStatusResponse(BaseModel):
     server_time: str
     seconds_remaining: int = Field(ge=0)
     revealed_pass: RevealedPassOut | None = None
+
+
+class McpTraceStepOut(BaseModel):
+    """One Swiggy MCP tool call, as shown in the judge inspector."""
+
+    trace_id: str
+    step_index: int
+    mcp_server: Literal["swiggy-dineout", "swiggy-scenes"]
+    tool_name: str
+    latency_ms: int
+    is_cached_replay: bool
+    request_payload: dict[str, Any]
+    response_payload: dict[str, Any]
+    created_at: str
+
+
+class RedactionDiffSummary(BaseModel):
+    """What stays sealed versus what students see."""
+
+    mystery_token: str | None = None
+    is_revealed: bool = False
+    sealed_fields: list[str]
+    exposed_student_clues: list[str]
+    blurred_radius_meters: int | None = None
+
+
+class McpTraceResponse(BaseModel):
+    room_code: str
+    total_calls: int
+    total_latency_ms: int
+    live_calls_count: int
+    replay_calls_count: int
+    steps: list[McpTraceStepOut]
+    redaction_diff: RedactionDiffSummary | None = None
