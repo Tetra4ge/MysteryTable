@@ -135,7 +135,8 @@ returns trigger
 language plpgsql
 as $$
 begin
-  if coalesce(current_setting('request.jwt.claim.role', true), '') = 'authenticated' then
+  -- current_user is the role PostgREST switched to for this request.
+  if current_user in ('anon', 'authenticated') then
     new.is_verified := old.is_verified;
     new.monthly_rerolls_remaining := old.monthly_rerolls_remaining;
     new.dinecash_balance_inr := old.dinecash_balance_inr;
@@ -527,10 +528,17 @@ grant all privileges on all tables in schema public to service_role;
 grant all privileges on all sequences in schema public to service_role;
 grant all privileges on all routines in schema public to service_role;
 
--- Authenticated students: least-privilege table grants (enforced by RLS)
-grant select, update on public.student_profiles to authenticated;
+-- Authenticated students: least-privilege table grants (enforced by RLS).
+-- RLS limits which rows can be updated, not which columns, so UPDATE is granted
+-- per column. Payment, balance, re-roll and verification fields are written only
+-- by the backend (service role). The revoke also strips Supabase's default grants.
+revoke insert, update, delete on public.student_profiles, public.squad_rooms, public.squad_members
+  from anon, authenticated;
+grant select on public.student_profiles to authenticated;
+grant update (display_name, campus_id) on public.student_profiles to authenticated;
 grant select on public.squad_rooms to authenticated;
-grant select, update on public.squad_members to authenticated;
+grant select on public.squad_members to authenticated;
+grant update (dietary_pref, vibe_vote) on public.squad_members to authenticated;
 
 -- Zero table grants on sealed tables for browser roles
 revoke all on public.mystery_matches from anon, authenticated;
