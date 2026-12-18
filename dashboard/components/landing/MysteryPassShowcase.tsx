@@ -29,10 +29,10 @@ export function MysteryPassShowcase() {
       {/* Warm atmospheric candlelight behind the pass */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-6 rounded-[40px] bg-gradient-to-tr from-[#FC8019]/15 via-[#E5C185]/8 to-transparent blur-3xl"
+        className="pointer-events-none absolute -inset-6 rounded-[8px] bg-gradient-to-tr from-[#FC8019]/12 via-[#E5C185]/6 to-transparent blur-3xl"
       />
 
-      <div className="relative overflow-hidden rounded-[28px] border border-white/[0.11] bg-gradient-to-b from-[#161318] via-[#100E12] to-[#0A090C] shadow-[0_30px_90px_rgba(0,0,0,0.75)]">
+      <div className="relative overflow-hidden rounded-[6px] border border-white/[0.11] bg-gradient-to-b from-[#161318] via-[#100E12] to-[#0A090C] shadow-[0_30px_90px_rgba(0,0,0,0.75)]">
         {/* Top Champagne Hairline Bar + Interactive State Switch */}
         <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-3.5">
           <div className="flex items-center gap-2">
@@ -45,14 +45,14 @@ export function MysteryPassShowcase() {
           <div
             role="tablist"
             aria-label="Preview sealed vs unveiled state"
-            className="inline-flex rounded-full border border-white/[0.09] bg-black/40 p-0.5 text-[11px]"
+            className="inline-flex rounded-[4px] border border-white/[0.09] bg-black/40 p-0.5 text-[11px]"
           >
             <button
               type="button"
               role="tab"
               aria-selected={phase === "sealed"}
               onClick={() => setPhase("sealed")}
-              className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 font-medium transition-all duration-300 ${
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-[3px] px-3 py-1 font-medium transition-all duration-300 ${
                 phase === "sealed"
                   ? "bg-[#F5EFE6] text-[#080709] shadow-sm"
                   : "text-[#A89F94] hover:text-[#F5EFE6]"
@@ -66,7 +66,7 @@ export function MysteryPassShowcase() {
               role="tab"
               aria-selected={phase === "unveiled"}
               onClick={() => setPhase("unveiled")}
-              className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 font-medium transition-all duration-300 ${
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-[3px] px-3 py-1 font-medium transition-all duration-300 ${
                 phase === "unveiled"
                   ? "bg-[#E5C185] text-[#080709] shadow-sm"
                   : "text-[#A89F94] hover:text-[#F5EFE6]"
@@ -89,7 +89,7 @@ export function MysteryPassShowcase() {
               className="p-6"
             >
               {/* Custom Architectural Blurred Radar Map Vector */}
-              <div className="relative mb-6 h-44 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B090D]">
+              <div className="relative mb-6 h-44 overflow-hidden rounded-[5px] border border-white/[0.08] bg-[#0B090D]">
                 <svg
                   viewBox="0 0 400 180"
                   className="h-full w-full opacity-80"
@@ -137,7 +137,7 @@ export function MysteryPassShowcase() {
                   <circle cx="222" cy="88" r="4" fill="#E5C185" />
                 </svg>
 
-                <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0E0C10]/85 px-3 py-2 backdrop-blur-md">
+                <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-[4px] border border-white/[0.08] bg-[#0E0C10]/85 px-3 py-2 backdrop-blur-md">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#F5EFE6]">
                     <Compass className="h-3.5 w-3.5 text-[#E5C185]" />
                     950m Masked Zone · Venue Encrypted
@@ -197,7 +197,7 @@ export function MysteryPassShowcase() {
               className="p-6"
             >
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-emerald-300 uppercase">
+                <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[10px] font-semibold tracking-[0.16em] text-emerald-300 uppercase">
                   <CheckCircle2 className="h-3 w-3" />
                   Unlocked at T-45 Mins
                 </span>
@@ -217,7 +217,7 @@ export function MysteryPassShowcase() {
               </div>
 
               {/* Pre-settled Tasting Courses */}
-              <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-white/[0.08] bg-black/35 p-4">
+              <div className="mt-5 grid grid-cols-2 gap-3 rounded-[5px] border border-white/[0.08] bg-black/35 p-4">
                 <div>
                   <span className="text-[10px] font-semibold tracking-[0.18em] text-emerald-300 uppercase">
                     2× Pure Veg Spread
@@ -237,7 +237,7 @@ export function MysteryPassShowcase() {
               </div>
 
               {/* Minimal Geometric QR Ticket Strip */}
-              <div className="mt-4 flex items-center justify-between rounded-2xl border border-[#E5C185]/25 bg-gradient-to-r from-[#E5C185]/10 to-transparent px-4 py-3">
+              <div className="mt-4 flex items-center justify-between rounded-[5px] border border-[#E5C185]/25 bg-gradient-to-r from-[#E5C185]/10 to-transparent px-4 py-3">
                 <div>
                   <p className="text-[10px] font-semibold tracking-[0.18em] text-[#E5C185] uppercase">
                     Prepaid Host Pass
@@ -248,7 +248,7 @@ export function MysteryPassShowcase() {
                 </div>
                 <svg
                   viewBox="0 0 40 40"
-                  className="h-10 w-10 shrink-0 rounded-lg bg-[#F5EFE6] p-1 text-[#080709]"
+                  className="h-10 w-10 shrink-0 rounded-[4px] bg-[#F5EFE6] p-1 text-[#080709]"
                   aria-label="Preview check-in QR emblem"
                 >
                   <rect x="3" y="3" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.5" />

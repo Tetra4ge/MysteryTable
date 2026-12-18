@@ -59,17 +59,17 @@ export function PassCheckoutModal({
       role="dialog"
       aria-modal="true"
       data-testid="pass-checkout-modal"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
     >
-      <div className="w-full max-w-md rounded-2xl border border-[#232938] bg-[#141821] p-6 shadow-2xl">
+      <div className="w-full max-w-md rounded-[6px] border border-white/[0.11] bg-[#110F14] p-6 shadow-2xl">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FC8019]/15 px-2.5 py-1 text-[11px] font-bold text-[#FC8019]">
+            <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#E5C185]/30 bg-[#E5C185]/10 px-2.5 py-1 text-[11px] font-semibold text-[#E5C185]">
               <Sparkles className="h-3 w-3" />
               All-Inclusive Per-Head Pass
             </span>
-            <h2 className="mt-2 text-lg font-bold text-zinc-50">
-              Lock Your Share • <span className="font-mono">{roomCode}</span>
+            <h2 className="font-display mt-2 text-2xl font-semibold text-[#F5EFE6]">
+              Lock Your Share • <span className="font-mono text-lg">{roomCode}</span>
             </h2>
           </div>
 
@@ -78,7 +78,7 @@ export function PassCheckoutModal({
             onClick={onClose}
             disabled={submitting}
             aria-label="Close checkout modal"
-            className="cursor-pointer rounded-lg p-1.5 text-zinc-400 transition hover:bg-[#1C2230] hover:text-zinc-200 disabled:opacity-50"
+            className="cursor-pointer rounded-[4px] p-1.5 text-[#A89F94] transition hover:bg-white/[0.06] hover:text-[#F5EFE6] disabled:opacity-50"
           >
             <X className="h-4 w-4" />
           </button>
@@ -86,30 +86,30 @@ export function PassCheckoutModal({
 
         <div className="mt-5 space-y-4">
           {/* Price Summary */}
-          <div className="rounded-xl border border-[#232938] bg-[#0B0D12] p-4">
+          <div className="rounded-[5px] border border-white/[0.08] bg-[#09080B] p-4">
             <div className="flex items-baseline justify-between">
               <div>
-                <p className="text-xs font-medium text-zinc-400">Your Fixed Per-Head Total</p>
-                <p className="mt-0.5 text-2xl font-extrabold text-zinc-50">
+                <p className="text-xs font-medium text-[#A89F94]">Your Fixed Per-Head Total</p>
+                <p className="mt-0.5 font-display text-3xl font-semibold text-[#F5EFE6]">
                   ₹{budgetTierInr}
-                  <span className="ml-1.5 text-xs font-semibold text-emerald-400">
+                  <span className="ml-2 font-sans text-xs font-semibold text-emerald-400">
                     ({savingsPct}% off ~₹{retailValue} value)
                   </span>
                 </p>
               </div>
-              <span className="rounded-lg bg-emerald-500/15 px-2 py-1 text-[11px] font-bold text-emerald-300">
+              <span className="rounded-[4px] border border-emerald-500/25 bg-emerald-500/12 px-2 py-1 text-[11px] font-bold text-emerald-300">
                 {paidCount} / {totalMembers} Paid
               </span>
             </div>
-            <p className="mt-2 text-[11px] text-zinc-400">
+            <p className="mt-2 text-[11px] text-[#A89F94]">
               Includes GST &amp; taxes —{" "}
-              <span className="font-semibold text-zinc-200">₹0 due at the restaurant</span>.
+              <span className="font-semibold text-[#F5EFE6]">₹0 due at the restaurant</span>.
             </p>
           </div>
 
           {/* Dietary Allocation */}
-          <div className="flex items-center justify-between rounded-xl border border-[#232938] bg-[#0B0D12] px-4 py-3">
-            <span className="text-xs text-zinc-400">Locked Meal Allocation</span>
+          <div className="flex items-center justify-between rounded-[4px] border border-white/[0.08] bg-[#09080B] px-4 py-3">
+            <span className="text-xs text-[#A89F94]">Locked Meal Allocation</span>
             <span
               className={`inline-flex items-center gap-1.5 text-xs font-bold ${
                 dietaryPref === "VEG" ? "text-emerald-300" : "text-[#FC8019]"
@@ -136,10 +136,10 @@ export function PassCheckoutModal({
                 key={opt.id}
                 type="button"
                 onClick={() => setPaymentMethod(opt.id)}
-                className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border py-2.5 text-xs font-semibold transition ${
+                className={`flex cursor-pointer items-center justify-center gap-1.5 rounded-[4px] border py-2.5 text-xs font-semibold transition ${
                   paymentMethod === opt.id
                     ? "border-[#FC8019] bg-[#FC8019]/15 text-[#FC8019]"
-                    : "border-[#232938] bg-[#0B0D12] text-zinc-300 hover:border-zinc-600"
+                    : "border-white/[0.09] bg-[#09080B] text-[#D7CFC5] hover:border-white/[0.2]"
                 }`}
               >
                 <Smartphone className="h-3.5 w-3.5" />
@@ -149,8 +149,8 @@ export function PassCheckoutModal({
           </div>
 
           {/* Anti-Spoiler & Guardrail Policy */}
-          <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/25 bg-amber-500/10 p-3 text-[11px] leading-relaxed text-amber-200">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+          <div className="flex items-start gap-2.5 rounded-[4px] border border-[#E5C185]/25 bg-[#E5C185]/[0.06] p-3 text-[11px] leading-relaxed text-[#E7D7BC]">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#E5C185]" />
             <span>
               Prepaid pass locks permanently <strong>45 mins before dining</strong>. 1 free
               monthly Re-Roll Token (or 90% DineCash refund) is available prior to T-45 reveal.
@@ -160,7 +160,7 @@ export function PassCheckoutModal({
           {error && (
             <div
               role="alert"
-              className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200"
+              className="rounded-[4px] border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200"
             >
               {error}
             </div>
@@ -171,7 +171,7 @@ export function PassCheckoutModal({
             data-testid="confirm-pay-btn"
             disabled={submitting}
             onClick={() => void onConfirmPay(paymentMethod)}
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FC8019] px-4 py-3 text-sm font-bold text-zinc-950 shadow-lg shadow-[#FC8019]/20 transition hover:bg-[#ff9138] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-[4px] bg-[#FC8019] px-4 py-3 text-sm font-semibold text-[#080709] shadow-lg shadow-[#FC8019]/20 transition hover:bg-[#ff9138] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? (
               <>

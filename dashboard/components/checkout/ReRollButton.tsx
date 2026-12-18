@@ -40,9 +40,9 @@ export function ReRollButton({
         data-testid="reroll-btn"
         disabled={disabled}
         onClick={() => setConfirmOpen((prev) => !prev)}
-        className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-bold transition ${
+        className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[4px] border px-3.5 py-2.5 text-xs font-bold transition ${
           disabled
-            ? "cursor-not-allowed border-[#232938] bg-[#0B0D12] text-zinc-500"
+            ? "cursor-not-allowed border-white/[0.08] bg-[#09080B] text-[#6E665E]"
             : "border-[#FC8019]/40 bg-[#FC8019]/10 text-[#FC8019] hover:border-[#FC8019] hover:bg-[#FC8019]/20"
         }`}
       >
@@ -57,7 +57,7 @@ export function ReRollButton({
       {confirmOpen && !disabled && (
         <div
           data-testid="reroll-confirm-popover"
-          className="rounded-xl border border-[#FC8019]/30 bg-[#0B0D12] p-3.5 text-xs text-zinc-300 space-y-3"
+          className="space-y-3 rounded-[5px] border border-[#E5C185]/35 bg-[#09080B] p-3.5 text-xs text-[#D7CFC5]"
         >
           <p className="leading-relaxed">
             Swap to a different hidden cafe matching your squad? Uses{" "}
@@ -68,7 +68,7 @@ export function ReRollButton({
             <button
               type="button"
               onClick={() => setConfirmOpen(false)}
-              className="cursor-pointer rounded-lg border border-[#232938] px-3 py-1.5 text-[11px] font-semibold text-zinc-300 hover:bg-[#141821]"
+              className="cursor-pointer rounded-[4px] border border-white/[0.1] px-3 py-1.5 text-[11px] font-semibold text-[#D7CFC5] hover:bg-[#110F14]"
             >
               Keep Current
             </button>
@@ -79,7 +79,7 @@ export function ReRollButton({
                 setConfirmOpen(false);
                 void onConfirmReroll();
               }}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#FC8019] px-3 py-1.5 text-[11px] font-bold text-zinc-950 hover:bg-[#ff9138]"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-[4px] bg-[#FC8019] px-3 py-1.5 text-[11px] font-bold text-[#080709] hover:bg-[#ff9138]"
             >
               <Sparkles className="h-3 w-3" />
               Confirm Re-Roll

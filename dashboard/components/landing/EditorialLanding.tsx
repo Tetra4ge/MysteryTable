@@ -134,7 +134,7 @@ export function EditorialLanding() {
           transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
           className="lg:col-span-7"
         >
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2.5 rounded-[4px] border border-white/[0.1] bg-white/[0.03] px-3.5 py-1.5 backdrop-blur-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-[#FC8019]" />
             <span className="text-[10px] font-semibold tracking-[0.24em] text-[#E5C185] uppercase">
               Koramangala · HSR Layout · North Campus
@@ -158,7 +158,7 @@ export function EditorialLanding() {
           <div className="mt-9 flex flex-wrap items-center gap-3.5">
             <Link
               href="/login"
-              className="group inline-flex items-center gap-2.5 rounded-full bg-[#F5EFE6] px-7 py-3.5 text-sm font-semibold text-[#080709] shadow-[0_12px_36px_rgba(245,239,230,0.14)] transition-all duration-300 hover:bg-[#E5C185]"
+              className="group inline-flex items-center gap-2.5 rounded-[4px] bg-[#F5EFE6] px-7 py-3.5 text-sm font-semibold text-[#080709] shadow-[0_12px_36px_rgba(245,239,230,0.14)] transition-all duration-300 hover:bg-[#E5C185]"
             >
               <span>Enter Campus Gate</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -166,7 +166,7 @@ export function EditorialLanding() {
 
             <Link
               href="/lobby"
-              className="inline-flex items-center gap-2 rounded-full border border-white/[0.14] bg-white/[0.02] px-6 py-3.5 text-sm font-medium text-[#F5EFE6] transition-all duration-300 hover:border-[#E5C185]/60 hover:bg-white/[0.05]"
+              className="inline-flex items-center gap-2 rounded-[4px] border border-white/[0.14] bg-white/[0.02] px-6 py-3.5 text-sm font-medium text-[#F5EFE6] transition-all duration-300 hover:border-[#E5C185]/60 hover:bg-white/[0.05]"
             >
               <Users className="h-4 w-4 text-[#E5C185]" />
               Create or Join Squad
@@ -275,7 +275,7 @@ export function EditorialLanding() {
                   key={tier.id}
                   type="button"
                   onClick={() => setSelectedTierId(tier.id)}
-                  className={`group relative w-full cursor-pointer rounded-2xl border p-5 text-left transition-all duration-300 ${
+                  className={`group relative w-full cursor-pointer rounded-[5px] border p-5 text-left transition-all duration-300 ${
                     selected
                       ? "border-[#E5C185]/45 bg-gradient-to-r from-[#18141A] to-[#110F14] shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
                       : "border-white/[0.07] bg-white/[0.015] hover:border-white/[0.16] hover:bg-white/[0.03]"
@@ -290,7 +290,7 @@ export function EditorialLanding() {
                         {tier.name}
                       </span>
                       {tier.badge && (
-                        <span className="rounded-full border border-[#FC8019]/40 bg-[#FC8019]/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[#FC8019] uppercase">
+                        <span className="rounded-[3px] border border-[#FC8019]/40 bg-[#FC8019]/10 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[#FC8019] uppercase">
                           {tier.badge}
                         </span>
                       )}
@@ -317,7 +317,7 @@ export function EditorialLanding() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-                className="flex h-full flex-col justify-between rounded-3xl border border-white/[0.1] bg-gradient-to-br from-[#141117] via-[#0F0D12] to-[#0A090C] p-7 sm:p-9"
+                className="flex h-full flex-col justify-between rounded-[6px] border border-white/[0.1] bg-gradient-to-br from-[#141117] via-[#0F0D12] to-[#0A090C] p-7 sm:p-9"
               >
                 <div>
                   <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/[0.08] pb-6">
@@ -340,7 +340,7 @@ export function EditorialLanding() {
                   </div>
 
                   <div className="mt-7 grid gap-6 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-emerald-400/15 bg-emerald-500/[0.04] p-5">
+                    <div className="rounded-[5px] border border-emerald-400/15 bg-emerald-500/[0.04] p-5">
                       <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-emerald-300 uppercase">
                         <Leaf className="h-3.5 w-3.5" />
                         Pure Veg Selection
@@ -350,7 +350,7 @@ export function EditorialLanding() {
                       </p>
                     </div>
 
-                    <div className="rounded-2xl border border-[#FC8019]/20 bg-[#FC8019]/[0.04] p-5">
+                    <div className="rounded-[5px] border border-[#FC8019]/20 bg-[#FC8019]/[0.04] p-5">
                       <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-[#FC8019] uppercase">
                         <Flame className="h-3.5 w-3.5" />
                         Non-Veg Selection
@@ -361,7 +361,7 @@ export function EditorialLanding() {
                     </div>
                   </div>
 
-                  <div className="mt-6 rounded-2xl border border-white/[0.08] bg-black/30 px-5 py-4">
+                  <div className="mt-6 rounded-[5px] border border-white/[0.08] bg-black/30 px-5 py-4">
                     <span className="text-[10px] font-semibold tracking-[0.2em] text-[#E5C185] uppercase">
                       Craft Beverage &amp; Finish
                     </span>
@@ -409,7 +409,7 @@ export function EditorialLanding() {
             </h2>
           </motion.div>
 
-          <div className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.08] md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-14 grid gap-px overflow-hidden rounded-[6px] border border-white/[0.08] bg-white/[0.08] md:grid-cols-2 lg:grid-cols-4">
             {RITUAL_STEPS.map((item, idx) => (
               <motion.article
                 key={item.step}
@@ -478,9 +478,9 @@ export function EditorialLanding() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-                className="rounded-3xl border border-white/[0.09] bg-[#120F15] p-7"
+                className="rounded-[6px] border border-white/[0.09] bg-[#120F15] p-7"
               >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-[#E5C185]/25 bg-[#E5C185]/10 text-[#E5C185]">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#E5C185]/25 bg-[#E5C185]/10 text-[#E5C185]">
                   <Compass className="h-4 w-4" />
                 </span>
                 <h3 className="font-display mt-5 text-2xl font-semibold text-[#F5EFE6]">
@@ -498,9 +498,9 @@ export function EditorialLanding() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.65, delay: 0.1, ease: EASE_OUT_EXPO }}
-                className="rounded-3xl border border-white/[0.09] bg-[#120F15] p-7"
+                className="rounded-[6px] border border-white/[0.09] bg-[#120F15] p-7"
               >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-[#FC8019]/30 bg-[#FC8019]/10 text-[#FC8019]">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-[4px] border border-[#FC8019]/30 bg-[#FC8019]/10 text-[#FC8019]">
                   <Lock className="h-4 w-4" />
                 </span>
                 <h3 className="font-display mt-5 text-2xl font-semibold text-[#F5EFE6]">
@@ -543,14 +543,14 @@ export function EditorialLanding() {
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/login"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[#FC8019] px-8 py-3.5 text-sm font-semibold text-[#080709] shadow-[0_14px_40px_rgba(252,128,25,0.28)] transition-all duration-300 hover:bg-[#ff9138]"
+                className="group inline-flex items-center gap-2.5 rounded-[4px] bg-[#FC8019] px-8 py-3.5 text-sm font-semibold text-[#080709] shadow-[0_14px_40px_rgba(252,128,25,0.28)] transition-all duration-300 hover:bg-[#ff9138]"
               >
                 <span>Reserve With Your Squad</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <Link
                 href="/lobby"
-                className="inline-flex items-center gap-2 rounded-full border border-white/[0.14] px-7 py-3.5 text-sm font-medium text-[#F5EFE6] transition hover:border-[#E5C185]/60"
+                className="inline-flex items-center gap-2 rounded-[4px] border border-white/[0.14] px-7 py-3.5 text-sm font-medium text-[#F5EFE6] transition hover:border-[#E5C185]/60"
               >
                 Open Existing Room
               </Link>
@@ -579,7 +579,7 @@ export function EditorialLanding() {
               <button
                 type="button"
                 onClick={() => setShowDiagnostics((prev) => !prev)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/[0.09] bg-white/[0.02] px-3 py-1 text-[11px] font-medium text-[#A89F94] transition hover:border-[#E5C185]/40 hover:text-[#F5EFE6]"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-[4px] border border-white/[0.09] bg-white/[0.02] px-3 py-1 text-[11px] font-medium text-[#A89F94] transition hover:border-[#E5C185]/40 hover:text-[#F5EFE6]"
               >
                 <Activity className="h-3 w-3 text-[#FC8019]" />
                 <span>System Diagnostics</span>

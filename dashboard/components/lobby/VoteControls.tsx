@@ -31,14 +31,14 @@ export function VoteControls({
   onChangeVibe,
 }: VoteControlsProps) {
   return (
-    <div className="space-y-5 rounded-2xl border border-[#232938] bg-[#0B0D12] p-5">
+    <div className="space-y-5 rounded-[5px] border border-white/[0.08] bg-[#09080B] p-5">
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A89F94]">
             My Dietary Preference
           </span>
           {disabled && (
-            <span className="text-[11px] font-medium text-amber-400">
+            <span className="text-[11px] font-medium text-[#E5C185]">
               Locked during matching
             </span>
           )}
@@ -50,10 +50,10 @@ export function VoteControls({
             data-testid="dietary-toggle-veg"
             disabled={disabled}
             onClick={() => onChangeDietary("VEG")}
-            className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border py-2.5 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+            className={`flex cursor-pointer items-center justify-center gap-2 rounded-[4px] border py-2.5 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
               myDietary === "VEG"
                 ? "border-emerald-500 bg-emerald-500/15 text-emerald-300"
-                : "border-[#232938] bg-[#141821] text-zinc-300 hover:border-zinc-600"
+                : "border-white/[0.09] bg-[#110F14] text-[#D7CFC5] hover:border-white/[0.2]"
             }`}
           >
             <Leaf className="h-4 w-4 text-emerald-400" />
@@ -65,10 +65,10 @@ export function VoteControls({
             data-testid="dietary-toggle-nonveg"
             disabled={disabled}
             onClick={() => onChangeDietary("NON_VEG")}
-            className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border py-2.5 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+            className={`flex cursor-pointer items-center justify-center gap-2 rounded-[4px] border py-2.5 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${
               myDietary === "NON_VEG"
                 ? "border-[#FC8019] bg-[#FC8019]/15 text-[#FC8019]"
-                : "border-[#232938] bg-[#141821] text-zinc-300 hover:border-zinc-600"
+                : "border-white/[0.09] bg-[#110F14] text-[#D7CFC5] hover:border-white/[0.2]"
             }`}
           >
             <Flame className="h-4 w-4 text-[#FC8019]" />
@@ -78,7 +78,7 @@ export function VoteControls({
       </div>
 
       <div className="space-y-2.5">
-        <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A89F94]">
           Vote Squad Vibe
         </span>
 
@@ -95,10 +95,10 @@ export function VoteControls({
                 data-testid={toVibeTestId(vibe)}
                 disabled={disabled}
                 onClick={() => onChangeVibe(vibe)}
-                className={`flex w-full cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${
+                className={`flex w-full cursor-pointer items-center justify-between rounded-[4px] border px-3.5 py-2.5 text-left text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60 ${
                   isSelected
-                    ? "border-[#FC8019] bg-[#FC8019]/12 text-zinc-50"
-                    : "border-[#232938] bg-[#141821] text-zinc-300 hover:border-zinc-600"
+                    ? "border-[#FC8019] bg-[#FC8019]/12 text-[#F5EFE6]"
+                    : "border-white/[0.09] bg-[#110F14] text-[#D7CFC5] hover:border-white/[0.2]"
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -108,7 +108,7 @@ export function VoteControls({
                 </span>
 
                 {isLeading && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FC8019]/20 px-2 py-0.5 text-[10px] font-bold text-[#FC8019]">
+                  <span className="inline-flex items-center gap-1 rounded-[3px] border border-[#FC8019]/30 bg-[#FC8019]/15 px-2 py-0.5 text-[10px] font-bold text-[#FC8019]">
                     <Sparkles className="h-2.5 w-2.5" />
                     Leading Vibe
                   </span>
