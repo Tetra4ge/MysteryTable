@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
@@ -18,15 +18,21 @@ import { useAuth } from "@/components/auth/AuthProvider";
 import { PassCheckoutModal } from "@/components/checkout/PassCheckoutModal";
 import { ReRollButton } from "@/components/checkout/ReRollButton";
 import { SquadLobby } from "@/components/lobby/SquadLobby";
+import { DemoTimeWarpBar } from "@/components/reveal/DemoTimeWarpBar";
+import { MysteryCountdown } from "@/components/reveal/MysteryCountdown";
+import { RevealCardFlip } from "@/components/reveal/RevealCardFlip";
 import { LoadingPulse } from "@/components/ui/LoadingPulse";
+import { useCountdown } from "@/hooks/useCountdown";
 import { useSquadRealtime } from "@/hooks/useSquadRealtime";
 import {
   ApiError,
   cancelToDineCash,
+  fetchRevealStatus,
   lockSquadPass,
   rerollMysteryMatch,
+  triggerDemoFastForward,
 } from "@/lib/apiClient";
-import type { DietaryPref } from "@/types/squad";
+import type { DietaryPref, RevealedPass } from "@/types/squad";
 
 function SquadRoomSkeleton() {
   return (
@@ -50,10 +56,23 @@ function SquadRoomContent() {
   const roomCode = (params?.roomCode ?? "").toUpperCase();
   const { studentProfile, loading: authLoading, refreshProfile } = useAuth();
 
+  const [joinDietary, setJoinDietary] = useState<DietaryPref>("VEG");
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState<string | null>(null);
+  const [rerolling, setRerolling] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
+  const [warping, setWarping] = useState(false);
+  const [revealedPassOverride, setRevealedPassOverride] = useState<RevealedPass | null>(null);
+  const [actionBanner, setActionBanner] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [nowMs, setNowMs] = useState(() => Date.now());
+
   const {
     room,
     squadState,
     mysteryMatch,
+    revealedPass,
     vibeCounts,
     loading: roomLoading,
     needsJoin,
@@ -69,19 +88,13 @@ function SquadRoomContent() {
     triggerMatch,
   } = useSquadRealtime(roomCode, studentProfile, {
     onMatchRerolled: () => {
+      setRevealedPassOverride(null);
       void refreshProfile();
     },
+    onPassRevealed: () => {
+      setActionBanner("T-45 reached! Your MysteryTable & Swiggy Scenes pairing are unlocked.");
+    },
   });
-
-  const [joinDietary, setJoinDietary] = useState<DietaryPref>("VEG");
-  const [checkoutOpen, setCheckoutOpen] = useState(false);
-  const [paying, setPaying] = useState(false);
-  const [payError, setPayError] = useState<string | null>(null);
-  const [rerolling, setRerolling] = useState(false);
-  const [cancelling, setCancelling] = useState(false);
-  const [actionBanner, setActionBanner] = useState<string | null>(null);
-  const [actionError, setActionError] = useState<string | null>(null);
-  const [nowMs, setNowMs] = useState(() => Date.now());
 
   useEffect(() => {
     if (room?.status !== "PAYMENT_HOLD" || !room.hold_expires_at) {
@@ -90,6 +103,35 @@ function SquadRoomContent() {
     const id = setInterval(() => setNowMs(Date.now()), 1000);
     return () => clearInterval(id);
   }, [room?.status, room?.hold_expires_at]);
+
+  const effectiveRevealedPass = revealedPassOverride ?? revealedPass ?? null;
+  const isUnveiled = Boolean(
+    room &&
+      (room.status === "UNVEILED_T45" ||
+        room.status === "CHECKED_IN" ||
+        mysteryMatch?.is_revealed ||
+        effectiveRevealedPass)
+  );
+
+  const handleReachZero = useCallback(async () => {
+    if (!room || room.status !== "MYSTERY_LOCKED") return;
+    try {
+      const res = await fetchRevealStatus(room.room_code);
+      if (res.is_revealed && res.revealed_pass) {
+        setRevealedPassOverride(res.revealed_pass);
+        await refresh();
+      }
+    } catch {
+      // Realtime PASS_REVEALED or manual refresh will recover cleanly
+    }
+  }, [room, refresh]);
+
+  const countdown = useCountdown({
+    revealAt: mysteryMatch?.reveal_at,
+    serverTime: squadState?.server_time,
+    isRevealed: isUnveiled,
+    onReachZero: () => void handleReachZero(),
+  });
 
   if (authLoading || roomLoading) {
     return <SquadRoomSkeleton />;
@@ -109,9 +151,17 @@ function SquadRoomContent() {
       room.status === "PAYMENT_HOLD" ||
       room.status === "MYSTERY_LOCKED");
 
-  const isPastRevealWindow = Boolean(
+  const showRevealStage =
+    room &&
     mysteryMatch &&
-      (mysteryMatch.is_revealed ||
+    (room.status === "MYSTERY_LOCKED" ||
+      room.status === "UNVEILED_T45" ||
+      room.status === "CHECKED_IN" ||
+      isUnveiled);
+
+  const isPastRevealWindow = Boolean(
+    isUnveiled ||
+      (mysteryMatch &&
         new Date(mysteryMatch.reveal_at).getTime() <=
           (squadState?.server_time ? new Date(squadState.server_time).getTime() : Date.now()))
   );
@@ -179,8 +229,29 @@ function SquadRoomContent() {
     }
   }
 
+  async function handleFastForward() {
+    if (!room) return;
+    setWarping(true);
+    setActionError(null);
+    countdown.triggerVisualWarp();
+    try {
+      const res = await triggerDemoFastForward(room.room_code);
+      if (res.revealed_pass) {
+        setRevealedPassOverride(res.revealed_pass);
+      }
+      setActionBanner("T-45 Time-Warp complete! Venue unveiled & Swiggy Scenes paired.");
+      await refresh();
+    } catch (err) {
+      setActionError(
+        err instanceof ApiError ? err.message : "Time-Warp failed. Please try again."
+      );
+    } finally {
+      setWarping(false);
+    }
+  }
+
   const matchActionSlot =
-    room && mysteryMatch && !mysteryMatch.is_revealed ? (
+    room && mysteryMatch && !isUnveiled ? (
       <div className="flex flex-wrap items-center gap-2.5">
         {myPaid ? (
           <span
@@ -358,6 +429,41 @@ function SquadRoomContent() {
             </div>
           )}
 
+          {/* Phase 6: Presenter Time-Warp + Countdown -> 3D Card-Flip Reveal */}
+          {showRevealStage && mysteryMatch && (
+            <div className="space-y-4">
+              <DemoTimeWarpBar
+                visible={room.status === "MYSTERY_LOCKED" && !isUnveiled}
+                warping={warping}
+                onFastForward={handleFastForward}
+              />
+
+              <RevealCardFlip
+                isRevealed={isUnveiled}
+                revealedPass={effectiveRevealedPass}
+                frontFace={
+                  <MysteryCountdown
+                    budgetTierInr={room.budget_tier_inr}
+                    paxCount={totalMembers}
+                    slotTime={room.slot_time}
+                    formattedCountdown={countdown.formatted}
+                    isWarping={countdown.isWarping}
+                    mysteryMatch={mysteryMatch}
+                    rerollSlot={
+                      <ReRollButton
+                        tokensRemaining={studentProfile.monthly_rerolls_remaining}
+                        isRevealed={isUnveiled}
+                        isPastRevealWindow={isPastRevealWindow}
+                        rerolling={rerolling}
+                        onConfirmReroll={handleConfirmReroll}
+                      />
+                    }
+                  />
+                }
+              />
+            </div>
+          )}
+
           <SquadLobby
             room={room}
             vibeCounts={vibeCounts}
@@ -368,11 +474,11 @@ function SquadRoomContent() {
             matching={matchLoading}
             matchError={matchError}
             matchSuggestions={matchSuggestions}
-            mysteryMatch={mysteryMatch}
+            mysteryMatch={showRevealStage ? null : mysteryMatch}
             matchActionSlot={matchActionSlot}
           />
 
-          {mysteryMatch && !mysteryMatch.is_revealed && room.status !== "CANCELLED_DINECASH" && (
+          {mysteryMatch && !showRevealStage && !isUnveiled && room.status !== "CANCELLED_DINECASH" && (
             <div className="rounded-2xl border border-[#232938] bg-[#141821] p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
@@ -386,7 +492,7 @@ function SquadRoomContent() {
               <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-start">
                 <ReRollButton
                   tokensRemaining={studentProfile.monthly_rerolls_remaining}
-                  isRevealed={mysteryMatch.is_revealed}
+                  isRevealed={isUnveiled}
                   isPastRevealWindow={isPastRevealWindow}
                   rerolling={rerolling}
                   onConfirmReroll={handleConfirmReroll}

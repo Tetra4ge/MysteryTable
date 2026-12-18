@@ -244,3 +244,14 @@ export interface CancelDineCashResponse {
   credited_dinecash_inr: number;
   new_dinecash_balance_inr: number;
 }
+
+export interface RevealStatusResponse {
+  room_code: string;
+  status: RoomStatus;
+  is_revealed: boolean;
+  reveal_at: string;
+  slot_time: string;
+  server_time: string;
+  seconds_remaining: number;
+  revealed_pass: RevealedPass | null;
+}

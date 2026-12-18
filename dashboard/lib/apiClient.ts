@@ -4,6 +4,7 @@ import type {
   HealthResponse,
   LockPassResponse,
   ReRollResponse,
+  RevealStatusResponse,
   SquadStateOut,
   StudentProfile,
 } from "@/types/squad";
@@ -190,4 +191,22 @@ export async function cancelToDineCash(roomCode: string): Promise<CancelDineCash
     requireAuth: true,
     timeoutMs: 10000,
   });
+}
+
+export async function fetchRevealStatus(roomCode: string): Promise<RevealStatusResponse> {
+  return apiFetch<RevealStatusResponse>(`/api/reveals/${encodeURIComponent(roomCode)}/status`, {
+    requireAuth: true,
+    timeoutMs: 15000,
+  });
+}
+
+export async function triggerDemoFastForward(roomCode: string): Promise<RevealStatusResponse> {
+  return apiFetch<RevealStatusResponse>(
+    `/api/reveals/${encodeURIComponent(roomCode)}/demo-fast-forward`,
+    {
+      method: "POST",
+      requireAuth: true,
+      timeoutMs: 25000,
+    }
+  );
 }

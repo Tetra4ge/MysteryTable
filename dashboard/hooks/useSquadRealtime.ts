@@ -40,6 +40,7 @@ export interface UseSquadRealtimeResult {
   room: SquadRoomView | null;
   squadState: SquadStateOut | null;
   mysteryMatch: MysteryClues | null;
+  revealedPass: SquadStateOut["revealed_pass"];
   vibeCounts: Record<VibeTag, number>;
   onlineUserIds: Set<string>;
   loading: boolean;
@@ -433,6 +434,7 @@ export function useSquadRealtime(
     room,
     squadState,
     mysteryMatch: squadState?.mystery_match ?? null,
+    revealedPass: squadState?.revealed_pass ?? null,
     vibeCounts,
     onlineUserIds,
     loading,
