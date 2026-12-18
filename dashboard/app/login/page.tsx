@@ -2,16 +2,7 @@
 
 import { Suspense, useMemo, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import {
-  AlertCircle,
-  CheckCircle2,
-  GraduationCap,
-  KeyRound,
-  Mail,
-  MapPin,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { updateMyCampus } from "@/lib/apiClient";
 import { CAMPUS_HUBS, DEFAULT_CAMPUS_ID, isAcademicEmail } from "@/lib/campus";
@@ -178,17 +169,16 @@ function LoginGateContent() {
   }
 
   return (
-    <div className="mx-auto max-w-md space-y-6 py-6">
+    <div className="mx-auto max-w-md space-y-7 py-8">
       <div className="space-y-2.5 text-center">
-        <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#E5C185]/30 bg-[#E5C185]/10 px-3 py-1 text-[11px] font-semibold tracking-[0.18em] text-[#E5C185] uppercase">
-          <ShieldCheck className="h-3.5 w-3.5" />
+        <p className="text-[10px] font-medium tracking-[0.24em] text-[#8F8B84] uppercase">
           Campus-Gated Access
-        </span>
-        <h1 className="font-display text-4xl font-semibold tracking-tight text-[#F5EFE6]">
+        </p>
+        <h1 className="font-display text-4xl font-normal tracking-[-0.025em] text-[#F3F1EC]">
           Verify your college email
         </h1>
-        <p className="text-sm text-[#A89F94]">
-          Opaque ₹199 / ₹299 / ₹399 Dineout + Scenes combos are unlocked exclusively for verified students.
+        <p className="text-sm leading-relaxed text-[#8F8B84]">
+          Fixed ₹199 / ₹299 / ₹399 Dineout + Scenes tables are reserved exclusively for verified students.
         </p>
       </div>
 
@@ -196,7 +186,7 @@ function LoginGateContent() {
         <div
           role="alert"
           data-testid="login-error-banner"
-          className="flex items-start gap-2.5 rounded-[4px] border border-rose-500/40 bg-rose-500/10 p-3.5 text-sm text-rose-200"
+          className="flex items-start gap-2.5 rounded-[4px] border border-rose-400/30 bg-[#171012] p-3.5 text-sm text-rose-200"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
           <span>{bannerError}</span>
@@ -206,21 +196,20 @@ function LoginGateContent() {
       {infoMessage && (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-[4px] border border-emerald-500/40 bg-emerald-500/10 p-3.5 text-sm text-emerald-200"
+          className="flex items-start gap-2.5 rounded-[4px] border border-emerald-400/30 bg-[#101613] p-3.5 text-sm text-emerald-200"
         >
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
           <span>{infoMessage}</span>
         </div>
       )}
 
-      <div className="rounded-[6px] border border-white/[0.09] bg-[#110F14] p-6 shadow-2xl">
-        <form onSubmit={otpSent ? handleVerifyOtp : handleSendOtp} className="space-y-4">
+      <div className="rounded-[4px] border border-white/[0.1] bg-[#101013] p-6">
+        <form onSubmit={otpSent ? handleVerifyOtp : handleSendOtp} className="space-y-5">
           <div className="space-y-1.5">
             <label
               htmlFor="campus-select"
-              className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#A89F94] uppercase"
+              className="block text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase"
             >
-              <MapPin className="h-3.5 w-3.5 text-[#FC8019]" />
               Campus Hub
             </label>
             <select
@@ -228,7 +217,7 @@ function LoginGateContent() {
               value={selectedCampus}
               onChange={(e) => setSelectedCampus(e.target.value)}
               disabled={busy || demoBusy !== null}
-              className="w-full rounded-[4px] border border-white/[0.1] bg-[#09080B] px-3.5 py-2.5 text-sm text-[#F5EFE6] focus:border-[#E5C185]/60 focus:outline-none"
+              className="w-full rounded-[4px] border border-white/[0.1] bg-[#0A0A0C] px-3.5 py-2.5 text-sm text-[#F3F1EC] focus:border-white/[0.35] focus:outline-none"
             >
               {CAMPUS_HUBS.map((hub) => (
                 <option key={hub.campusId} value={hub.campusId}>
@@ -241,9 +230,8 @@ function LoginGateContent() {
           <div className="space-y-1.5">
             <label
               htmlFor="college-email"
-              className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#A89F94] uppercase"
+              className="block text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase"
             >
-              <Mail className="h-3.5 w-3.5 text-[#FC8019]" />
               College Email
             </label>
             <input
@@ -254,12 +242,10 @@ function LoginGateContent() {
               onChange={(e) => setEmail(e.target.value)}
               disabled={otpSent || busy || demoBusy !== null}
               placeholder="you@college.ac.in"
-              className="w-full rounded-[4px] border border-white/[0.1] bg-[#09080B] px-3.5 py-2.5 text-sm text-[#F5EFE6] placeholder:text-[#6E665E] focus:border-[#E5C185]/60 focus:outline-none disabled:opacity-60"
+              className="w-full rounded-[4px] border border-white/[0.1] bg-[#0A0A0C] px-3.5 py-2.5 text-sm text-[#F3F1EC] placeholder:text-[#5A5752] focus:border-white/[0.35] focus:outline-none disabled:opacity-60"
             />
-            <p className="text-[11px] text-[#6E665E]">
-              Accepted: <code className="text-[#D7CFC5]">*.edu</code>,{" "}
-              <code className="text-[#D7CFC5]">*.ac.in</code>,{" "}
-              <code className="text-[#D7CFC5]">*.edu.in</code>
+            <p className="text-[11px] text-[#6E6B65]">
+              Accepted domains: <span className="text-[#A8A49C]">*.edu, *.ac.in, *.edu.in</span>
             </p>
           </div>
 
@@ -267,9 +253,8 @@ function LoginGateContent() {
             <div className="space-y-1.5">
               <label
                 htmlFor="otp-code"
-                className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#A89F94] uppercase"
+                className="block text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase"
               >
-                <KeyRound className="h-3.5 w-3.5 text-[#FC8019]" />
                 6-Digit Email OTP
               </label>
               <input
@@ -280,7 +265,7 @@ function LoginGateContent() {
                 value={otpCode}
                 onChange={(e) => setOtpCode(e.target.value)}
                 placeholder="123456"
-                className="w-full rounded-[4px] border border-white/[0.1] bg-[#09080B] px-3.5 py-2.5 text-center font-mono text-base tracking-[0.35em] text-[#F5EFE6] placeholder:text-[#6E665E] focus:border-[#E5C185]/60 focus:outline-none"
+                className="w-full rounded-[4px] border border-white/[0.1] bg-[#0A0A0C] px-3.5 py-2.5 text-center font-mono text-base tracking-[0.35em] text-[#F3F1EC] placeholder:text-[#5A5752] focus:border-white/[0.35] focus:outline-none"
               />
             </div>
           )}
@@ -288,7 +273,7 @@ function LoginGateContent() {
           <button
             type="submit"
             disabled={busy || demoBusy !== null}
-            className="w-full cursor-pointer rounded-[4px] bg-[#FC8019] px-4 py-2.5 text-sm font-semibold text-[#080709] transition hover:bg-[#ff9138] disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full cursor-pointer rounded-[4px] bg-[#E86A28] px-4 py-2.5 text-sm font-semibold text-[#0A0A0C] transition hover:bg-[#f27a38] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {busy
               ? "Please wait..."
@@ -305,7 +290,7 @@ function LoginGateContent() {
                 setOtpCode("");
                 setInfoMessage(null);
               }}
-              className="w-full cursor-pointer text-xs font-medium text-[#A89F94] hover:text-[#F5EFE6]"
+              className="w-full cursor-pointer text-xs font-medium text-[#8F8B84] hover:text-[#F3F1EC]"
             >
               Use a different college email
             </button>
@@ -316,29 +301,27 @@ function LoginGateContent() {
       {DEMO_CONTROLS_ENABLED && (
         <div
           data-testid="demo-login-panel"
-          className="space-y-3 rounded-[6px] border border-dashed border-[#E5C185]/35 bg-[#110F14]/80 p-5"
+          className="space-y-3.5 rounded-[4px] border border-white/[0.08] bg-[#0D0D10] p-5"
         >
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] text-[#E5C185] uppercase">
-              <Sparkles className="h-3.5 w-3.5" />
-              Hackathon Demo Accounts
+            <span className="text-[10px] font-semibold tracking-[0.18em] text-[#D6D2CA] uppercase">
+              Demo Student Access
             </span>
-            <span className="rounded-[3px] border border-white/[0.08] bg-[#09080B] px-2 py-0.5 text-[10px] font-medium text-[#A89F94]">
-              1-Click Test
+            <span className="font-mono text-[10px] text-[#6E6B65] uppercase">
+              Instant Sign-In
             </span>
           </div>
-          <p className="text-xs text-[#A89F94]">
+          <p className="text-xs leading-relaxed text-[#8F8B84]">
             Jump straight in with pre-verified student accounts for multi-browser squad testing.
           </p>
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid gap-2.5 sm:grid-cols-2">
             <button
               type="button"
               data-testid="demo-login-student-a"
               disabled={busy || demoBusy !== null}
               onClick={() => void handleDemoLogin("a")}
-              className="flex cursor-pointer items-center justify-center gap-1.5 rounded-[4px] border border-white/[0.1] bg-[#09080B] px-3 py-2.5 text-xs font-semibold text-[#F5EFE6] transition hover:border-[#FC8019]/60 hover:text-white disabled:opacity-60"
+              className="flex cursor-pointer items-center justify-center rounded-[4px] border border-white/[0.1] bg-[#141417] px-3 py-2.5 text-xs font-medium text-[#F3F1EC] transition hover:border-white/[0.28] disabled:opacity-60"
             >
-              <GraduationCap className="h-4 w-4 text-[#FC8019]" />
               {demoBusy === "a" ? "Signing in..." : "Sign in as Student A (Host)"}
             </button>
             <button
@@ -346,9 +329,8 @@ function LoginGateContent() {
               data-testid="demo-login-student-b"
               disabled={busy || demoBusy !== null}
               onClick={() => void handleDemoLogin("b")}
-              className="flex cursor-pointer items-center justify-center gap-1.5 rounded-[4px] border border-white/[0.1] bg-[#09080B] px-3 py-2.5 text-xs font-semibold text-[#F5EFE6] transition hover:border-emerald-500/60 hover:text-white disabled:opacity-60"
+              className="flex cursor-pointer items-center justify-center rounded-[4px] border border-white/[0.1] bg-[#141417] px-3 py-2.5 text-xs font-medium text-[#F3F1EC] transition hover:border-white/[0.28] disabled:opacity-60"
             >
-              <GraduationCap className="h-4 w-4 text-emerald-400" />
               {demoBusy === "b" ? "Signing in..." : "Sign in as Student B (Mate)"}
             </button>
           </div>
