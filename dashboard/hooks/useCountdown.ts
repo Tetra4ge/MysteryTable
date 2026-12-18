@@ -36,14 +36,11 @@ export function useCountdown({
   isRevealed,
   onReachZero,
 }: UseCountdownOptions): UseCountdownResult {
-  const [offsetMs, setOffsetMs] = useState<number>(() => {
-    if (!serverTime) return 0;
-    const parsed = new Date(serverTime).getTime();
-    return Number.isNaN(parsed) ? 0 : parsed - Date.now();
-  });
+  // Server clock minus browser clock; a ref because only the timer reads it.
+  const offsetMsRef = useRef(0);
 
   const [totalSeconds, setTotalSeconds] = useState<number>(() =>
-    isRevealed ? 0 : computeSecondsRemaining(revealAt, offsetMs)
+    computeSecondsRemaining(revealAt, 0)
   );
   const [isWarping, setIsWarping] = useState(false);
 
@@ -58,20 +55,16 @@ export function useCountdown({
     if (!serverTime) return;
     const parsed = new Date(serverTime).getTime();
     if (!Number.isNaN(parsed)) {
-      setOffsetMs(parsed - Date.now());
+      offsetMsRef.current = parsed - Date.now();
     }
   }, [serverTime]);
 
   useEffect(() => {
     hasTriggeredRef.current = false;
-    if (isRevealed) {
-      setTotalSeconds(0);
-      setIsWarping(false);
-      return;
-    }
+    if (isRevealed) return;
 
     const update = () => {
-      const next = computeSecondsRemaining(revealAt, offsetMs);
+      const next = computeSecondsRemaining(revealAt, offsetMsRef.current);
       setTotalSeconds(next);
       if (next === 0 && !hasTriggeredRef.current) {
         hasTriggeredRef.current = true;
@@ -82,16 +75,18 @@ export function useCountdown({
     update();
     const id = setInterval(update, 1000);
     return () => clearInterval(id);
-  }, [revealAt, offsetMs, isRevealed]);
+    // serverTime restarts the timer, so a fresh clock can re-fire onReachZero.
+  }, [revealAt, serverTime, isRevealed]);
 
   const triggerVisualWarp = useCallback(() => {
     setIsWarping(true);
     setTotalSeconds(0);
   }, []);
 
-  const hrs = Math.floor(totalSeconds / 3600);
-  const mins = Math.floor((totalSeconds % 3600) / 60);
-  const secs = totalSeconds % 60;
+  const remaining = isRevealed ? 0 : totalSeconds;
+  const hrs = Math.floor(remaining / 3600);
+  const mins = Math.floor((remaining % 3600) / 60);
+  const secs = remaining % 60;
 
   const hours = String(hrs).padStart(2, "0");
   const minutes = String(mins).padStart(2, "0");
@@ -102,8 +97,8 @@ export function useCountdown({
     minutes,
     seconds,
     formatted: `${hours}:${minutes}:${seconds}`,
-    totalSecondsRemaining: totalSeconds,
-    isWarping,
+    totalSecondsRemaining: remaining,
+    isWarping: isWarping && !isRevealed,
     triggerVisualWarp,
   };
 }
