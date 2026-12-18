@@ -9,6 +9,7 @@ const API_URL = process.env.API_URL || 'http://localhost:8000';
 
 export default defineConfig({
   testDir: './tests',
+  globalSetup: './fixtures/global_setup.ts',
   timeout: 30_000,
   fullyParallel: false,
   workers: 1,

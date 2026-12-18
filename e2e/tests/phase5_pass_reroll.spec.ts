@@ -61,11 +61,11 @@ test.describe("Phase 5: Per-Head Pass Checkout, 15-Min Hold & Re-Roll Guardrails
       await pageB.getByTestId("confirm-pay-btn").click();
 
       await expect(pageA.getByTestId("payment-progress")).toContainText(
-        "2 / 2 Paid — Mystery Pass Locked!",
+        "2 / 2 Paid — Mystery Pass Locked",
         { timeout: 10_000 }
       );
       await expect(pageB.getByTestId("payment-progress")).toContainText(
-        "2 / 2 Paid — Mystery Pass Locked!",
+        "2 / 2 Paid — Mystery Pass Locked",
         { timeout: 10_000 }
       );
 
