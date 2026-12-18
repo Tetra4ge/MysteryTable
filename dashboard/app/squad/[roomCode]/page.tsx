@@ -7,12 +7,7 @@ import {
   AlertCircle,
   ArrowLeft,
   CheckCircle2,
-  Clock,
-  Flame,
-  Leaf,
   Lock,
-  Users,
-  Wallet,
 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { PassCheckoutModal } from "@/components/checkout/PassCheckoutModal";
@@ -256,9 +251,9 @@ function SquadRoomContent() {
         {myPaid ? (
           <span
             data-testid="my-share-locked-badge"
-            className="inline-flex items-center gap-1.5 rounded-[4px] border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-2 text-xs font-bold text-emerald-300"
+            className="inline-flex items-center gap-2 rounded-[4px] border border-white/[0.12] bg-[#16161A] px-3.5 py-2 text-xs font-medium text-[#F3F1EC] tabular-nums"
           >
-            <CheckCircle2 className="h-3.5 w-3.5" />
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
             My Share Locked (₹{room.budget_tier_inr})
           </span>
         ) : (
@@ -269,7 +264,7 @@ function SquadRoomContent() {
               setPayError(null);
               setCheckoutOpen(true);
             }}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-[4px] bg-[#FC8019] px-4 py-2 text-xs font-semibold text-[#080709] shadow-md shadow-[#FC8019]/15 transition hover:bg-[#ff9138]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-[4px] bg-[#E86A28] px-4 py-2 text-xs font-semibold text-[#0A0A0C] transition hover:bg-[#f27a38]"
           >
             <Lock className="h-3.5 w-3.5" />
             Lock My Share (₹{room.budget_tier_inr})
@@ -312,19 +307,18 @@ function SquadRoomContent() {
       {needsJoin ? (
         <div
           data-testid="join-invite-card"
-          className="mx-auto max-w-md space-y-5 rounded-[6px] border border-white/[0.09] bg-[#110F14] p-6 text-center"
+          className="mx-auto max-w-md space-y-5 rounded-[4px] border border-white/[0.1] bg-[#101013] p-6 text-center"
         >
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[5px] border border-[#FC8019]/30 bg-[#FC8019]/12 text-[#FC8019]">
-            <Users className="h-6 w-6" />
-          </div>
-
-          <div className="space-y-1">
-            <h1 className="font-display text-3xl font-semibold text-[#F5EFE6]">
+          <div className="space-y-1.5">
+            <p className="text-[10px] font-medium tracking-[0.2em] text-[#8F8B84] uppercase">
+              Squad Invitation
+            </p>
+            <h1 className="font-display text-3xl font-medium text-[#F3F1EC]">
               Join Squad Room{" "}
-              <span className="font-mono text-2xl text-[#FC8019]">{roomCode}</span>
+              <span className="font-mono text-2xl text-[#E86A28]">{roomCode}</span>
             </h1>
-            <p className="text-xs text-[#A89F94]">
-              Pick your dietary preference to join your friends&apos; live MysteryTable lobby.
+            <p className="text-xs text-[#8F8B84]">
+              Pick your dietary preference to enter your friends&apos; MysteryTable room.
             </p>
           </div>
 
@@ -333,13 +327,12 @@ function SquadRoomContent() {
               type="button"
               data-testid="invite-dietary-veg"
               onClick={() => setJoinDietary("VEG")}
-              className={`flex cursor-pointer items-center justify-center gap-2 rounded-[4px] border py-2.5 text-xs font-bold transition ${
+              className={`cursor-pointer rounded-[4px] border py-2.5 text-xs font-semibold transition-colors ${
                 joinDietary === "VEG"
-                  ? "border-emerald-500 bg-emerald-500/15 text-emerald-300"
-                  : "border-white/[0.09] bg-[#09080B] text-[#D7CFC5]"
+                  ? "border-[#F3F1EC] bg-[#F3F1EC] text-[#0A0A0C]"
+                  : "border-white/[0.1] bg-[#0A0A0C] text-[#9E9A93] hover:border-white/[0.25]"
               }`}
             >
-              <Leaf className="h-4 w-4 text-emerald-400" />
               Pure Veg
             </button>
 
@@ -347,13 +340,12 @@ function SquadRoomContent() {
               type="button"
               data-testid="invite-dietary-nonveg"
               onClick={() => setJoinDietary("NON_VEG")}
-              className={`flex cursor-pointer items-center justify-center gap-2 rounded-[4px] border py-2.5 text-xs font-bold transition ${
+              className={`cursor-pointer rounded-[4px] border py-2.5 text-xs font-semibold transition-colors ${
                 joinDietary === "NON_VEG"
-                  ? "border-[#FC8019] bg-[#FC8019]/15 text-[#FC8019]"
-                  : "border-white/[0.09] bg-[#09080B] text-[#D7CFC5]"
+                  ? "border-[#F3F1EC] bg-[#F3F1EC] text-[#0A0A0C]"
+                  : "border-white/[0.1] bg-[#0A0A0C] text-[#9E9A93] hover:border-white/[0.25]"
               }`}
             >
-              <Flame className="h-4 w-4 text-[#FC8019]" />
               Non-Veg
             </button>
           </div>
@@ -363,7 +355,7 @@ function SquadRoomContent() {
             data-testid="join-squad-confirm"
             disabled={mutating}
             onClick={() => void joinCurrentRoom(joinDietary)}
-            className="w-full cursor-pointer rounded-[4px] bg-[#FC8019] px-4 py-3 text-sm font-semibold text-[#080709] transition hover:bg-[#ff9138] disabled:opacity-60"
+            className="w-full cursor-pointer rounded-[4px] bg-[#E86A28] px-4 py-3 text-sm font-semibold text-[#0A0A0C] transition hover:bg-[#f27a38] disabled:opacity-60"
           >
             {mutating ? "Joining Room..." : "Join Squad Room"}
           </button>
@@ -373,29 +365,25 @@ function SquadRoomContent() {
           {showPaymentProgress && (
             <div
               data-testid="payment-progress"
-              className={`rounded-[6px] border p-4 ${
-                room.status === "MYSTERY_LOCKED"
-                  ? "border-emerald-500/40 bg-emerald-500/10"
-                  : room.status === "PAYMENT_HOLD"
-                    ? "border-amber-500/40 bg-amber-500/10"
-                    : "border-white/[0.09] bg-[#110F14]"
-              }`}
+              className="rounded-[4px] border border-white/[0.1] bg-[#101013] px-5 py-3.5"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  {room.status === "MYSTERY_LOCKED" ? (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                  ) : room.status === "PAYMENT_HOLD" ? (
-                    <Clock className="h-4 w-4 text-amber-400" />
-                  ) : (
-                    <Wallet className="h-4 w-4 text-[#FC8019]" />
-                  )}
-                  <span className="text-xs font-bold text-[#F5EFE6]">
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      room.status === "MYSTERY_LOCKED"
+                        ? "bg-emerald-400"
+                        : room.status === "PAYMENT_HOLD"
+                          ? "bg-amber-400"
+                          : "bg-[#E86A28]"
+                    }`}
+                  />
+                  <span className="text-xs font-medium text-[#F3F1EC] tabular-nums">
                     {room.status === "MYSTERY_LOCKED"
-                      ? `${paidCount} / ${totalMembers} Paid — Mystery Pass Locked!`
+                      ? `${paidCount} / ${totalMembers} Paid — Mystery Pass Locked`
                       : room.status === "PAYMENT_HOLD"
                         ? `${paidCount} / ${totalMembers} Paid — Hold expires in ${formatHoldTimer(room.hold_expires_at, nowMs)}`
-                        : `${paidCount} / ${totalMembers} Paid — Pay per-head share to lock table`}
+                        : `${paidCount} / ${totalMembers} Paid — Prepay per-head share to lock table`}
                   </span>
                 </div>
 
@@ -406,7 +394,7 @@ function SquadRoomContent() {
                       setPayError(null);
                       setCheckoutOpen(true);
                     }}
-                    className="cursor-pointer rounded-[4px] bg-[#FC8019] px-3 py-1.5 text-[11px] font-bold text-[#080709] hover:bg-[#ff9138]"
+                    className="cursor-pointer rounded-[4px] bg-[#E86A28] px-3.5 py-1.5 text-[11px] font-semibold text-[#0A0A0C] hover:bg-[#f27a38]"
                   >
                     Pay ₹{room.budget_tier_inr}
                   </button>
@@ -418,12 +406,12 @@ function SquadRoomContent() {
           {room.status === "CANCELLED_DINECASH" && (
             <div
               data-testid="cancelled-dinecash-banner"
-              className="space-y-1.5 rounded-[6px] border border-white/[0.1] bg-[#110F14] p-5 text-center"
+              className="space-y-1.5 rounded-[4px] border border-white/[0.1] bg-[#101013] p-5 text-center"
             >
-              <p className="font-display text-xl font-semibold text-[#F5EFE6]">
+              <p className="font-display text-xl font-medium text-[#F3F1EC]">
                 Pass Cancelled &amp; Converted to Swiggy DineCash
               </p>
-              <p className="text-xs text-[#A89F94]">
+              <p className="text-xs text-[#8F8B84]">
                 90% of prepaid shares were credited to members&apos; Swiggy DineCash wallet.
               </p>
             </div>
@@ -479,12 +467,12 @@ function SquadRoomContent() {
           />
 
           {mysteryMatch && !showRevealStage && !isUnveiled && room.status !== "CANCELLED_DINECASH" && (
-            <div className="space-y-3 rounded-[6px] border border-white/[0.09] bg-[#110F14] p-5">
+            <div className="space-y-3 rounded-[4px] border border-white/[0.09] bg-[#101013] p-5">
               <div className="flex items-center justify-between">
-                <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A89F94]">
+                <h3 className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8F8B84]">
                   Pre-Reveal Squad Guardrails
                 </h3>
-                <span className="text-[11px] text-[#A89F94]">
+                <span className="text-[11px] text-[#8F8B84] tabular-nums">
                   DineCash Balance: ₹{studentProfile.dinecash_balance_inr}
                 </span>
               </div>
@@ -504,7 +492,7 @@ function SquadRoomContent() {
                     data-testid="cancel-dinecash-btn"
                     disabled={cancelling}
                     onClick={() => void handleCancelDineCash()}
-                    className="cursor-pointer rounded-[4px] border border-white/[0.1] bg-[#09080B] px-3.5 py-2.5 text-xs font-semibold text-[#D7CFC5] transition hover:border-rose-500/50 hover:text-rose-200 disabled:opacity-50"
+                    className="cursor-pointer rounded-[4px] border border-white/[0.1] bg-[#0A0A0C] px-3.5 py-2.5 text-xs font-medium text-[#D6D2CA] transition hover:border-rose-400/50 hover:text-rose-200 disabled:opacity-50"
                   >
                     {cancelling ? "Converting..." : "Cancel to DineCash (90%)"}
                   </button>

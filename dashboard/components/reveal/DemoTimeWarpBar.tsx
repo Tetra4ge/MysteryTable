@@ -1,6 +1,6 @@
 "use client";
 
-import { FastForward, Loader2, Sparkles } from "lucide-react";
+import { FastForward, Loader2 } from "lucide-react";
 
 interface DemoTimeWarpBarProps {
   visible: boolean;
@@ -20,14 +20,14 @@ export function DemoTimeWarpBar({
   return (
     <div
       data-testid="demo-time-warp-bar"
-      className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[#E5C185]/35 bg-[#09080B] px-4 py-3 shadow-lg"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-white/[0.1] bg-[#0D0D10] px-4 py-3"
     >
-      <div className="flex items-center gap-2 text-xs">
-        <span className="inline-flex items-center gap-1 rounded-[3px] border border-[#FC8019]/30 bg-[#FC8019]/12 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FC8019]">
-          <Sparkles className="h-3 w-3" />
-          Simulator Controls
+      <div className="flex items-center gap-3 text-xs">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#E86A28]">
+          Simulator
         </span>
-        <span className="text-[#A89F94]">
+        <span className="text-[#5A5752]">·</span>
+        <span className="text-[#8F8B84]">
           Jump live countdown to T-45:00 &amp; pair Swiggy Scenes
         </span>
       </div>
@@ -37,7 +37,7 @@ export function DemoTimeWarpBar({
         data-testid="time-warp-btn"
         disabled={warping}
         onClick={() => void onFastForward()}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-[4px] bg-[#FC8019] px-4 py-2 text-xs font-semibold text-[#080709] transition hover:bg-[#ff9138] disabled:cursor-not-allowed disabled:opacity-65"
+        className="inline-flex cursor-pointer items-center gap-2 rounded-[4px] bg-[#F3F1EC] px-4 py-2 text-xs font-semibold text-[#0A0A0C] transition hover:bg-[#E86A28] disabled:cursor-not-allowed disabled:opacity-65"
       >
         {warping ? (
           <>
