@@ -258,6 +258,13 @@ def _build_squad_state(
         # Strictly decrypt venue identity ONLY once is_revealed is True (Phase 6 T-45)
         if is_revealed and isinstance(match_row.get("encrypted_venue_payload"), str):
             secret_venue = decrypt_venue_payload(match_row["encrypted_venue_payload"])
+            qr_payload, qr_sig = build_signed_qr_payload(
+                room_code=str(room["room_code"]),
+                pax_count=max(1, len(members)),
+                veg_count=veg_count,
+                non_veg_count=non_veg_count,
+                budget_tier_inr=budget_tier,
+            )
             revealed_pass = {
                 "mystery_token": str(match_row["mystery_token"]),
                 "venue": {
@@ -278,7 +285,8 @@ def _build_squad_state(
                     "estimated_retail_value_inr", est_retail
                 ),
                 "paid_per_head_inr": budget_tier,
-                "qr_signature": match_row.get("qr_signature"),
+                "qr_payload": qr_payload,
+                "qr_signature": match_row.get("qr_signature") or qr_sig,
                 "paired_scenes_event": match_row.get("scenes_event_payload"),
             }
 

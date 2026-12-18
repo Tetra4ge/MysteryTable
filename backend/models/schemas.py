@@ -224,3 +224,45 @@ class CancelDineCashResponse(BaseModel):
     status: str
     credited_dinecash_inr: int = Field(ge=0)
     new_dinecash_balance_inr: int = Field(ge=0)
+
+
+class RevealedVenueView(BaseModel):
+    """Decrypted restaurant identity revealed only at T-45."""
+
+    venue_id: str
+    name: str
+    rating: float
+    address: str
+    locality: str
+    lat: float
+    lng: float
+    distance_km: float
+
+
+class RevealedPassOut(BaseModel):
+    """Full unveiled MysteryTable pass including QR payload and paired Scenes event."""
+
+    mystery_token: str
+    venue: RevealedVenueView
+    veg_count: int = Field(ge=0)
+    non_veg_count: int = Field(ge=0)
+    veg_combo_items: list[str] = Field(default_factory=list)
+    non_veg_combo_items: list[str] = Field(default_factory=list)
+    estimated_retail_value_inr: int = Field(ge=0)
+    paid_per_head_inr: int = Field(ge=0)
+    qr_payload: str
+    qr_signature: str | None = None
+    paired_scenes_event: ScenesEvent | None = None
+
+
+class RevealStatusResponse(BaseModel):
+    """Server-enforced T-45 countdown and reveal status response."""
+
+    room_code: str
+    status: str
+    is_revealed: bool
+    reveal_at: str
+    slot_time: str
+    server_time: str
+    seconds_remaining: int = Field(ge=0)
+    revealed_pass: RevealedPassOut | None = None
