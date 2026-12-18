@@ -12,10 +12,14 @@ import {
 import { useAuth } from "@/components/auth/AuthProvider";
 import { PassCheckoutModal } from "@/components/checkout/PassCheckoutModal";
 import { ReRollButton } from "@/components/checkout/ReRollButton";
+import { McpTraceDrawer } from "@/components/inspector/McpTraceDrawer";
 import { SquadLobby } from "@/components/lobby/SquadLobby";
+import { BlurredRadiusMap } from "@/components/reveal/BlurredRadiusMap";
 import { DemoTimeWarpBar } from "@/components/reveal/DemoTimeWarpBar";
 import { MysteryCountdown } from "@/components/reveal/MysteryCountdown";
+import { QrRedemptionPass } from "@/components/reveal/QrRedemptionPass";
 import { RevealCardFlip } from "@/components/reveal/RevealCardFlip";
+import { ScenesCrossSellCard } from "@/components/reveal/ScenesCrossSellCard";
 import { LoadingPulse } from "@/components/ui/LoadingPulse";
 import { useCountdown } from "@/hooks/useCountdown";
 import { useSquadRealtime } from "@/hooks/useSquadRealtime";
@@ -58,6 +62,7 @@ function SquadRoomContent() {
   const [rerolling, setRerolling] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [warping, setWarping] = useState(false);
+  const [traceOpen, setTraceOpen] = useState(false);
   const [revealedPassOverride, setRevealedPassOverride] = useState<RevealedPass | null>(null);
   const [actionBanner, setActionBanner] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -273,8 +278,16 @@ function SquadRoomContent() {
       </div>
     ) : undefined;
 
+  const campusCoords = room ? { lat: room.campus_lat, lng: room.campus_lng } : null;
+  const canInspect =
+    process.env.NEXT_PUBLIC_ENABLE_DEMO_CONTROLS === "true" && room && !needsJoin;
+
   return (
-    <div className="space-y-5" data-testid="squad-room-page">
+    <div
+      data-trace-open={traceOpen || undefined}
+      className={traceOpen ? "grid items-start gap-6 lg:grid-cols-[440px_1fr]" : undefined}
+    >
+    <div className="min-w-0 space-y-5" data-testid="squad-room-page">
       <Link
         href="/lobby"
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-400 hover:text-zinc-200"
@@ -282,6 +295,17 @@ function SquadRoomContent() {
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to Lobby
       </Link>
+
+      {canInspect && (
+        <button
+          type="button"
+          data-testid="toggle-trace-drawer-btn"
+          onClick={() => setTraceOpen(!traceOpen)}
+          className="ml-4 cursor-pointer text-xs font-semibold text-[#E86A28] hover:text-[#f27a38]"
+        >
+          Under the Hood: Live Swiggy MCP Agent
+        </button>
+      )}
 
       {(error || actionError) && (
         <div
@@ -429,6 +453,28 @@ function SquadRoomContent() {
               <RevealCardFlip
                 isRevealed={isUnveiled}
                 revealedPass={effectiveRevealedPass}
+                qrSlot={
+                  effectiveRevealedPass && (
+                    <QrRedemptionPass pass={effectiveRevealedPass} roomCode={room.room_code} />
+                  )
+                }
+                mapSlot={
+                  effectiveRevealedPass && campusCoords && (
+                    <BlurredRadiusMap
+                      campusCoords={campusCoords}
+                      blurredZone={mysteryMatch.blurred_zone}
+                      revealedVenue={effectiveRevealedPass.venue}
+                    />
+                  )
+                }
+                scenesSlot={
+                  effectiveRevealedPass && (
+                    <ScenesCrossSellCard
+                      event={effectiveRevealedPass.paired_scenes_event}
+                      locality={effectiveRevealedPass.venue.locality}
+                    />
+                  )
+                }
                 frontFace={
                   <MysteryCountdown
                     budgetTierInr={room.budget_tier_inr}
@@ -437,6 +483,16 @@ function SquadRoomContent() {
                     formattedCountdown={countdown.formatted}
                     isWarping={countdown.isWarping}
                     mysteryMatch={mysteryMatch}
+                    mapSlot={
+                      // Unmounted after reveal so only one map is ever live.
+                      !isUnveiled && campusCoords ? (
+                        <BlurredRadiusMap
+                          key={mysteryMatch.mystery_token}
+                          campusCoords={campusCoords}
+                          blurredZone={mysteryMatch.blurred_zone}
+                        />
+                      ) : undefined
+                    }
                     rerollSlot={
                       <ReRollButton
                         tokensRemaining={studentProfile.monthly_rerolls_remaining}
@@ -516,6 +572,8 @@ function SquadRoomContent() {
           />
         </div>
       ) : null}
+    </div>
+    {traceOpen && <McpTraceDrawer roomCode={roomCode} onClose={() => setTraceOpen(false)} />}
     </div>
   );
 }

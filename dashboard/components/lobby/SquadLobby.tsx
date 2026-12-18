@@ -150,8 +150,9 @@ export function SquadLobby({
       </div>
 
       {/* Roster & Live Voting Grid */}
-      <div className="grid gap-6 lg:grid-cols-5">
-        <div className="space-y-4 rounded-[4px] border border-white/[0.09] bg-[#101013] p-5 lg:col-span-3">
+      <div className="@container">
+      <div className="grid gap-6 @xl:grid-cols-5">
+        <div className="space-y-4 rounded-[4px] border border-white/[0.09] bg-[#101013] p-5 @xl:col-span-3">
           <h2 className="font-display text-2xl font-medium text-[#F3F1EC]">
             Live Squad Roster
           </h2>
@@ -163,7 +164,7 @@ export function SquadLobby({
           />
         </div>
 
-        <div className="space-y-4 rounded-[4px] border border-white/[0.09] bg-[#101013] p-5 lg:col-span-2">
+        <div className="space-y-4 rounded-[4px] border border-white/[0.09] bg-[#101013] p-5 @xl:col-span-2">
           <h2 className="font-display text-2xl font-medium text-[#F3F1EC]">
             Your Preferences
           </h2>
@@ -177,6 +178,7 @@ export function SquadLobby({
             onChangeVibe={onChangeVibe}
           />
         </div>
+      </div>
       </div>
 
       {/* Host Action Footer / Mystery Match Clues */}
@@ -240,7 +242,7 @@ export function SquadLobby({
             )}
           </div>
         </div>
-      ) : (
+      ) : matchActionSlot || isLobbyOpen ? (
         <div className="space-y-4 rounded-[4px] border border-white/[0.09] bg-[#101013] p-5">
           {matchError && (
             <div
@@ -306,7 +308,7 @@ export function SquadLobby({
             </p>
           )}
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

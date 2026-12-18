@@ -73,9 +73,9 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#0A0A0C]/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link href="/" className="group flex items-baseline gap-3">
-          <span className="font-display text-xl font-medium tracking-[-0.02em] text-[#F3F1EC] transition-colors group-hover:text-white sm:text-2xl">
+          <span className="font-display text-base font-medium whitespace-nowrap tracking-[-0.02em] text-[#F3F1EC] transition-colors group-hover:text-white sm:text-2xl">
             Swiggy MysteryTable
           </span>
           <span className="hidden text-[10px] font-medium uppercase tracking-[0.22em] text-[#7A7670] sm:inline">
@@ -95,7 +95,8 @@ export function Navbar() {
               variant={badgeVariant}
               pulse={pulse}
             >
-              {badgeText}
+              {/* Phones only have room for the dot; the text stays for screen readers. */}
+              <span className="sr-only sm:not-sr-only">{badgeText}</span>
             </StatusBadge>
           </button>
 
@@ -107,7 +108,7 @@ export function Navbar() {
                 className="inline-flex items-center gap-2 rounded-[4px] border border-white/[0.1] bg-[#141417] px-3 py-1 text-xs font-medium text-[#F3F1EC] transition hover:border-white/[0.22]"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                <span className="max-w-[120px] truncate">
+                <span className="max-w-[56px] truncate sm:max-w-[120px]">
                   {studentProfile?.display_name ??
                     user?.email?.split("@")[0] ??
                     "Verified Student"}

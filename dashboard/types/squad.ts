@@ -125,6 +125,24 @@ export interface McpTraceLog {
   created_at: string;
 }
 
+export interface RedactionDiffSummary {
+  mystery_token: string | null;
+  is_revealed: boolean;
+  sealed_fields: string[];
+  exposed_student_clues: string[];
+  blurred_radius_meters: number | null;
+}
+
+export interface McpTraceBundle {
+  room_code: string;
+  total_calls: number;
+  total_latency_ms: number;
+  live_calls_count: number;
+  replay_calls_count: number;
+  steps: McpTraceLog[];
+  redaction_diff: RedactionDiffSummary | null;
+}
+
 export interface SquadRoom {
   id: string;
   room_code: string;

@@ -3,6 +3,7 @@ import type {
   CancelDineCashResponse,
   HealthResponse,
   LockPassResponse,
+  McpTraceBundle,
   ReRollResponse,
   RevealStatusResponse,
   SquadStateOut,
@@ -209,4 +210,11 @@ export async function triggerDemoFastForward(roomCode: string): Promise<RevealSt
       timeoutMs: 25000,
     }
   );
+}
+
+export async function fetchMcpTrace(roomCode: string): Promise<McpTraceBundle> {
+  return apiFetch<McpTraceBundle>(`/api/mcp-trace/${encodeURIComponent(roomCode)}`, {
+    requireAuth: true,
+    timeoutMs: 10000,
+  });
 }
