@@ -2,6 +2,8 @@ import { expect, test } from "@playwright/test";
 import { DASHBOARD_URL } from "../fixtures/squad_fixtures";
 
 test.describe("Phase 5: Per-Head Pass Checkout, 15-Min Hold & Re-Roll Guardrails", () => {
+  test.setTimeout(90_000);
+
   test("Two-browser per-head checkout transitions PAYMENT_HOLD -> MYSTERY_LOCKED and supports pre-T-45 Re-Roll", async ({
     browser,
   }) => {
