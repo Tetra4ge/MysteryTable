@@ -370,15 +370,13 @@ async def enforce_hold_expiry_if_needed(
     return updated_room, updated_members, None, True
 
 
-def _commit_lock_pass_sync(
+def _mark_member_paid_sync(
     room_id: str,
     member_id: str,
     paid_amount_inr: int,
     now_iso: str,
-    new_room_status: str,
-    hold_expires_at: str | None,
-    qr_signature: str | None,
-) -> None:
+) -> list[dict[str, Any]]:
+    """Record one share, then return the roster as it stands after that write."""
     admin = get_supabase_admin()
     admin.table("squad_members").update(
         {
@@ -388,12 +386,39 @@ def _commit_lock_pass_sync(
         }
     ).eq("id", member_id).execute()
 
+    res = (
+        admin.table("squad_members")
+        .select("id, dietary_pref, payment_status")
+        .eq("room_id", room_id)
+        .execute()
+    )
+    return [row for row in (res.data or []) if isinstance(row, dict)]
+
+
+def _advance_payment_state_sync(
+    room_id: str,
+    new_room_status: str,
+    hold_expires_at: str | None,
+    qr_signature: str | None,
+) -> str:
+    """Move the room forward only if it is still collecting payments; return its status."""
+    admin = get_supabase_admin()
     if qr_signature is not None:
         admin.table("mystery_matches").update({"qr_signature": qr_signature}).eq("room_id", room_id).execute()
 
-    admin.table("squad_rooms").update(
-        {"status": new_room_status, "hold_expires_at": hold_expires_at}
-    ).eq("id", room_id).execute()
+    # A slower request must not push a locked or cancelled room back into a hold.
+    updated = (
+        admin.table("squad_rooms")
+        .update({"status": new_room_status, "hold_expires_at": hold_expires_at})
+        .eq("id", room_id)
+        .in_("status", ["YIELD_MATCHED", "PAYMENT_HOLD"])
+        .execute()
+    )
+    if updated.data:
+        return new_room_status
+
+    current = admin.table("squad_rooms").select("status").eq("id", room_id).limit(1).execute()
+    return str(current.data[0]["status"])
 
 
 def _get_student_reroll_state_sync(user_id: str) -> tuple[int, str]:
@@ -683,20 +708,23 @@ async def lock_squad_pass(
         )
 
     now = datetime.now(timezone.utc)
-    now_iso = now.isoformat()
-    updated_members = [
-        {**m, "payment_status": "PAID", "paid_amount_inr": budget_tier, "paid_at": now_iso}
-        if str(m["id"]) == str(caller_member["id"])
-        else m
-        for m in members
-    ]
-    paid_count = sum(1 for m in updated_members if str(m.get("payment_status")).upper() == "PAID")
+    # Count payments from a read taken after our own write, so that when two members
+    # pay at once, whichever writes last sees both shares.
+    fresh_members = await asyncio.to_thread(
+        _mark_member_paid_sync,
+        str(room["id"]),
+        str(caller_member["id"]),
+        budget_tier,
+        now.isoformat(),
+    )
+    total_members = max(1, len(fresh_members))
+    paid_count = sum(1 for m in fresh_members if str(m.get("payment_status")).upper() == "PAID")
 
     qr_sig: str | None = None
     if paid_count >= total_members:
         new_status = "MYSTERY_LOCKED"
         hold_expires_at: str | None = None
-        veg_count, non_veg_count = compute_dietary_split(updated_members)
+        veg_count, non_veg_count = compute_dietary_split(fresh_members)
         _, qr_sig = build_signed_qr_payload(
             room_code=str(room["room_code"]),
             pax_count=total_members,
@@ -713,16 +741,15 @@ async def lock_squad_pass(
             else (now + timedelta(minutes=15)).isoformat()
         )
 
-    await asyncio.to_thread(
-        _commit_lock_pass_sync,
+    new_status = await asyncio.to_thread(
+        _advance_payment_state_sync,
         str(room["id"]),
-        str(caller_member["id"]),
-        budget_tier,
-        now_iso,
         new_status,
         hold_expires_at,
         qr_sig,
     )
+    if new_status != "PAYMENT_HOLD":
+        hold_expires_at = None
 
     await broadcast_room_event(
         room_code=str(room["room_code"]),

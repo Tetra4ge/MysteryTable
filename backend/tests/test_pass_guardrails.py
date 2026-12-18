@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 from collections.abc import Iterator
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
@@ -37,6 +38,7 @@ class _FakeTableQuery:
         self._store = store
         self._table_name = table_name
         self._filters: dict[str, Any] = {}
+        self._in_filters: dict[str, list[Any]] = {}
         self._upsert_row: dict[str, Any] | None = None
         self._update_patch: dict[str, Any] | None = None
         self._delete_mode = False
@@ -47,6 +49,10 @@ class _FakeTableQuery:
 
     def eq(self, col: str, val: Any) -> _FakeTableQuery:
         self._filters[col] = val
+        return self
+
+    def in_(self, col: str, values: list[Any]) -> _FakeTableQuery:
+        self._in_filters[col] = list(values)
         return self
 
     def order(self, *_args: Any, **_kwargs: Any) -> _FakeTableQuery:
@@ -81,6 +87,7 @@ class _FakeTableQuery:
             row
             for row in rows
             if all(row.get(col) == val for col, val in self._filters.items())
+            and all(row.get(col) in values for col, values in self._in_filters.items())
         ]
         if self._delete_mode:
             rows[:] = [
@@ -258,6 +265,53 @@ def test_lock_pass_transitions_to_hold_then_mystery_locked_with_qr(
     assert body2["paid_count"] == 2
     assert body2["hold_expires_at"] is None
     assert store["mystery_matches"][0]["qr_signature"] is not None
+
+
+def _stale_bundle(store: dict[str, list[dict[str, Any]]]) -> tuple[Any, Any, Any]:
+    """Copy of the room as a concurrent request would have read it before any write."""
+    return copy.deepcopy(
+        (store["squad_rooms"][0], store["squad_members"], store["mystery_matches"][0])
+    )
+
+
+def test_simultaneous_payments_still_lock_the_pass(
+    client_and_store: tuple[TestClient, dict[str, list[dict[str, Any]]], dict[str, StudentProfileOut]],
+) -> None:
+    client, store, active = client_and_store
+    before_any_payment = _stale_bundle(store)
+
+    with patch(
+        "routers.squads._load_room_bundle_sync",
+        side_effect=lambda _code: copy.deepcopy(before_any_payment),
+    ):
+        client.post("/api/squads/MYST-5555/lock-pass")
+        active["student"] = _student("stu-b", "b@campus.ac.in", "Meera")
+        resp = client.post("/api/squads/MYST-5555/lock-pass")
+
+    assert resp.json()["status"] == "MYSTERY_LOCKED"
+    assert resp.json()["paid_count"] == 2
+    assert store["squad_rooms"][0]["status"] == "MYSTERY_LOCKED"
+    assert store["squad_rooms"][0]["hold_expires_at"] is None
+    assert store["mystery_matches"][0]["qr_signature"] is not None
+
+
+def test_late_hold_write_does_not_unlock_a_locked_room(
+    client_and_store: tuple[TestClient, dict[str, list[dict[str, Any]]], dict[str, StudentProfileOut]],
+) -> None:
+    client, store, _active = client_and_store
+    before_any_payment = _stale_bundle(store)
+    # Another request locked the room after this one had already read it.
+    store["squad_rooms"][0]["status"] = "MYSTERY_LOCKED"
+
+    with patch(
+        "routers.squads._load_room_bundle_sync",
+        side_effect=lambda _code: copy.deepcopy(before_any_payment),
+    ):
+        resp = client.post("/api/squads/MYST-5555/lock-pass")
+
+    assert resp.json()["status"] == "MYSTERY_LOCKED"
+    assert resp.json()["hold_expires_at"] is None
+    assert store["squad_rooms"][0]["status"] == "MYSTERY_LOCKED"
 
 
 def test_hold_expiry_resets_to_lobby_open(
