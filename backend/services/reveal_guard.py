@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from fastapi import HTTPException, status
@@ -18,6 +18,8 @@ from services.clue_masker import build_signed_qr_payload, decrypt_venue_payload
 from services.yield_matcher import compute_dietary_split
 
 logger = logging.getLogger("mysterytable.services.reveal_guard")
+
+_IST = timezone(timedelta(hours=5, minutes=30))
 
 
 def _http_error(status_code: int, code: str, message: str) -> HTTPException:
@@ -207,6 +209,7 @@ async def get_or_trigger_reveal(
             radius_km=5.0,
             room_id=room_id,
             campus_id=str(room["campus_id"]),
+            on_date=(_parse_iso_utc(room["slot_time"]) or server_now).astimezone(_IST).date(),
         )
     except Exception as exc:
         logger.warning("Scenes MCP discover_events failed for room=%s: %s", room_code, exc)

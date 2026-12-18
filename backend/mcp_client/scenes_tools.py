@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
+from datetime import date, datetime
 from typing import Any
 
 from mcp_client.dineout_tools import haversine_km
@@ -41,6 +42,26 @@ def _infer_category(title: str, explicit_category: Any = None) -> str:
     if any(kw in lowered for kw in ("live", "acoustic", "concert", "music", "dj", "gig")):
         return "Live Music"
     return "Live Event"
+
+
+def runs_on(date_label: str, on: date) -> bool | None:
+    """Whether a Scenes date label covers `on`; None when the label cannot be read.
+
+    Swiggy sends labels without a year, such as "Sat, 19 Dec" or "Fri, 18 Dec onwards".
+    """
+    match = re.search(r"(\d{1,2})\s+([A-Za-z]{3})", date_label)
+    if not match:
+        return None
+    try:
+        start = datetime.strptime(f"{match[1]} {match[2]} {on.year}", "%d %b %Y").date()
+    except ValueError:
+        return None
+    if "onwards" not in date_label.lower():
+        return start == on
+    # A start date far ahead of the reservation belongs to the previous year.
+    if (start - on).days > 180:
+        start = start.replace(year=on.year - 1)
+    return start <= on
 
 
 def _extract_events_list(payload: dict[str, Any]) -> list[dict[str, Any]]:
@@ -110,6 +131,7 @@ async def discover_nearby_events(
     room_id: str | None = None,
     campus_id: str = "blr-koramangala",
     enrich_top_event: bool = True,
+    on_date: date | None = None,
 ) -> list[ScenesEvent]:
     """Query Swiggy Scenes MCP around the revealed cafe and sort by proximity & affordability."""
     payload, _ = await connector.call_tool(
@@ -127,11 +149,15 @@ async def discover_nearby_events(
             continue
         if radius_km > 0 and ev.distance_from_cafe_km is not None and ev.distance_from_cafe_km > radius_km:
             continue
+        if on_date is not None and runs_on(ev.start_time_display, on_date) is False:
+            continue
         events.append(ev)
 
     # Sort events with known cafe proximity first (closest ascending), then student-friendly price
     events.sort(
         key=lambda e: (
+            # Events with a readable date outrank ones we could not check.
+            on_date is not None and runs_on(e.start_time_display, on_date) is None,
             e.distance_from_cafe_km is None,
             e.distance_from_cafe_km if e.distance_from_cafe_km is not None else float("inf"),
             e.price_inr if e.price_inr is not None else 999_999,
