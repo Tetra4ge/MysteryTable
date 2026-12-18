@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle, ArrowRight } from "lucide-react";
@@ -17,7 +17,16 @@ import {
 import { getSupabaseBrowserClient, isSupabaseBrowserConfigured } from "@/lib/supabaseClient";
 import type { BudgetTierInr, DietaryPref, SquadRoom, VibeTag } from "@/types/squad";
 
-export default function LobbyPage() {
+function LobbySkeleton() {
+  return (
+    <div className="space-y-4">
+      <LoadingPulse className="h-24 w-full rounded-[4px]" />
+      <LoadingPulse className="h-80 w-full rounded-[4px]" />
+    </div>
+  );
+}
+
+function LobbyContent() {
   const router = useRouter();
   const { user, studentProfile, loading } = useAuth();
 
@@ -165,12 +174,7 @@ export default function LobbyPage() {
   }
 
   if (loading) {
-    return (
-      <div className="space-y-4">
-        <LoadingPulse className="h-24 w-full rounded-[4px]" />
-        <LoadingPulse className="h-80 w-full rounded-[4px]" />
-      </div>
-    );
+    return <LobbySkeleton />;
   }
 
   const rerollsRemaining = studentProfile?.monthly_rerolls_remaining ?? 1;
@@ -529,5 +533,14 @@ export default function LobbyPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function LobbyPage() {
+  // Slot options depend on the current time, which cannot be prerendered.
+  return (
+    <Suspense fallback={<LobbySkeleton />}>
+      <LobbyContent />
+    </Suspense>
   );
 }
