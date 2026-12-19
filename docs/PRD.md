@@ -515,7 +515,7 @@ erDiagram
 $$\text{RevPASH} = \frac{\text{Total Revenue in Window}}{\text{Available Seats} \times \text{Operating Hours}}$$
 
 - **Baseline (2:30 PM – 6:30 PM, 40-seat cafe):** ~30% utilization (12 seats/hr) at ₹180 avg spend = **₹54 RevPASH**.
-- **With MysteryTable (+3 Mystery Squads of 4):** +12 seats/hr at ₹249 avg prepaid pass = incremental **+₹75 RevPASH (+139% afternoon lift)** with predictable batch kitchen prep.
+- **With MysteryTable (+3 Mystery Squads of 4):** +12 seats/hr at ₹249 avg prepaid pass = **₹72.68 RevPASH (+₹18.68, +34.6% afternoon lift)** with predictable batch kitchen prep. These are gross figures on assumed, not measured, inputs.
 
 ### 12.2 Swiggy Take-Rate & Cross-Sell Math
 - **Group Table AOV:** ₹800 – ₹1,200 per 4-student squad (vs. ~₹180 solo Food delivery).

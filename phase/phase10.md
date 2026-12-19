@@ -88,10 +88,10 @@ $$\text{RevPASH} = \frac{\text{Total Restaurant Revenue in Window}}{\text{Availa
 
 | Line Item (40-Seat Cafe, 2:30–6:30 PM Window = 160 Seat-Hours/Day) | Baseline (Without MysteryTable) | With MysteryTable (+3 Squads of 4) |
 | :--- | :--- | :--- |
-| **Occupied Seat-Hours / Afternoon** | ~48 seat-hrs (30% utilization) | **96 seat-hrs (60% utilization)** |
+| **Occupied Seat-Hours / Afternoon** | ~48 seat-hrs (30% utilization) | **60 seat-hrs (37.5% utilization)** |
 | **Incremental Mystery Covers** | 0 | **+12 prepaid student covers/day** |
 | **Avg Spend / Mystery Cover** | ₹180 (existing walk-in mix) | **₹249 blended** (`₹199` / `₹299` mix) |
-| **Afternoon Revenue** | ₹8,640 | **₹11,628+ (+34.6% lift, pure off-peak margin)** |
+| **Afternoon Revenue** | ₹8,640 | **₹11,628+ (+34.6% gross lift, before commission, tax and food cost)** |
 | **Afternoon RevPASH** | **₹54.00 / seat-hr** | **₹72.68 / seat-hr** |
 
 ### 4.2 Swiggy Ecosystem Lift
