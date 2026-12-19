@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><style>
+@page{size:1280px 720px;margin:0}*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,Helvetica,Arial,sans-serif;background:#0b0b0d;color:#f3f1ec;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{width:1280px;height:720px;padding:52px 64px;position:relative;overflow:hidden;page-break-after:always}
+h1{font:500 44px/1.15 Georgia,serif;margin-bottom:10px}.k{color:#E86A28;font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+.sub{color:#b9b5ad;font-size:20px;margin-bottom:28px}.row{display:flex;gap:20px}.card{flex:1;background:#141417;border:1px solid #2a2a30;border-radius:8px;padding:22px}
+.card b{display:block;font:500 40px Georgia,serif;color:#E86A28;margin-bottom:8px}.card h3{font-size:19px;margin-bottom:10px}.card p,li{color:#c9c5bd;font-size:17px;line-height:1.5}ul{padding-left:20px}
+.foot{position:absolute;left:64px;right:64px;bottom:26px;color:#77736c;font-size:13px}
+.shot{flex:1;text-align:center}.shot div{height:380px;border:1px solid #2a2a30;border-radius:8px;overflow:hidden}.shot img{width:100%;height:100%;object-fit:cover;object-position:left top}.shot p{margin-top:12px;font-size:16px;color:#c9c5bd}
+table{width:100%;border-collapse:collapse;font-size:17px}td,th{padding:12px 14px;border-bottom:1px solid #2a2a30;text-align:left}th{color:#8f8b84;font-weight:500}
+.bar{display:flex;align-items:flex-end;gap:40px;height:300px;margin-top:10px}.bar div{width:150px;background:#3a3a42;border-radius:6px 6px 0 0;text-align:center;font:500 28px Georgia,serif;padding-top:12px}.bar div.on{background:#E86A28;color:#0b0b0d}.lbl{display:flex;gap:40px;margin-top:10px;color:#b9b5ad}.lbl span{width:150px;text-align:center}
+</style>
+<section><div class="k">1 · The problem</div><h1>Students order in. Cafes sit empty.</h1><div class="sub">Weekday afternoons, 2:30 to 6:30 PM, near campus.</div>
+<div class="row"><div class="card"><h3>Students</h3><p>Sitting down with friends means an unknown final bill and an awkward split, so ordering in wins.</p></div>
+<div class="card"><h3>Cafes</h3><p>Seats and kitchen staff are idle between lunch and dinner. A public discount would cheapen the dinner price.</p></div>
+<div class="card"><h3>What we are testing next</h3><p>A short campus survey and a 48-hour sign-up test: do students hit these problems, and will they book at ₹199 without knowing the name?</p></div></div>
+<div class="foot">These are our hypotheses. Survey and sign-up results are not in yet.</div></section>
+<section><div class="k">2 · The solution</div><h1>Swiggy MysteryTable</h1><div class="sub">A table for your squad: one fixed price, name revealed 45 minutes before.</div>
+<div class="row"><div class="card"><b>Opaque</b><h3>The discount never carries the cafe's name</h3><p>Students see clues, rating, distance and a blurred zone.</p></div>
+<div class="card"><b>T-45</b><h3>Sealed until it is too late to cherry-pick</h3><p>Verified college email, off-peak weekdays only, non-refundable after the reveal.</p></div>
+<div class="card"><b>₹199+</b><h3>No bill shock</h3><p>₹199, ₹299 or ₹399 per head, all inclusive, each friend prepays their own share.</p></div></div></section>
+<section><div class="k">3 · The journey</div><h1>Four steps, on the working prototype</h1><div class="sub">Squad lobby → Swiggy Dineout match → prepaid lock → T-45 reveal with a Swiggy Scenes event.</div>
+<div class="row"><div class="shot"><div><img src="assets/1-lobby.png"></div><p>1. Friends join live</p></div><div class="shot"><div><img src="assets/2-match.png"></div><p>2. Sealed match, call log</p></div><div class="shot"><div><img src="assets/3-locked.png"></div><p>3. Paid and locked</p></div><div class="shot"><div><img src="assets/4-reveal.png"></div><p>4. Venue and QR pass</p></div></div>
+<div class="foot">Payment is simulated. Combos are AI-generated, not from a partner menu. Cafes shown are Dineout listings, not signed partners. Screens use replayed Swiggy data where the call log says REPLAY.</div></section>
+<section><div class="k">4 · The numbers</div><h1>+34.6% afternoon RevPASH from 3 squads a day</h1><div class="sub">Illustrative 40-seat cafe. RevPASH = revenue ÷ (seats × hours).</div>
+<div class="row"><div style="flex:1"><div class="bar"><div style="height:200px">₹54.00</div><div class="on" style="height:269px">₹72.68</div></div><div class="lbl"><span>Today</span><span>With 12 extra covers</span></div></div>
+<div style="flex:1.3"><table><tr><th></th><th>Value</th></tr><tr><td>Afternoon revenue</td><td>₹8,640 → ₹11,628</td></tr><tr><td>Group order vs solo delivery</td><td>₹796–1,196 vs about ₹180</td></tr><tr><td>Per person</td><td>1.1–1.7× a solo order</td></tr><tr><td>New users per host</td><td>1–7 friends invited by link</td></tr><tr><td>Cross-sell</td><td>Scenes event offered at the reveal</td></tr></table></div></div>
+<div class="foot">Assumed, not measured: 48 walk-ins at ₹180, ₹249 average pass, mystery covers are additional. Gross figures, before commission, GST and food cost. Take rate and Scenes attach rate are not yet estimated.</div></section>
+<section><div class="k">5 · The pilot</div><h1>Eight weeks, 15 cafes, 2–3 campuses</h1>
+<div class="row" style="margin-top:20px"><div class="card" style="flex:1.4"><table><tr><th>Weeks</th><th>Work</th></tr><tr><td>1–2</td><td>Sign cafes, agree fixed combos</td></tr><tr><td>3–6</td><td>Live drops; track payment completion, re-rolls, check-ins</td></tr><tr><td>7–8</td><td>Repeat rate, Scenes attach, cafe renewal, rollout decision</td></tr></table>
+<p style="margin-top:18px">Targets: repeat squads ≥ 35% · cafe renewal ≥ 80% · post-reveal no-shows ≤ 5%</p></div>
+<div class="card"><h3>Guardrails</h3><ul><li>Prepaid, locked after T-45</li><li>15-minute payment hold; host can shrink or release</li><li>1 free re-roll a month</li><li>90% back as DineCash before T-45</li><li>Monday to Thursday afternoons</li></ul></div></div></section>
