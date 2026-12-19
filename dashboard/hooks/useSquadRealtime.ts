@@ -1,7 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ApiError, fetchSquadState, triggerYieldMatch } from "@/lib/apiClient";
+import {
+  ApiError,
+  fetchSquadState,
+  triggerYieldMatch,
+  type MatchRetryOptions,
+} from "@/lib/apiClient";
 import { computeSquadTallies, mapLobbyRpcError } from "@/lib/lobbyHelpers";
 import { getSupabaseBrowserClient, isSupabaseBrowserConfigured } from "@/lib/supabaseClient";
 import type {
@@ -54,7 +59,7 @@ export interface UseSquadRealtimeResult {
   joinCurrentRoom: (dietaryPref: DietaryPref) => Promise<boolean>;
   updateDietaryPref: (dietaryPref: DietaryPref) => Promise<void>;
   updateVibeVote: (vibeVote: VibeTag) => Promise<void>;
-  triggerMatch: () => Promise<SquadStateOut | null>;
+  triggerMatch: (options?: MatchRetryOptions) => Promise<SquadStateOut | null>;
 }
 
 function extractDisplayName(row: RawMemberRow): string {
@@ -368,13 +373,13 @@ export function useSquadRealtime(
     [rawRoom, currentUser, hydrateRoom]
   );
 
-  const triggerMatch = useCallback(async (): Promise<SquadStateOut | null> => {
+  const triggerMatch = useCallback(async (options?: MatchRetryOptions): Promise<SquadStateOut | null> => {
     if (!normalizedCode) return null;
     setMatchLoading(true);
     setMatchError(null);
     setMatchSuggestions([]);
     try {
-      const nextState = await triggerYieldMatch(normalizedCode);
+      const nextState = await triggerYieldMatch(normalizedCode, options);
       setSquadState(nextState);
       setRawRoom((prev) =>
         prev ? { ...prev, status: nextState.status } : prev

@@ -132,6 +132,7 @@ async def discover_nearby_events(
     campus_id: str = "blr-koramangala",
     enrich_top_event: bool = True,
     on_date: date | None = None,
+    locality: str = "",
 ) -> list[ScenesEvent]:
     """Query Swiggy Scenes MCP around the revealed cafe and sort by proximity & affordability."""
     payload, _ = await connector.call_tool(
@@ -147,19 +148,31 @@ async def discover_nearby_events(
         ev = _normalize_event_row(row, cafe_lat=lat, cafe_lng=lng)
         if ev is None:
             continue
-        if radius_km > 0 and ev.distance_from_cafe_km is not None and ev.distance_from_cafe_km > radius_km:
-            continue
         if on_date is not None and runs_on(ev.start_time_display, on_date) is False:
             continue
         events.append(ev)
 
-    # Sort events with known cafe proximity first (closest ascending), then student-friendly price
+    # Keep to the radius, but fall back to the closest matches rather than showing nothing.
+    nearby = [
+        e
+        for e in events
+        if radius_km <= 0 or e.distance_from_cafe_km is None or e.distance_from_cafe_km <= radius_km
+    ]
+    events = nearby or events
+
+    def elsewhere(event: ScenesEvent) -> bool:
+        area = event.area.lower()
+        return not (area and locality and (area in locality.lower() or locality.lower() in area))
+
+    # Sort by cafe proximity (closest ascending), same locality, then student-friendly price.
+    # Swiggy often sends no event coordinates, so the locality is the only proximity signal.
     events.sort(
         key=lambda e: (
             # Events with a readable date outrank ones we could not check.
             on_date is not None and runs_on(e.start_time_display, on_date) is None,
             e.distance_from_cafe_km is None,
             e.distance_from_cafe_km if e.distance_from_cafe_km is not None else float("inf"),
+            elsewhere(e),
             e.price_inr if e.price_inr is not None else 999_999,
         )
     )

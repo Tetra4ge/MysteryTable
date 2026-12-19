@@ -48,6 +48,7 @@ class Settings(BaseSettings):
     QR_SIGNING_SECRET: str = ""
 
     # Hackathon Demo Controls
+    MATCH_ON_FRIDAY: bool = False
     ENABLE_DEMO_CONTROLS: bool = True
     ENABLE_DEMO_STUDENT_BYPASS: bool = True
 

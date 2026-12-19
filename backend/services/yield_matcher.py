@@ -6,7 +6,7 @@ import asyncio
 import logging
 from collections import Counter
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from google import genai
@@ -42,6 +42,15 @@ class NoEligibleVenuesError(Exception):
             "Consider upgrading to the ₹299 Squad Feast tier",
             "Select an alternate weekday slot between 3:00 PM and 5:30 PM",
         ]
+
+
+_IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def is_yield_day(slot_time: datetime, include_friday: bool = False) -> bool:
+    """True when the reservation falls on an off-peak day (Mon-Thu, optionally Fri) in IST."""
+    last_day = 4 if include_friday else 3
+    return slot_time.astimezone(_IST).weekday() <= last_day
 
 
 @dataclass
@@ -259,6 +268,7 @@ async def run_yield_match(
     connector: SwiggyMcpConnector,
     room: dict[str, Any],
     members: list[dict[str, Any]],
+    radius_km: float = 5.0,
 ) -> YieldMatchResult:
     """Execute end-to-end Dineout MCP discovery, yield scoring, LLM synthesis, and sealing."""
     room_id = str(room["id"])
@@ -280,50 +290,54 @@ async def run_yield_match(
     veg_count, non_veg_count = compute_dietary_split(members)
     leading_vibe = compute_leading_vibe(members, host_id=host_id, default_vibe=default_vibe)
 
-    # 1. Discover candidates via Swiggy Dineout MCP
-    restaurants, inline_offers = await search_restaurants_dineout(
-        connector=connector,
-        lat=campus_lat,
-        lng=campus_lng,
-        radius_km=5.0,
-        query="cafe",
-        room_id=room_id,
-        campus_id=campus_id,
-    )
-
-    filtered_candidates = [
-        r
-        for r in restaurants
-        if r.rating >= 4.2 and r.distance_km <= 5.0 and r.venue_id not in excluded_ids
-    ]
-    if not filtered_candidates:
-        raise NoEligibleVenuesError(
-            "No >=4.2★ afternoon venues found within 5 km matching current exclusions."
+    # 1. Discover candidates, then 2. enrich them with slots + restaurant details
+    async def find_eligible(source: SwiggyMcpConnector) -> list[CandidateEnrichment]:
+        restaurants, inline_offers = await search_restaurants_dineout(
+            connector=source,
+            lat=campus_lat,
+            lng=campus_lng,
+            radius_km=radius_km,
+            query="cafe",
+            room_id=room_id,
+            campus_id=campus_id,
         )
+        candidates = [
+            r
+            for r in restaurants
+            if r.rating >= 4.2 and r.distance_km <= radius_km and r.venue_id not in excluded_ids
+        ]
+        if not candidates:
+            raise NoEligibleVenuesError(
+                f"No >=4.2★ afternoon venues found within {radius_km:g} km matching current exclusions."
+            )
 
-    # 2. Enrich top candidates concurrently with slots + restaurant details
-    enriched = await fetch_candidates_slots_and_details(
-        connector=connector,
-        candidates=filtered_candidates,
-        lat=campus_lat,
-        lng=campus_lng,
-        date_str=slot_date,
-        party_size=squad_size,
-        inline_offers=inline_offers,
-        room_id=room_id,
-        campus_id=campus_id,
-        max_candidates=6,
-    )
-
-    eligible = [
-        item
-        for item in enriched
-        if len(item.slots) > 0 and item.restaurant.distance_km <= 5.0
-    ]
-    if not eligible:
-        raise NoEligibleVenuesError(
-            "All nearby cafes are sold out for the requested 2:30 PM – 6:30 PM afternoon window."
+        enriched = await fetch_candidates_slots_and_details(
+            connector=source,
+            candidates=candidates,
+            lat=campus_lat,
+            lng=campus_lng,
+            date_str=slot_date,
+            party_size=squad_size,
+            inline_offers=inline_offers,
+            room_id=room_id,
+            campus_id=campus_id,
+            max_candidates=6,
         )
+        eligible = [item for item in enriched if item.slots]
+        if not eligible:
+            raise NoEligibleVenuesError(
+                "All nearby cafes are sold out for the requested 2:30 PM – 6:30 PM afternoon window."
+            )
+        return eligible
+
+    try:
+        eligible = await find_eligible(connector)
+    except NoEligibleVenuesError:
+        if not connector.settings.ENABLE_MCP_REPLAY_FALLBACK:
+            raise
+        # A rate limit mid-match can mix live venues with snapshot slots that do not
+        # cover them. Replay the whole pipeline so venues and slots come from one source.
+        eligible = await find_eligible(connector.replay_only())
 
     # 3. Rank by composite off-peak yield score
     scored = sorted(

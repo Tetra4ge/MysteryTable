@@ -87,6 +87,13 @@ class SwiggyMcpConnector:
         self.snapshots_dir = snapshots_dir or SNAPSHOTS_DIR
         self._trace_callback = trace_callback
         self._tool_cache: dict[McpServerName, list[str]] = {}
+        self._replay_only = False
+
+    def replay_only(self) -> "SwiggyMcpConnector":
+        """Return a connector that answers every tool call from the saved snapshot."""
+        twin = SwiggyMcpConnector(self.settings, self.snapshots_dir, self._trace_callback)
+        twin._replay_only = True
+        return twin
 
     def _server_url(self, server: McpServerName) -> str:
         if server == "swiggy-dineout":
@@ -240,6 +247,8 @@ class SwiggyMcpConnector:
         url = self._server_url(server)
 
         try:
+            if self._replay_only:
+                raise RuntimeError("Live results were incomplete; replaying the whole match.")
             if not url:
                 raise ValueError(f"MCP URL is not configured for server={server}.")
 

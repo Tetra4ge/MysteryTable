@@ -191,6 +191,13 @@ class SquadStateOut(BaseModel):
 MatchTriggerResponse = SquadStateOut
 
 
+class MatchRequest(BaseModel):
+    """Optional retry settings after a match finds nothing."""
+
+    radius_km: float = Field(default=5.0, ge=1.0, le=6.5)
+    upgrade_tier_inr: Literal[299, 399] | None = None
+
+
 class LockPassRequest(BaseModel):
     """Prepaid per-head checkout payload for locking a squad member's share."""
 

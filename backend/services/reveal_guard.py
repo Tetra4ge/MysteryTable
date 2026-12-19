@@ -207,6 +207,7 @@ async def get_or_trigger_reveal(
             lat=venue.lat,
             lng=venue.lng,
             radius_km=5.0,
+            locality=venue.locality,
             room_id=room_id,
             campus_id=str(room["campus_id"]),
             on_date=(_parse_iso_utc(room["slot_time"]) or server_now).astimezone(_IST).date(),

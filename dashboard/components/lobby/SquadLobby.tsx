@@ -12,6 +12,7 @@ import type {
   SquadRoomView,
   VibeTag,
 } from "@/types/squad";
+import type { MatchRetryOptions } from "@/lib/apiClient";
 
 interface SquadLobbyProps {
   room: SquadRoomView;
@@ -19,7 +20,7 @@ interface SquadLobbyProps {
   currentUserId: string;
   onChangeDietary: (pref: DietaryPref) => void;
   onChangeVibe: (vibe: VibeTag) => void;
-  onTriggerMatch?: () => void;
+  onTriggerMatch?: (options?: MatchRetryOptions) => void;
   matching?: boolean;
   matchError?: string | null;
   matchSuggestions?: string[];
@@ -261,6 +262,30 @@ export function SquadLobby({
                   ))}
                 </ul>
               )}
+              {matchSuggestions.length > 0 && isHost && onTriggerMatch && (
+                <div className="flex flex-wrap gap-2 pl-6">
+                  <button
+                    type="button"
+                    data-testid="retry-wider-radius-btn"
+                    disabled={matching}
+                    onClick={() => onTriggerMatch({ radius_km: 6.5 })}
+                    className="cursor-pointer rounded-[4px] border border-rose-300/40 px-3 py-1.5 text-[11px] font-semibold text-rose-100 hover:border-rose-200 disabled:opacity-50"
+                  >
+                    Retry within 6.5 km
+                  </button>
+                  {room.budget_tier_inr < 299 && (
+                    <button
+                      type="button"
+                      data-testid="retry-upgrade-tier-btn"
+                      disabled={matching}
+                      onClick={() => onTriggerMatch({ radius_km: 6.5, upgrade_tier_inr: 299 })}
+                      className="cursor-pointer rounded-[4px] border border-rose-300/40 px-3 py-1.5 text-[11px] font-semibold text-rose-100 hover:border-rose-200 disabled:opacity-50"
+                    >
+                      Upgrade to ₹299 and retry
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           )}
 
@@ -295,7 +320,7 @@ export function SquadLobby({
               <button
                 type="button"
                 disabled={room.members.length < 2 || matching || !onTriggerMatch}
-                onClick={onTriggerMatch}
+                onClick={() => onTriggerMatch?.()}
                 data-testid="find-mystery-table-btn"
                 className="inline-flex cursor-pointer items-center gap-2 rounded-[4px] bg-[#E86A28] px-5 py-2.5 text-xs font-semibold text-[#0A0A0C] transition hover:bg-[#f27a38] disabled:cursor-not-allowed disabled:bg-[#1A1A1E] disabled:text-[#6E6B65]"
               >

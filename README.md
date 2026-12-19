@@ -344,6 +344,8 @@ uv sync
 uv run uvicorn main:app --reload --port 8000
 ```
 
+Matching runs on Monday–Thursday slots (set `MATCH_ON_FRIDAY=true` to add Friday). While `ENABLE_DEMO_CONTROLS=true`, any day is allowed so the demo and tests work.
+
 Verify API + Supabase connectivity:
 ```bash
 curl -s http://localhost:8000/health

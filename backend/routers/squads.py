@@ -20,6 +20,7 @@ from models.schemas import (
     LockPassRequest,
     LockPassResponse,
     MaskedMatchView,
+    MatchRequest,
     ReRollResponse,
     SquadMemberOut,
     SquadStateOut,
@@ -31,6 +32,7 @@ from services.yield_matcher import (
     YieldMatchResult,
     compute_dietary_split,
     compute_leading_vibe,
+    is_yield_day,
     run_yield_match,
 )
 
@@ -173,6 +175,22 @@ def _save_match_result_sync(
         "reveal_at": result.reveal_at.isoformat(),
         "is_revealed": False,
     }
+
+
+def _save_budget_tier_sync(room_id: str, budget_tier_inr: int) -> None:
+    admin = get_supabase_admin()
+    admin.table("squad_rooms").update({"budget_tier_inr": budget_tier_inr}).eq("id", room_id).execute()
+
+
+def _commit_resize_sync(
+    room_id: str, unpaid_member_ids: list[str], squad_size: int, qr_signature: str
+) -> None:
+    admin = get_supabase_admin()
+    admin.table("squad_members").delete().in_("id", unpaid_member_ids).execute()
+    admin.table("mystery_matches").update({"qr_signature": qr_signature}).eq("room_id", room_id).execute()
+    admin.table("squad_rooms").update(
+        {"squad_size": squad_size, "status": "MYSTERY_LOCKED", "hold_expires_at": None}
+    ).eq("id", room_id).eq("status", "PAYMENT_HOLD").execute()
 
 
 def _parse_clues_payload(raw_clues: Any, budget_tier_inr: int) -> tuple[list[str], list[str], int]:
@@ -579,6 +597,7 @@ async def get_squad_state(
 async def match_squad_table(
     room_code: str,
     request: Request,
+    payload: MatchRequest | None = None,
     student: StudentProfileOut = Depends(require_verified_student),
 ) -> SquadStateOut:
     """Host-only endpoint running Dineout MCP yield matching and sealing mystery_token."""
@@ -609,12 +628,32 @@ async def match_squad_table(
             "At least 2 verified friends must join the room before matching.",
         )
 
+    slot_time = _parse_iso_utc(room.get("slot_time"))
+    if (
+        not settings.ENABLE_DEMO_CONTROLS
+        and slot_time is not None
+        and not is_yield_day(slot_time, include_friday=settings.MATCH_ON_FRIDAY)
+    ):
+        last_day = "Friday" if settings.MATCH_ON_FRIDAY else "Thursday"
+        raise _http_error(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            "OUTSIDE_YIELD_DAYS",
+            f"Mystery Tables run Monday to {last_day}. Create a room for one of those days.",
+        )
+
+    retry = payload or MatchRequest()
+    upgrade = retry.upgrade_tier_inr
+    if upgrade is not None and upgrade > int(room["budget_tier_inr"]):
+        room = {**room, "budget_tier_inr": upgrade}
+
     connector: SwiggyMcpConnector = (
         getattr(request.app.state, "swiggy_mcp", None) or SwiggyMcpConnector(settings)
     )
 
     try:
-        match_result = await run_yield_match(connector=connector, room=room, members=members)
+        match_result = await run_yield_match(
+            connector=connector, room=room, members=members, radius_km=retry.radius_km
+        )
     except NoEligibleVenuesError as exc:
         raise _http_error(
             status.HTTP_422_UNPROCESSABLE_ENTITY,
@@ -629,6 +668,9 @@ async def match_squad_table(
         match_result,
         int(room["budget_tier_inr"]),
     )
+
+    if upgrade is not None and int(room["budget_tier_inr"]) == upgrade:
+        await asyncio.to_thread(_save_budget_tier_sync, str(room["id"]), upgrade)
 
     updated_room = dict(room)
     updated_room["status"] = "YIELD_MATCHED"
@@ -771,6 +813,88 @@ async def lock_squad_pass(
         hold_expires_at=hold_expires_at,
         member_payment_status="PAID",
         paid_amount_inr=budget_tier,
+    )
+
+
+async def _load_hold_for_host(
+    room_code: str, student: StudentProfileOut
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Return the room and roster if the caller hosts it and a payment hold is running."""
+    bundle = await asyncio.to_thread(_load_room_bundle_sync, room_code)
+    if bundle is None:
+        raise _http_error(status.HTTP_404_NOT_FOUND, "ROOM_NOT_FOUND", "Squad room not found.")
+    room, members, match_row = bundle
+    if str(room["host_id"]) != student.id:
+        raise _http_error(
+            status.HTTP_403_FORBIDDEN,
+            "ONLY_HOST_CAN_RESIZE",
+            "Only the squad host can resize or release the table.",
+        )
+    room, members, match_row, _ = await enforce_hold_expiry_if_needed(room, members, match_row)
+    if str(room["status"]) != "PAYMENT_HOLD":
+        raise _http_error(
+            status.HTTP_409_CONFLICT,
+            "INVALID_ROOM_STATE",
+            f"No payment hold is running (current status: {room['status']}).",
+        )
+    return room, members
+
+
+@router.post("/{room_code}/resize", response_model=LockPassResponse)
+async def resize_to_paid(
+    room_code: str,
+    student: StudentProfileOut = Depends(require_verified_student),
+) -> LockPassResponse:
+    """Lock the table for the members who already paid and drop the rest."""
+    room, members = await _load_hold_for_host(room_code, student)
+    paid = [m for m in members if str(m.get("payment_status")).upper() == "PAID"]
+    if len(paid) < 2:
+        raise _http_error(
+            status.HTTP_409_CONFLICT,
+            "NOT_ENOUGH_PAID_MEMBERS",
+            "At least 2 paid members are needed to lock a smaller table.",
+        )
+
+    budget_tier = int(room["budget_tier_inr"])
+    veg_count, non_veg_count = compute_dietary_split(paid)
+    _, qr_sig = build_signed_qr_payload(
+        room_code=str(room["room_code"]),
+        pax_count=len(paid),
+        veg_count=veg_count,
+        non_veg_count=non_veg_count,
+        budget_tier_inr=budget_tier,
+    )
+    unpaid_ids = [str(m["id"]) for m in members if m not in paid]
+    await asyncio.to_thread(_commit_resize_sync, str(room["id"]), unpaid_ids, len(paid), qr_sig)
+
+    await broadcast_room_event(
+        room_code=str(room["room_code"]),
+        event="ROOM_UPDATED",
+        payload={"room_code": str(room["room_code"]), "status": "MYSTERY_LOCKED"},
+    )
+    return LockPassResponse(
+        room_code=str(room["room_code"]),
+        status="MYSTERY_LOCKED",
+        paid_count=len(paid),
+        total_members=len(paid),
+        hold_expires_at=None,
+        member_payment_status="PAID",
+        paid_amount_inr=budget_tier,
+    )
+
+
+@router.post("/{room_code}/release", status_code=status.HTTP_204_NO_CONTENT)
+async def release_hold(
+    room_code: str,
+    student: StudentProfileOut = Depends(require_verified_student),
+) -> None:
+    """Give up the held table now and refund every paid share."""
+    room, _members = await _load_hold_for_host(room_code, student)
+    await asyncio.to_thread(_expire_hold_sync, str(room["id"]))
+    await broadcast_room_event(
+        room_code=str(room["room_code"]),
+        event="ROOM_UPDATED",
+        payload={"room_code": str(room["room_code"]), "status": "LOBBY_OPEN"},
     )
 
 

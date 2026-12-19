@@ -28,7 +28,9 @@ import {
   cancelToDineCash,
   fetchRevealStatus,
   lockSquadPass,
+  releaseSquadHold,
   rerollMysteryMatch,
+  resizeSquadToPaid,
   triggerDemoFastForward,
 } from "@/lib/apiClient";
 import type { DietaryPref, RevealedPass } from "@/types/squad";
@@ -60,6 +62,7 @@ function SquadRoomContent() {
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
   const [rerolling, setRerolling] = useState(false);
+  const [resolvingHold, setResolvingHold] = useState(false);
   const [cancelling, setCancelling] = useState(false);
   const [warping, setWarping] = useState(false);
   const [traceOpen, setTraceOpen] = useState(false);
@@ -189,6 +192,27 @@ function SquadRoomContent() {
     }
   }
 
+  async function handleResolveHold(choice: "resize" | "release") {
+    if (!room) return;
+    setResolvingHold(true);
+    setActionError(null);
+    setActionBanner(null);
+    try {
+      if (choice === "resize") {
+        const res = await resizeSquadToPaid(room.room_code);
+        setActionBanner(`Table locked for ${res.total_members}. Mystery Pass is ready for T-45 unveil.`);
+      } else {
+        await releaseSquadHold(room.room_code);
+        setActionBanner("Table released. Paid shares were refunded.");
+      }
+      await refresh();
+    } catch (err) {
+      setActionError(err instanceof ApiError ? err.message : "Unable to update the held table.");
+    } finally {
+      setResolvingHold(false);
+    }
+  }
+
   async function handleConfirmReroll() {
     if (!room) return;
     setRerolling(true);
@@ -301,7 +325,7 @@ function SquadRoomContent() {
           type="button"
           data-testid="toggle-trace-drawer-btn"
           onClick={() => setTraceOpen(!traceOpen)}
-          className="ml-4 cursor-pointer text-xs font-semibold text-[#E86A28] hover:text-[#f27a38]"
+          className="ml-4 cursor-pointer text-xs font-semibold text-sky-300 hover:text-sky-200"
         >
           Under the Hood: Live Swiggy MCP Agent
         </button>
@@ -427,6 +451,44 @@ function SquadRoomContent() {
             </div>
           )}
 
+          {room.status === "PAYMENT_HOLD" &&
+            studentProfile.id === room.host_id &&
+            paidCount >= 2 &&
+            paidCount < totalMembers && (
+              <div
+                role="status"
+                data-testid="hold-resize-notice"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-amber-400/35 bg-amber-400/10 px-5 py-3.5 text-xs text-amber-100"
+              >
+                <span>
+                  {totalMembers - paidCount === 1
+                    ? "1 friend hasn't paid"
+                    : `${totalMembers - paidCount} friends haven't paid`}{" "}
+                  — lock the table for {paidCount} instead, or release it?
+                </span>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    data-testid="resize-squad-btn"
+                    disabled={resolvingHold}
+                    onClick={() => void handleResolveHold("resize")}
+                    className="cursor-pointer rounded-[4px] bg-[#E86A28] px-3 py-1.5 text-[11px] font-semibold text-[#0A0A0C] hover:bg-[#f27a38] disabled:opacity-60"
+                  >
+                    Lock for {paidCount}
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="release-hold-btn"
+                    disabled={resolvingHold}
+                    onClick={() => void handleResolveHold("release")}
+                    className="cursor-pointer rounded-[4px] border border-white/[0.15] px-3 py-1.5 text-[11px] font-medium text-[#D6D2CA] disabled:opacity-60"
+                  >
+                    Release table
+                  </button>
+                </div>
+              </div>
+            )}
+
           {room.status === "CANCELLED_DINECASH" && (
             <div
               data-testid="cancelled-dinecash-banner"
@@ -514,7 +576,7 @@ function SquadRoomContent() {
             currentUserId={studentProfile.id}
             onChangeDietary={(pref) => void updateDietaryPref(pref)}
             onChangeVibe={(vibe) => void updateVibeVote(vibe)}
-            onTriggerMatch={() => void triggerMatch()}
+            onTriggerMatch={(options) => void triggerMatch(options)}
             matching={matchLoading}
             matchError={matchError}
             matchSuggestions={matchSuggestions}

@@ -156,9 +156,18 @@ export async function fetchSquadState(roomCode: string): Promise<SquadStateOut> 
   });
 }
 
-export async function triggerYieldMatch(roomCode: string): Promise<SquadStateOut> {
+export interface MatchRetryOptions {
+  radius_km?: number;
+  upgrade_tier_inr?: 299 | 399;
+}
+
+export async function triggerYieldMatch(
+  roomCode: string,
+  options: MatchRetryOptions = {}
+): Promise<SquadStateOut> {
   return apiFetch<SquadStateOut>(`/api/squads/${encodeURIComponent(roomCode)}/match`, {
     method: "POST",
+    body: JSON.stringify(options),
     requireAuth: true,
     timeoutMs: 25000,
   });
@@ -183,6 +192,22 @@ export async function rerollMysteryMatch(roomCode: string): Promise<ReRollRespon
     method: "POST",
     requireAuth: true,
     timeoutMs: 25000,
+  });
+}
+
+export async function resizeSquadToPaid(roomCode: string): Promise<LockPassResponse> {
+  return apiFetch<LockPassResponse>(`/api/squads/${encodeURIComponent(roomCode)}/resize`, {
+    method: "POST",
+    requireAuth: true,
+    timeoutMs: 10000,
+  });
+}
+
+export async function releaseSquadHold(roomCode: string): Promise<void> {
+  await apiFetch<void>(`/api/squads/${encodeURIComponent(roomCode)}/release`, {
+    method: "POST",
+    requireAuth: true,
+    timeoutMs: 10000,
   });
 }
 
