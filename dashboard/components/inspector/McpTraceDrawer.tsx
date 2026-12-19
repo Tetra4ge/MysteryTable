@@ -54,7 +54,7 @@ export function McpTraceDrawer({ roomCode, onClose }: { roomCode: string; onClos
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="font-display text-xl text-[#F3F1EC]">Under the Hood: Swiggy MCP Agent</h2>
+          <h2 className="font-display text-xl text-sky-300">Under the Hood: Swiggy MCP Agent</h2>
           <p className="text-[11px] text-amber-300">
             Developer / Judge Inspector — hidden from students in production
           </p>

@@ -54,7 +54,7 @@ export function MysteryCountdown({
         <div
           data-testid="countdown-timer"
           className={`font-mono text-4xl font-semibold tracking-widest tabular-nums sm:text-5xl ${
-            isWarping ? "text-[#E86A28] animate-pulse" : "text-[#F3F1EC]"
+            isWarping ? "text-[#E86A28] animate-pulse" : "text-sky-300"
           }`}
         >
           {formattedCountdown}

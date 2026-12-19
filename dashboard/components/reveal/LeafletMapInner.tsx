@@ -42,7 +42,7 @@ export default function LeafletMapInner({ campusCoords, blurredZone, revealedVen
       <CircleMarker
         center={[campusCoords.lat, campusCoords.lng]}
         radius={6}
-        pathOptions={{ color: "#fff", fillColor: "#8F8B84", fillOpacity: 1 }}
+        pathOptions={{ color: "#fff", fillColor: "#87CEEB", fillOpacity: 1 }}
       >
         <Tooltip>Campus Hub</Tooltip>
       </CircleMarker>
