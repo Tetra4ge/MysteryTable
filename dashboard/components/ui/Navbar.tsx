@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { LogOut } from "lucide-react";
+import { KeyRound, LogOut } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { fetchHealth } from "@/lib/apiClient";
-import { getCampusHub } from "@/lib/campus";
+import { getCampusHub, loadCustomHubs } from "@/lib/campus";
 import { StatusBadge, type BadgeVariant } from "@/components/ui/StatusBadge";
 import type { HealthResponse } from "@/types/squad";
 
@@ -115,11 +115,20 @@ export function Navbar() {
                 </span>
                 <span className="hidden text-[#5A5752] md:inline">·</span>
                 <span className="hidden text-[11px] text-[#8F8B84] md:inline">
-                  {getCampusHub(studentProfile?.campus_id).name.split("/")[0].trim()}
+                  {getCampusHub(studentProfile?.campus_id, loadCustomHubs()).name.split("/")[0].trim()}
                 </span>
                 <span className="hidden border-l border-white/[0.08] pl-2 text-[10px] font-medium text-[#D6D2CA] tabular-nums sm:inline">
                   {studentProfile?.monthly_rerolls_remaining ?? 1} Re-Roll
                 </span>
+              </Link>
+
+              <Link
+                href="/auth/set-password"
+                data-testid="set-password-nav-link"
+                title="Set or update your password"
+                className="inline-flex cursor-pointer items-center justify-center rounded-[4px] border border-white/[0.09] bg-transparent p-1.5 text-[#8F8B84] transition hover:border-white/[0.2] hover:text-[#F3F1EC]"
+              >
+                <KeyRound className="h-3.5 w-3.5" />
               </Link>
 
               <button

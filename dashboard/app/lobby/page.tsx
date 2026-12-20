@@ -2,12 +2,23 @@
 
 import { Suspense, useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { AlertCircle, ArrowRight } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { AlertCircle, ArrowRight, Check, ChevronDown, Plus, Share2 } from "lucide-react";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { CreateHubModal } from "@/components/hubs/CreateHubModal";
 import { LoadingPulse } from "@/components/ui/LoadingPulse";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { CAMPUS_HUBS, DEFAULT_CAMPUS_ID, getCampusHub } from "@/lib/campus";
+import {
+  DEFAULT_CAMPUS_ID,
+  buildHubInviteUrl,
+  getAllCampusHubs,
+  getCampusHub,
+  groupHubsByCity,
+  loadCustomHubs,
+  parseHubFromSearchParams,
+  saveCustomHub,
+  type CampusHub,
+} from "@/lib/campus";
 import {
   BUDGET_TIER_OPTIONS,
   VIBE_TAG_OPTIONS,
@@ -28,6 +39,7 @@ function LobbySkeleton() {
 
 function LobbyContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { user, studentProfile, loading } = useAuth();
 
   const slotOptions = useMemo(() => getAfternoonSlotOptions(), []);
@@ -37,8 +49,28 @@ function LobbyContent() {
   );
 
   // Create squad form state
+  const [customHubs, setCustomHubs] = useState<CampusHub[]>([]);
   const [selectedCampusId, setSelectedCampusId] = useState<string | null>(null);
+  const [showCreateHub, setShowCreateHub] = useState(false);
+  const [hubInviteCopied, setHubInviteCopied] = useState(false);
   const campusId = selectedCampusId ?? studentProfile?.campus_id ?? DEFAULT_CAMPUS_ID;
+
+  useEffect(() => {
+    let loaded = loadCustomHubs();
+    const shared = parseHubFromSearchParams(searchParams);
+    if (shared) {
+      if (shared.isCustom) {
+        loaded = saveCustomHub(shared);
+      }
+      setSelectedCampusId(shared.campusId);
+    }
+    setCustomHubs(loaded);
+  }, [searchParams]);
+
+  const hubGroups = useMemo(
+    () => groupHubsByCity(getAllCampusHubs(customHubs)),
+    [customHubs]
+  );
   const [squadSize, setSquadSize] = useState<number>(4);
   const [budgetTier, setBudgetTier] = useState<BudgetTierInr>(199);
   const [slotTimeIso, setSlotTimeIso] = useState<string>(defaultSlotIso);
@@ -101,7 +133,7 @@ function LobbyContent() {
       return;
     }
 
-    const hub = getCampusHub(campusId);
+    const hub = getCampusHub(campusId, customHubs);
     setCreating(true);
 
     try {
@@ -248,24 +280,76 @@ function LobbyContent() {
             {/* Campus & Slot */}
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <label
-                  htmlFor="create-campus"
-                  className="block text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase"
-                >
-                  Campus Hub
-                </label>
-                <select
-                  id="create-campus"
-                  value={campusId}
-                  onChange={(e) => setSelectedCampusId(e.target.value)}
-                  className="w-full rounded-[4px] border border-white/[0.1] bg-[#0A0A0C] px-3.5 py-2.5 text-sm text-[#F3F1EC] focus:border-white/[0.35] focus:outline-none"
-                >
-                  {CAMPUS_HUBS.map((hub) => (
-                    <option key={hub.campusId} value={hub.campusId}>
-                      {hub.name}
-                    </option>
-                  ))}
-                </select>
+                <div className="flex items-center justify-between gap-2">
+                  <label
+                    htmlFor="create-campus"
+                    className="block text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase"
+                  >
+                    Campus Hub
+                  </label>
+                  <div className="flex items-center gap-2.5">
+                    <button
+                      type="button"
+                      data-testid="lobby-invite-hub-btn"
+                      onClick={async () => {
+                        const hub = getCampusHub(campusId, customHubs);
+                        const url = buildHubInviteUrl(hub, window.location.origin, "/login");
+                        try {
+                          await navigator.clipboard.writeText(url);
+                          setHubInviteCopied(true);
+                          setTimeout(() => setHubInviteCopied(false), 2000);
+                        } catch {
+                          setCreateError("Unable to copy hub invite link.");
+                        }
+                      }}
+                      className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-[#A8A49C] transition hover:text-[#F3F1EC]"
+                    >
+                      {hubInviteCopied ? (
+                        <Check className="h-3 w-3 text-emerald-400" />
+                      ) : (
+                        <Share2 className="h-3 w-3" />
+                      )}
+                      {hubInviteCopied ? "Copied" : "Invite"}
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="lobby-create-hub-btn"
+                      onClick={() => setShowCreateHub(true)}
+                      className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-[#E86A28] transition hover:text-[#f27a38]"
+                    >
+                      <Plus className="h-3 w-3" />
+                      Create Hub
+                    </button>
+                  </div>
+                </div>
+                <div className="relative">
+                  <select
+                    id="create-campus"
+                    data-testid="lobby-campus-select"
+                    value={campusId}
+                    onChange={(e) => setSelectedCampusId(e.target.value)}
+                    className="w-full appearance-none rounded-[4px] border border-white/[0.1] bg-[#0A0A0C] py-2.5 pl-3.5 pr-9 text-sm text-[#F3F1EC] focus:border-white/[0.35] focus:outline-none"
+                  >
+                    {hubGroups.map((group) => (
+                      <optgroup
+                        key={group.city}
+                        label={group.city}
+                        className="bg-[#0A0A0C] text-[#8F8B84]"
+                      >
+                        {group.hubs.map((hub) => (
+                          <option
+                            key={hub.campusId}
+                            value={hub.campusId}
+                            className="bg-[#0A0A0C] text-[#F3F1EC]"
+                          >
+                            {hub.name}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8F8B84]" />
+                </div>
               </div>
 
               <div className="space-y-1.5">
@@ -275,19 +359,22 @@ function LobbyContent() {
                 >
                   Afternoon Seating
                 </label>
-                <select
-                  id="create-slot"
-                  data-testid="slot-select"
-                  value={slotTimeIso}
-                  onChange={(e) => setSlotTimeIso(e.target.value)}
-                  className="w-full rounded-[4px] border border-white/[0.1] bg-[#0A0A0C] px-3.5 py-2.5 text-sm text-[#F3F1EC] focus:border-white/[0.35] focus:outline-none"
-                >
-                  {slotOptions.map((slot) => (
-                    <option key={slot.time24} value={slot.iso}>
-                      {slot.label}
-                    </option>
-                  ))}
-                </select>
+                <div className="relative">
+                  <select
+                    id="create-slot"
+                    data-testid="slot-select"
+                    value={slotTimeIso}
+                    onChange={(e) => setSlotTimeIso(e.target.value)}
+                    className="w-full appearance-none rounded-[4px] border border-white/[0.1] bg-[#0A0A0C] py-2.5 pl-3.5 pr-9 text-sm text-[#F3F1EC] focus:border-white/[0.35] focus:outline-none"
+                  >
+                    {slotOptions.map((slot) => (
+                      <option key={slot.time24} value={slot.iso} className="bg-[#0A0A0C]">
+                        {slot.label}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8F8B84]" />
+                </div>
               </div>
             </div>
 
@@ -532,6 +619,17 @@ function LobbyContent() {
           </section>
         </div>
       </div>
+
+      {showCreateHub && (
+        <CreateHubModal
+          onCreate={(hub) => {
+            const next = saveCustomHub(hub);
+            setCustomHubs(next);
+            setSelectedCampusId(hub.campusId);
+          }}
+          onClose={() => setShowCreateHub(false)}
+        />
+      )}
     </div>
   );
 }

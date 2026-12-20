@@ -92,4 +92,53 @@ test.describe("Phase 1: Student Authentication, Campus Gate & Route Protection",
     await page.goto(`${DASHBOARD_URL}/lobby`);
     await page.waitForURL(/\/login\?next=%2Flobby/);
   });
+
+  test("7. Coimbatore hubs, Sign Up flow, Set Password route guard, and custom hub invite", async ({
+    page,
+    browser,
+  }) => {
+    await page.context().clearCookies();
+
+    // Unauthenticated /auth/set-password redirects to /login
+    await page.goto(`${DASHBOARD_URL}/auth/set-password`);
+    await page.waitForURL(/\/login\?next=%2Fauth%2Fset-password/);
+
+    // Verify Coimbatore hubs appear in selector
+    const campusSelect = page.getByTestId("campus-select");
+    await expect(campusSelect).toContainText("Peelamedu / Hope College");
+    await expect(campusSelect).toContainText("RS Puram / Race Course");
+
+    // Sign Up tab shows name + email + OTP validation
+    await page.getByTestId("auth-tab-signup").click();
+    await expect(page.getByTestId("signup-name-input")).toBeVisible();
+    await page.fill("#signup-name", "Karthik Kumar");
+    await page.fill("#college-email", "karthik@gmail.com");
+    await page.click('button[type="submit"]');
+    await expect(page.getByTestId("login-error-banner")).toContainText("verified college email");
+
+    // Create a custom campus hub and verify invite link works in a second context
+    await page.getByTestId("open-create-hub-btn").click();
+    await expect(page.getByTestId("create-hub-modal")).toBeVisible();
+    await page.getByTestId("custom-hub-name-input").fill("PSG Tech Main Gate");
+    await page.getByTestId("custom-hub-city-select").selectOption("Coimbatore");
+    await page.getByTestId("custom-hub-submit").click();
+
+    const inviteInput = page.getByTestId("create-hub-modal").locator('input[readonly]');
+    const inviteUrl = await inviteInput.inputValue();
+    expect(inviteUrl).toContain("hub=custom-coimbatore-psg-tech-main-gate");
+
+    const friendContext = await browser.newContext();
+    const friendPage = await friendContext.newPage();
+    try {
+      await friendPage.goto(inviteUrl);
+      await expect(friendPage.getByTestId("invited-hub-banner")).toContainText(
+        "PSG Tech Main Gate (Coimbatore)"
+      );
+      await expect(friendPage.getByTestId("campus-select")).toHaveValue(
+        "custom-coimbatore-psg-tech-main-gate"
+      );
+    } finally {
+      await friendContext.close();
+    }
+  });
 });
