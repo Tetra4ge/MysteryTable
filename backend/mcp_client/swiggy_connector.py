@@ -101,13 +101,15 @@ class SwiggyMcpConnector:
         return self.settings.SWIGGY_SCENES_MCP_URL.strip()
 
     def _load_snapshot_file(self, server: McpServerName, campus_id: str) -> dict[str, Any]:
-        """Load campus-specific snapshot JSON, falling back to Koramangala seed/capture."""
+        """Load campus-specific snapshot JSON, falling back to city default then Koramangala."""
         prefix = "dineout" if server == "swiggy-dineout" else "scenes"
         slug = campus_id.strip().replace("-", "_") or "blr_koramangala"
         candidates = [
             self.snapshots_dir / f"{prefix}_{slug}.json",
-            self.snapshots_dir / f"{prefix}_blr_koramangala.json",
         ]
+        if slug.startswith("cbe_") or "coimbatore" in slug:
+            candidates.append(self.snapshots_dir / f"{prefix}_cbe_peelamedu.json")
+        candidates.append(self.snapshots_dir / f"{prefix}_blr_koramangala.json")
         for path in candidates:
             if path.exists():
                 raw = json.loads(path.read_text(encoding="utf-8"))

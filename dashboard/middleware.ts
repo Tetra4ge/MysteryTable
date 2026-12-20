@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { isAcademicEmail } from "@/lib/campus";
 
-const PROTECTED_PREFIXES = ["/lobby", "/squad"];
+const PROTECTED_PREFIXES = ["/lobby", "/squad", "/auth/set-password"];
 
 function isProtectedPath(pathname: string): boolean {
   return PROTECTED_PREFIXES.some(

@@ -4,12 +4,30 @@ import asyncio
 
 from fastapi import APIRouter, Depends
 
-from core.campus import resolve_campus_hub
+from core.campus import CAMPUS_HUBS, sanitize_campus_id
 from core.security import require_verified_student
 from core.supabase_admin import get_supabase_admin
 from models.schemas import CampusVerifyRequest, StudentProfileOut
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+
+
+@router.get("/hubs")
+async def list_campus_hubs() -> dict[str, list[dict[str, object]]]:
+    """Return all built-in campus hubs grouped by city metadata."""
+    return {
+        "hubs": [
+            {
+                "campus_id": hub.campus_id,
+                "name": hub.name,
+                "city": hub.city,
+                "lat": hub.lat,
+                "lng": hub.lng,
+                "colleges_hint": hub.colleges_hint,
+            }
+            for hub in CAMPUS_HUBS.values()
+        ]
+    }
 
 
 @router.get("/me", response_model=StudentProfileOut)
@@ -25,7 +43,7 @@ def _update_student_campus_sync(
 ) -> StudentProfileOut | None:
     updates: dict[str, str] = {}
     if payload.campus_id:
-        updates["campus_id"] = resolve_campus_hub(payload.campus_id).campus_id
+        updates["campus_id"] = sanitize_campus_id(payload.campus_id)
     if payload.display_name and payload.display_name.strip():
         updates["display_name"] = payload.display_name.strip()[:80]
     if not updates:

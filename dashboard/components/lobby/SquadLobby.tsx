@@ -5,7 +5,7 @@ import { AlertCircle, Check, Copy } from "lucide-react";
 import { MemberList } from "@/components/lobby/MemberList";
 import { VoteControls } from "@/components/lobby/VoteControls";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { getCampusHub } from "@/lib/campus";
+import { getCampusHub, loadCustomHubs } from "@/lib/campus";
 import type {
   DietaryPref,
   MysteryClues,
@@ -52,7 +52,7 @@ export function SquadLobby({
 
   const isHost = room.host_id === currentUserId;
   const isLobbyOpen = room.status === "LOBBY_OPEN";
-  const campus = getCampusHub(room.campus_id);
+  const campus = getCampusHub(room.campus_id, loadCustomHubs());
   const myMember = room.members.find((m) => m.user_id === currentUserId);
   const slotDisplay = new Date(room.slot_time).toLocaleTimeString([], {
     hour: "numeric",

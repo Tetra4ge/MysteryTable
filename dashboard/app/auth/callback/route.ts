@@ -13,6 +13,7 @@ export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const code = searchParams.get("code");
   const nextPath = sanitizeNextPath(searchParams.get("next"));
+  const setupPassword = searchParams.get("setup_password") === "1";
 
   if (!code) {
     return NextResponse.redirect(`${origin}/login?error=auth_callback_failed`);
@@ -32,6 +33,12 @@ export async function GET(request: NextRequest) {
 
     if (!user || !isAcademicEmail(user.email ?? "")) {
       return NextResponse.redirect(`${origin}/login?error=unverified_campus_email`);
+    }
+
+    if (setupPassword) {
+      return NextResponse.redirect(
+        `${origin}/auth/set-password?next=${encodeURIComponent(nextPath)}`
+      );
     }
 
     return NextResponse.redirect(`${origin}${nextPath}`);

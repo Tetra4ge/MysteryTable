@@ -149,6 +149,17 @@ export async function updateMyCampus(campusId: string): Promise<StudentProfile> 
   });
 }
 
+export async function updateMyProfile(payload: {
+  campus_id?: string;
+  display_name?: string;
+}): Promise<StudentProfile> {
+  return apiFetch<StudentProfile>("/auth/me", {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+    requireAuth: true,
+  });
+}
+
 export async function fetchSquadState(roomCode: string): Promise<SquadStateOut> {
   return apiFetch<SquadStateOut>(`/api/squads/${encodeURIComponent(roomCode)}`, {
     requireAuth: true,

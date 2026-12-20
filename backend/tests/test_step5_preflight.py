@@ -105,3 +105,7 @@ def test_validate_seed_snapshots_present_and_valid() -> None:
     names = {item["file"] for item in summary["files"]}
     assert "dineout_blr_koramangala.json" in names
     assert "scenes_blr_koramangala.json" in names
+    assert "dineout_cbe_peelamedu.json" in names
+    assert "scenes_cbe_peelamedu.json" in names
+    assert "dineout_cbe_rspuram.json" in names
+    assert "scenes_cbe_rspuram.json" in names

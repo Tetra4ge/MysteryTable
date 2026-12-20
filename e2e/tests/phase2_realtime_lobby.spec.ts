@@ -11,6 +11,7 @@ test.describe("Phase 2: Squad Lobby, Room Creation & Realtime Multiplayer Voting
 
     await expect(page.getByTestId("reroll-token-badge")).toContainText("1 / 1 Free");
 
+    await page.getByTestId("lobby-campus-select").selectOption("cbe-peelamedu");
     await page.getByTestId("squad-size-4").click();
     await page.getByTestId("budget-tier-199").click();
     await page.getByTestId("create-vibe-Chill Aesthetic Cafe").click();
@@ -19,6 +20,7 @@ test.describe("Phase 2: Squad Lobby, Room Creation & Realtime Multiplayer Voting
 
     await page.waitForURL(/\/squad\/MYST-[A-Z0-9]{4}$/);
     await expect(page.getByTestId("squad-lobby")).toBeVisible();
+    await expect(page.getByTestId("squad-lobby")).toContainText("Peelamedu / Hope College");
     await expect(page.getByTestId("dietary-tally")).toContainText("1 Veg");
     await expect(page.getByTestId("dietary-tally")).toContainText("0 Non-Veg");
     await expect(page.getByTestId("dietary-tally")).toContainText("1 / 4 Joined");

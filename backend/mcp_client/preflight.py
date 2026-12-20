@@ -227,6 +227,9 @@ async def capture_campus_snapshots(
     lng: float,
     radius_km: float = 5.0,
     party_size: int = 4,
+    queries: tuple[str, ...] = ("cafe",),
+    search_limit: int = 10,
+    enrich_limit: int = 5,
 ) -> dict[str, Path]:
     """Invoke live Swiggy Dineout & Scenes MCP tools and save snapshot JSON files."""
     SNAPSHOTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -234,7 +237,7 @@ async def capture_campus_snapshots(
     saved_paths: dict[str, Path] = {}
 
     # 1. Capture Swiggy Dineout snapshot
-    async with asyncio.timeout(30.0):
+    async with asyncio.timeout(120.0):
         async with open_mcp_session(
             url=settings.SWIGGY_DINEOUT_MCP_URL,
             transport=settings.SWIGGY_MCP_TRANSPORT,
@@ -246,13 +249,49 @@ async def capture_campus_snapshots(
             if search_tool is None:
                 raise RuntimeError("Tool 'search_restaurants_dineout' not found on Dineout MCP.")
 
-            search_args = _map_args_from_schema(
-                search_tool,
-                {"lat": lat, "lng": lng, "radius_km": radius_km, "query": "cafe"},
+            merged_restaurants: list[dict[str, Any]] = []
+            seen_ids: set[str] = set()
+            last_search_payload: dict[str, Any] = {}
+            props = (
+                (getattr(search_tool, "input_schema", None) or {}).get("properties")
+                or (getattr(search_tool, "inputSchema", None) or {}).get("properties")
+                or {}
             )
-            search_res = await dineout_session.call_tool("search_restaurants_dineout", search_args)
-            search_payload = extract_tool_payload(search_res)
-            venue_ids = _extract_restaurant_ids(search_payload, limit=5)
+
+            for query in queries:
+                search_args = _map_args_from_schema(
+                    search_tool,
+                    {"lat": lat, "lng": lng, "radius_km": radius_km, "query": query},
+                )
+                if "limit" in props:
+                    search_args["limit"] = min(30, max(1, search_limit))
+                search_res = await dineout_session.call_tool("search_restaurants_dineout", search_args)
+                raw_payload = extract_tool_payload(search_res)
+                if isinstance(raw_payload, dict):
+                    last_search_payload = raw_payload
+                    items = raw_payload.get("restaurants") or []
+                elif isinstance(raw_payload, list):
+                    items = raw_payload
+                else:
+                    items = []
+                for item in items:
+                    if not isinstance(item, dict):
+                        continue
+                    vid = str(item.get("venue_id") or item.get("restaurant_id") or item.get("id") or "")
+                    if vid and vid in seen_ids:
+                        continue
+                    if vid:
+                        seen_ids.add(vid)
+                    merged_restaurants.append(item)
+
+            if len(queries) > 1 or isinstance(last_search_payload, dict):
+                search_payload: Any = dict(last_search_payload) if isinstance(last_search_payload, dict) else {}
+                search_payload["restaurants"] = merged_restaurants
+                search_payload["queries_used"] = list(queries)
+            else:
+                search_payload = last_search_payload
+
+            venue_ids = _extract_restaurant_ids(search_payload, limit=enrich_limit)
 
             slots_by_venue: dict[str, Any] = {}
             details_by_venue: dict[str, Any] = {}
@@ -272,17 +311,23 @@ async def capture_campus_snapshots(
                             "party_size": party_size,
                         },
                     )
-                    slots_by_venue[vid] = extract_tool_payload(
-                        await dineout_session.call_tool("get_available_slots", slot_args)
-                    )
+                    try:
+                        slots_by_venue[vid] = extract_tool_payload(
+                            await dineout_session.call_tool("get_available_slots", slot_args)
+                        )
+                    except Exception:
+                        slots_by_venue[vid] = {"slots": []}
                 if details_tool is not None:
                     detail_args = _map_args_from_schema(
                         details_tool,
                         {"restaurant_id": vid, "lat": lat, "lng": lng},
                     )
-                    details_by_venue[vid] = extract_tool_payload(
-                        await dineout_session.call_tool("get_restaurant_details", detail_args)
-                    )
+                    try:
+                        details_by_venue[vid] = extract_tool_payload(
+                            await dineout_session.call_tool("get_restaurant_details", detail_args)
+                        )
+                    except Exception:
+                        details_by_venue[vid] = {"offers": []}
 
             dineout_path = SNAPSHOTS_DIR / f"dineout_{campus_id.replace('-', '_')}.json"
             dineout_path.write_text(
@@ -399,12 +444,16 @@ async def _async_main(args: argparse.Namespace) -> int:
         return 1
 
     if args.capture:
+        query_list = tuple(q.strip() for q in args.queries.split(",") if q.strip()) or ("cafe",)
         saved = await capture_campus_snapshots(
             campus_id=args.campus_id,
             lat=args.lat,
             lng=args.lng,
             radius_km=args.radius_km,
             party_size=args.party_size,
+            queries=query_list,
+            search_limit=args.search_limit,
+            enrich_limit=args.enrich_limit,
         )
         print(
             json.dumps(
@@ -433,6 +482,9 @@ def main() -> None:
     parser.add_argument("--lng", type=float, default=77.6245)
     parser.add_argument("--radius-km", type=float, default=5.0)
     parser.add_argument("--party-size", type=int, default=4)
+    parser.add_argument("--queries", default="cafe")
+    parser.add_argument("--search-limit", type=int, default=10)
+    parser.add_argument("--enrich-limit", type=int, default=5)
     args = parser.parse_args()
     raise SystemExit(asyncio.run(_async_main(args)))
 

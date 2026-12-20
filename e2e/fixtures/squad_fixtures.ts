@@ -19,6 +19,18 @@ export const TEST_STUDENTS = {
 } as const;
 
 export const CAMPUS_COORDS = {
+  coimbatorePeelamedu: {
+    campusId: 'cbe-peelamedu',
+    name: 'Peelamedu / Hope College (Coimbatore)',
+    lat: 11.0246,
+    lng: 77.0028,
+  },
+  coimbatoreRspuram: {
+    campusId: 'cbe-rspuram',
+    name: 'RS Puram / Race Course (Coimbatore)',
+    lat: 11.0072,
+    lng: 76.9516,
+  },
   koramangala: {
     campusId: 'blr-koramangala',
     name: 'Koramangala Campus Hub',
