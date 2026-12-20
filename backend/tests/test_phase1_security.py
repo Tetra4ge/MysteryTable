@@ -158,3 +158,20 @@ def test_auth_me_autoprovisions_academic_student(monkeypatch):
     assert body["email"] == "aarav.sharma@iiitb.ac.in"
     assert body["college_domain"] == "iiitb.ac.in"
     assert body["is_verified"] is True
+
+
+def test_auth_hubs_includes_coimbatore_and_custom_slug_helper():
+    from core.campus import sanitize_campus_id
+
+    client = TestClient(app)
+    res = client.get("/auth/hubs")
+    assert res.status_code == 200
+    hubs = res.json()["hubs"]
+    ids = {h["campus_id"] for h in hubs}
+    assert "cbe-peelamedu" in ids
+    assert "cbe-rspuram" in ids
+    assert "blr-koramangala" in ids
+
+    assert sanitize_campus_id("custom-coimbatore-psg-tech") == "custom-coimbatore-psg-tech"
+    assert sanitize_campus_id("cbe-peelamedu") == "cbe-peelamedu"
+    assert sanitize_campus_id("invalid hub!!") == "blr-koramangala"

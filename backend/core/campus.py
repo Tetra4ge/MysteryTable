@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from core.config import settings
 
 ACADEMIC_SUFFIX_RE = re.compile(r"(\.edu|\.ac\.in|\.edu\.in)$", re.IGNORECASE)
+CUSTOM_CAMPUS_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,48}$")
 DEFAULT_CAMPUS_ID = "blr-koramangala"
 
 
@@ -15,28 +16,52 @@ class CampusHub:
 
     campus_id: str
     name: str
+    city: str
     lat: float
     lng: float
+    colleges_hint: str = ""
 
 
 CAMPUS_HUBS: dict[str, CampusHub] = {
+    "cbe-peelamedu": CampusHub(
+        campus_id="cbe-peelamedu",
+        name="Peelamedu / Hope College",
+        city="Coimbatore",
+        lat=11.0246,
+        lng=77.0028,
+        colleges_hint="PSG Tech, CIT, KG College, Hindustan",
+    ),
+    "cbe-rspuram": CampusHub(
+        campus_id="cbe-rspuram",
+        name="RS Puram / Race Course",
+        city="Coimbatore",
+        lat=11.0072,
+        lng=76.9516,
+        colleges_hint="GCT, Bharathiar, Race Course, Brookefields",
+    ),
     "blr-koramangala": CampusHub(
         campus_id="blr-koramangala",
         name="Koramangala / Indiranagar",
+        city="Bengaluru",
         lat=12.9352,
         lng=77.6245,
+        colleges_hint="Christ, Jyoti Nivas, St. Joseph's",
     ),
     "blr-hsr": CampusHub(
         campus_id="blr-hsr",
         name="HSR / Bellandur",
+        city="Bengaluru",
         lat=12.9116,
         lng=77.6474,
+        colleges_hint="IIIT-B, Krupanidhi, New Horizon",
     ),
     "del-north-campus": CampusHub(
         campus_id="del-north-campus",
         name="North Campus",
+        city="Delhi",
         lat=28.6880,
         lng=77.2111,
+        colleges_hint="SRCC, St. Stephen's, Hansraj, Hindu",
     ),
 }
 
@@ -79,3 +104,15 @@ def resolve_campus_hub(campus_id: str | None) -> CampusHub:
     if campus_id and campus_id in CAMPUS_HUBS:
         return CAMPUS_HUBS[campus_id]
     return CAMPUS_HUBS[DEFAULT_CAMPUS_ID]
+
+
+def sanitize_campus_id(campus_id: str | None) -> str:
+    """Preserve valid custom campus slugs; fall back to default for invalid values."""
+    if not campus_id:
+        return DEFAULT_CAMPUS_ID
+    cleaned = campus_id.strip().lower()
+    if cleaned in CAMPUS_HUBS:
+        return cleaned
+    if cleaned.startswith("custom-") and CUSTOM_CAMPUS_ID_RE.match(cleaned):
+        return cleaned
+    return DEFAULT_CAMPUS_ID

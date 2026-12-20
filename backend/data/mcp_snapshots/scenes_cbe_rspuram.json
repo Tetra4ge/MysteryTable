@@ -1,0 +1,39 @@
+{
+  "source": "live_mcp_capture",
+  "campus_id": "cbe-rspuram",
+  "captured_at": "2026-12-20T11:51:06+05:30",
+  "coordinates": {
+    "lat": 11.0072,
+    "lng": 76.9516,
+    "radius_km": 10.0
+  },
+  "discover_events": {
+    "events": [
+      {
+        "eventId": "100143627",
+        "eventName": "Tiki Tako Coimbatore New Year's Eve Celebration 2027",
+        "venueName": "Tiki Tako",
+        "area": "Ram Nagar",
+        "date": "Thu, 31 Dec",
+        "price": "Starts at \u20b92706"
+      },
+      {
+        "eventId": "100143623",
+        "eventName": "La Cabana Coimbatore Elite New Year's Eve 2027",
+        "venueName": "La Cabana",
+        "area": "Ram Nagar",
+        "date": "Thu, 31 Dec",
+        "price": "Starts at \u20b91082"
+      },
+      {
+        "eventId": "100143612",
+        "eventName": "Tempt Asian Lavish Buffet New Year's Eve 2027",
+        "venueName": "Tempt Asian",
+        "area": "Ram Nagar",
+        "date": "Thu, 31 Dec",
+        "price": "Starts at \u20b9882"
+      }
+    ],
+    "collectionChips": []
+  }
+}
