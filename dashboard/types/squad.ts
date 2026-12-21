@@ -273,3 +273,14 @@ export interface RevealStatusResponse {
   seconds_remaining: number;
   revealed_pass: RevealedPass | null;
 }
+
+export interface CheckInVerifyResponse {
+  room_code: string;
+  status: RoomStatus;
+  valid: boolean;
+  pax_count: number;
+  veg_count: number;
+  non_veg_count: number;
+  budget_tier_inr: number;
+  message: string;
+}

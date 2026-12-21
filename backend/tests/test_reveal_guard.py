@@ -320,3 +320,51 @@ def test_demo_fast_forward_triggers_scenes_mcp_and_broadcast(
     assert store["mystery_matches"][0]["scenes_event_payload"]["event_id"] == "ev-3"
     assert mock_scenes.await_count == 1
     assert mock_broadcast.await_count == 2
+
+
+def test_check_in_rejects_before_reveal(
+    reveal_env: tuple[TestClient, dict[str, list[dict[str, Any]]], SwiggyMcpConnector],
+) -> None:
+    client, _store, _connector = reveal_env
+    resp = client.post("/api/reveals/MYST-6666/check-in", json={"qr_payload": "MYST|MYST-6666|2PAX|1V1NV|199|deadbeef1234"})
+    assert resp.status_code == 409
+    assert resp.json()["error"]["code"] == "PASS_NOT_UNVEILED"
+
+
+def test_check_in_verifies_hmac_and_rejects_tamper(
+    reveal_env: tuple[TestClient, dict[str, list[dict[str, Any]]], SwiggyMcpConnector],
+) -> None:
+    client, store, _connector = reveal_env
+    store["squad_rooms"][0]["status"] = "UNVEILED_T45"
+    store["mystery_matches"][0]["is_revealed"] = True
+
+    with patch("services.reveal_guard.broadcast_room_event", new=AsyncMock()) as mock_broadcast:
+        status_resp = client.get("/api/reveals/MYST-6666/status")
+        assert status_resp.status_code == 200
+        valid_qr = status_resp.json()["revealed_pass"]["qr_payload"]
+
+        tampered = valid_qr[:-1] + ("0" if valid_qr[-1] != "0" else "1")
+        bad_resp = client.post("/api/reveals/MYST-6666/check-in", json={"qr_payload": tampered})
+        assert bad_resp.status_code == 400
+        assert bad_resp.json()["error"]["code"] == "INVALID_QR_SIGNATURE"
+
+        wrong_room = valid_qr.replace("MYST-6666", "MYST-9999")
+        mismatch_resp = client.post("/api/reveals/MYST-6666/check-in", json={"qr_payload": wrong_room})
+        assert mismatch_resp.status_code == 400
+        assert mismatch_resp.json()["error"]["code"] == "INVALID_QR_SIGNATURE"
+
+        ok_resp = client.post("/api/reveals/MYST-6666/check-in", json={"qr_payload": valid_qr})
+        assert ok_resp.status_code == 200
+        body = ok_resp.json()
+        assert body["valid"] is True
+        assert body["status"] == "CHECKED_IN"
+        assert body["pax_count"] == 2
+        assert body["veg_count"] == 1
+        assert body["non_veg_count"] == 1
+        assert store["squad_rooms"][0]["status"] == "CHECKED_IN"
+        assert mock_broadcast.await_count == 1
+
+        repeat_resp = client.post("/api/reveals/MYST-6666/check-in", json={"qr_payload": valid_qr})
+        assert repeat_resp.status_code == 200
+        assert "already checked in" in repeat_resp.json()["message"].lower()
+        assert mock_broadcast.await_count == 1

@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { AlertCircle, Check, Copy } from "lucide-react";
 import { MemberList } from "@/components/lobby/MemberList";
+import { formatRoomStatusLabel } from "@/components/lobby/SquadFlowStepper";
 import { VoteControls } from "@/components/lobby/VoteControls";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { getCampusHub, loadCustomHubs } from "@/lib/campus";
@@ -80,7 +81,7 @@ export function SquadLobby({
                 {room.room_code}
               </span>
               <StatusBadge variant={isLobbyOpen ? "healthy" : "neutral"}>
-                {room.status}
+                {formatRoomStatusLabel(room.status)}
               </StatusBadge>
             </div>
 
@@ -102,7 +103,7 @@ export function SquadLobby({
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-[4px] border border-white/[0.1] bg-[#0A0A0C] px-3 py-2 text-xs font-medium text-[#D6D2CA] transition hover:border-white/[0.28]"
             >
               {copiedType === "code" ? (
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
+                <Check className="h-3.5 w-3.5 text-[#E86A28]" />
               ) : (
                 <Copy className="h-3.5 w-3.5 text-[#8F8B84]" />
               )}
@@ -162,6 +163,8 @@ export function SquadLobby({
             hostId={room.host_id}
             squadSize={room.squad_size}
             currentUserId={currentUserId}
+            showPaymentStatus={room.status !== "LOBBY_OPEN"}
+            budgetTierInr={room.budget_tier_inr}
           />
         </div>
 

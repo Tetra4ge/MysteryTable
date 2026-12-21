@@ -12,6 +12,7 @@ interface MysteryCountdownProps {
   mysteryMatch: MysteryClues;
   mapSlot?: ReactNode;
   rerollSlot?: ReactNode;
+  cancelSlot?: ReactNode;
 }
 
 export function MysteryCountdown({
@@ -23,6 +24,7 @@ export function MysteryCountdown({
   mysteryMatch,
   mapSlot,
   rerollSlot,
+  cancelSlot,
 }: MysteryCountdownProps) {
   const slotTimeFormatted = new Date(slotTime).toLocaleTimeString([], {
     hour: "numeric",
@@ -36,7 +38,7 @@ export function MysteryCountdown({
     >
       <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4">
         <span className="inline-flex items-center gap-2 text-xs font-medium text-[#F3F1EC] tabular-nums">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#E86A28]" />
           Prepaid ₹{budgetTierInr} All-Inclusive · {paxCount} Friends Locked
         </span>
 
@@ -54,7 +56,7 @@ export function MysteryCountdown({
         <div
           data-testid="countdown-timer"
           className={`font-mono text-4xl font-semibold tracking-widest tabular-nums sm:text-5xl ${
-            isWarping ? "text-[#E86A28] animate-pulse" : "text-sky-300"
+            isWarping ? "text-[#E86A28] animate-pulse" : "text-[#F3F1EC]"
           }`}
         >
           {formattedCountdown}
@@ -99,7 +101,12 @@ export function MysteryCountdown({
           </div>
         )}
 
-        {rerollSlot && <div>{rerollSlot}</div>}
+        {(rerollSlot || cancelSlot) && (
+          <div className="grid gap-3 border-t border-white/[0.08] pt-4 sm:grid-cols-[1fr_auto] sm:items-start">
+            {rerollSlot}
+            {cancelSlot}
+          </div>
+        )}
       </div>
     </div>
   );

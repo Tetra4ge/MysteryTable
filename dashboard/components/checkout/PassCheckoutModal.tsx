@@ -40,6 +40,7 @@ export function PassCheckoutModal({
   }
 
   const retailValue = estimatedRetailValueInr ?? budgetTierInr * 2;
+  const refundInr = Math.round(budgetTierInr * 0.9);
   const savingsPct = Math.max(
     10,
     Math.round(((retailValue - budgetTierInr) / Math.max(1, retailValue)) * 100)
@@ -82,7 +83,7 @@ export function PassCheckoutModal({
                 <p className="text-xs font-medium text-[#8F8B84]">Fixed Per-Head Total</p>
                 <p className="mt-1 text-3xl font-semibold text-[#F3F1EC] tabular-nums">
                   ₹{budgetTierInr}
-                  <span className="ml-2 text-xs font-medium text-emerald-400">
+                  <span className="ml-2 text-xs font-medium text-[#E86A28]">
                     ({savingsPct}% off ~₹{retailValue} value)
                   </span>
                 </p>
@@ -103,7 +104,7 @@ export function PassCheckoutModal({
             <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#F3F1EC]">
               <span
                 className={`h-1.5 w-1.5 rounded-full ${
-                  dietaryPref === "VEG" ? "bg-emerald-400" : "bg-[#E86A28]"
+                  dietaryPref === "VEG" ? "bg-[#F3F1EC]" : "bg-[#E86A28]"
                 }`}
               />
               {dietaryPref === "VEG" ? "1x Veg Tasting Combo" : "1x Non-Veg Tasting Combo"}
@@ -111,32 +112,39 @@ export function PassCheckoutModal({
           </div>
 
           {/* Payment Method Selector */}
-          <div className="grid grid-cols-2 gap-2.5">
-            {(
-              [
-                { id: "SWIGGY_UPI", label: "Swiggy UPI" },
-                { id: "SIMULATED_UPI", label: "Instant Demo UPI" },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setPaymentMethod(opt.id)}
-                className={`cursor-pointer rounded-[4px] border py-2.5 text-xs font-semibold transition-colors ${
-                  paymentMethod === opt.id
-                    ? "border-[#F3F1EC] bg-[#F3F1EC] text-[#0A0A0C]"
-                    : "border-white/[0.1] bg-[#0A0A0C] text-[#9E9A93] hover:border-white/[0.25]"
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
+          <div className="space-y-2">
+            <div className="grid grid-cols-2 gap-2.5">
+              {(
+                [
+                  { id: "SWIGGY_UPI", label: "Swiggy UPI" },
+                  { id: "SIMULATED_UPI", label: "Instant Demo UPI" },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setPaymentMethod(opt.id)}
+                  className={`cursor-pointer rounded-[4px] border py-2.5 text-xs font-semibold transition-colors ${
+                    paymentMethod === opt.id
+                      ? "border-[#F3F1EC] bg-[#F3F1EC] text-[#0A0A0C]"
+                      : "border-white/[0.1] bg-[#0A0A0C] text-[#9E9A93] hover:border-white/[0.25]"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+            <p className="text-[11px] text-[#6E6B65]">
+              Demo pass checkout — no real UPI charge is made.
+            </p>
           </div>
 
           {/* Anti-Spoiler & Guardrail Policy */}
           <div className="border-l-2 border-white/[0.2] bg-[#0D0D10] py-2.5 pr-3 pl-3.5 text-[11px] leading-relaxed text-[#8F8B84]">
             Prepaid pass locks permanently <strong className="text-[#F3F1EC]">45 mins before dining</strong>.
-            One complimentary monthly Re-Roll (or 90% DineCash refund) stays available prior to reveal.
+            One complimentary monthly Re-Roll or{" "}
+            <strong className="text-[#F3F1EC]">₹{refundInr} DineCash refund (90%)</strong>{" "}
+            stays available prior to reveal.
           </div>
 
           {error && (
