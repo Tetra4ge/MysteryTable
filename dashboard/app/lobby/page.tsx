@@ -218,23 +218,20 @@ function LobbyContent() {
   const dinecashBalance = studentProfile?.dinecash_balance_inr ?? 0;
 
   return (
-    <div className="space-y-8" data-testid="lobby-page">
-      {/* Top Editorial Header Strip */}
-      <div className="flex flex-wrap items-start justify-between gap-6 border-b border-white/[0.08] pb-6 sm:items-center">
-        <div className="space-y-1.5">
-          <p className="text-[10px] font-medium tracking-[0.22em] text-[#8F8B84] uppercase">
-            Squad Concierge
-          </p>
+    <div className="space-y-7" data-testid="lobby-page">
+      {/* Header Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+        <div className="space-y-1">
           <h1 className="font-display text-3xl font-normal tracking-[-0.025em] text-[#F3F1EC] sm:text-4xl">
             MysteryTable Squad Lobby
           </h1>
           <p className="text-xs text-[#8F8B84] sm:text-sm">
-            Passes lock 45 minutes prior to seating. Complimentary monthly Re-Roll available pre-reveal.
+            Create a room or join with a friend&apos;s code. Venues stay sealed until 45 mins prior.
           </p>
         </div>
 
         <div className="flex items-center divide-x divide-white/[0.08] rounded-[4px] border border-white/[0.09] bg-[#101013]">
-          <div data-testid="reroll-token-badge" className="px-4 py-2.5">
+          <div data-testid="reroll-token-badge" className="px-4 py-2">
             <div className="text-[10px] font-medium tracking-[0.16em] text-[#6E6B65] uppercase">
               Re-Roll Tokens
             </div>
@@ -243,7 +240,7 @@ function LobbyContent() {
             </div>
           </div>
 
-          <div className="px-4 py-2.5">
+          <div className="px-4 py-2">
             <div className="text-[10px] font-medium tracking-[0.16em] text-[#6E6B65] uppercase">
               Swiggy DineCash
             </div>
@@ -254,17 +251,14 @@ function LobbyContent() {
         </div>
       </div>
 
-      {/* Main Two-Panel Editorial Layout */}
-      <div className="grid gap-8 lg:grid-cols-3">
+      {/* Main Two-Panel Layout */}
+      <div className="grid items-start gap-6 lg:grid-cols-3">
         {/* Left: Create Squad Room (2 cols) */}
         <section className="rounded-[4px] border border-white/[0.09] bg-[#101013] p-6 sm:p-7 lg:col-span-2">
-          <div className="mb-6 flex items-baseline justify-between border-b border-white/[0.08] pb-4">
+          <div className="mb-5 border-b border-white/[0.08] pb-3.5">
             <h2 className="font-display text-2xl font-medium text-[#F3F1EC]">
               Create a Squad Room
             </h2>
-            <span className="font-mono text-[11px] text-[#8F8B84] tabular-nums">
-              14:30 – 18:30 WINDOW
-            </span>
           </div>
 
           {createError && (
@@ -280,53 +274,17 @@ function LobbyContent() {
           <form
             onSubmit={handleCreateRoom}
             data-testid="create-squad-form"
-            className="space-y-6"
+            className="space-y-5"
           >
             {/* Campus & Slot */}
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div className="space-y-2">
-                <div className="flex min-h-[20px] items-center justify-between gap-2">
-                  <label
-                    htmlFor="create-campus"
-                    className="block whitespace-nowrap text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase"
-                  >
-                    Campus Hub
-                  </label>
-                  <div className="flex shrink-0 items-center gap-3">
-                    <button
-                      type="button"
-                      data-testid="lobby-invite-hub-btn"
-                      onClick={async () => {
-                        const hub = getCampusHub(campusId, customHubs);
-                        const url = buildHubInviteUrl(hub, window.location.origin, "/login");
-                        try {
-                          await navigator.clipboard.writeText(url);
-                          setHubInviteCopied(true);
-                          setTimeout(() => setHubInviteCopied(false), 2000);
-                        } catch {
-                          setCreateError("Unable to copy hub invite link.");
-                        }
-                      }}
-                      className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap text-[11px] font-medium text-[#A8A49C] transition hover:text-[#F3F1EC]"
-                    >
-                      {hubInviteCopied ? (
-                        <Check className="h-3 w-3 text-emerald-400" />
-                      ) : (
-                        <Share2 className="h-3 w-3" />
-                      )}
-                      {hubInviteCopied ? "Copied" : "Invite"}
-                    </button>
-                    <button
-                      type="button"
-                      data-testid="lobby-create-hub-btn"
-                      onClick={() => setShowCreateHub(true)}
-                      className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap text-[11px] font-medium text-[#E86A28] transition hover:text-[#f27a38]"
-                    >
-                      <Plus className="h-3 w-3" />
-                      Create Hub
-                    </button>
-                  </div>
-                </div>
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="create-campus"
+                  className="block text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase"
+                >
+                  Campus Hub
+                </label>
                 <div className="relative">
                   <select
                     id="create-campus"
@@ -355,17 +313,49 @@ function LobbyContent() {
                   </select>
                   <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8F8B84]" />
                 </div>
+                <div className="flex items-center justify-end gap-3 pt-0.5">
+                  <button
+                    type="button"
+                    data-testid="lobby-invite-hub-btn"
+                    onClick={async () => {
+                      const hub = getCampusHub(campusId, customHubs);
+                      const url = buildHubInviteUrl(hub, window.location.origin, "/login");
+                      try {
+                        await navigator.clipboard.writeText(url);
+                        setHubInviteCopied(true);
+                        setTimeout(() => setHubInviteCopied(false), 2000);
+                      } catch {
+                        setCreateError("Unable to copy hub invite link.");
+                      }
+                    }}
+                    className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap text-[11px] font-medium text-[#8F8B84] transition hover:text-[#F3F1EC]"
+                  >
+                    {hubInviteCopied ? (
+                      <Check className="h-3 w-3 text-emerald-400" />
+                    ) : (
+                      <Share2 className="h-3 w-3" />
+                    )}
+                    {hubInviteCopied ? "Copied link" : "Invite"}
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="lobby-create-hub-btn"
+                    onClick={() => setShowCreateHub(true)}
+                    className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap text-[11px] font-medium text-[#E86A28] transition hover:text-[#f27a38]"
+                  >
+                    <Plus className="h-3 w-3" />
+                    Create Hub
+                  </button>
+                </div>
               </div>
 
-              <div className="space-y-2">
-                <div className="flex min-h-[20px] items-center justify-between gap-2">
-                  <label
-                    htmlFor="create-slot"
-                    className="block whitespace-nowrap text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase"
-                  >
-                    Afternoon Seating
-                  </label>
-                </div>
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="create-slot"
+                  className="block text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase"
+                >
+                  Afternoon Seating
+                </label>
                 <div className="relative">
                   <select
                     id="create-slot"
@@ -385,37 +375,65 @@ function LobbyContent() {
               </div>
             </div>
 
-            {/* Squad Size */}
-            <div className="space-y-2">
-              <span className="block text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase">
-                Squad Size · 2 to 8 Guests
-              </span>
-              <div className="grid grid-cols-7 gap-2">
-                {[2, 3, 4, 5, 6, 7, 8].map((size) => {
-                  const active = squadSize === size;
-                  return (
-                    <button
-                      key={size}
-                      type="button"
-                      data-testid={`squad-size-${size}`}
-                      onClick={() => setSquadSize(size)}
-                      className={`cursor-pointer rounded-[4px] border py-2 text-sm font-medium tabular-nums transition-colors ${
-                        active
-                          ? "border-[#F3F1EC] bg-[#F3F1EC] text-[#0A0A0C]"
-                          : "border-white/[0.1] bg-[#0A0A0C] text-[#9E9A93] hover:border-white/[0.25] hover:text-[#F3F1EC]"
-                      }`}
-                    >
-                      {size}
-                    </button>
-                  );
-                })}
+            {/* Squad Size & Dietary Preference */}
+            <div className="grid gap-5 lg:grid-cols-12">
+              <div className="space-y-2 lg:col-span-7">
+                <span className="block text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase">
+                  Squad Size
+                </span>
+                <div className="grid grid-cols-7 gap-2">
+                  {[2, 3, 4, 5, 6, 7, 8].map((size) => {
+                    const active = squadSize === size;
+                    return (
+                      <button
+                        key={size}
+                        type="button"
+                        data-testid={`squad-size-${size}`}
+                        onClick={() => setSquadSize(size)}
+                        className={`cursor-pointer rounded-[4px] border py-2 text-sm font-medium tabular-nums transition-colors ${
+                          active
+                            ? "border-[#F3F1EC] bg-[#F3F1EC] text-[#0A0A0C]"
+                            : "border-white/[0.1] bg-[#0A0A0C] text-[#9E9A93] hover:border-white/[0.25] hover:text-[#F3F1EC]"
+                        }`}
+                      >
+                        {size}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="space-y-2 lg:col-span-5">
+                <span className="block text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase">
+                  Dietary Preference
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  {(["VEG", "NON_VEG"] as const).map((pref) => {
+                    const active = hostDietary === pref;
+                    return (
+                      <button
+                        key={pref}
+                        type="button"
+                        data-testid={`create-dietary-${pref.toLowerCase()}`}
+                        onClick={() => setHostDietary(pref)}
+                        className={`cursor-pointer rounded-[4px] border py-2 text-xs font-semibold transition-colors ${
+                          active
+                            ? "border-[#F3F1EC] bg-[#F3F1EC] text-[#0A0A0C]"
+                            : "border-white/[0.1] bg-[#0A0A0C] text-[#9E9A93] hover:border-white/[0.25] hover:text-[#F3F1EC]"
+                        }`}
+                      >
+                        {pref === "VEG" ? "Pure Veg" : "Non-Veg"}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
             {/* Budget Tiers */}
             <div className="space-y-2">
               <span className="block text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase">
-                All-Inclusive Per-Head Tariff
+                Per-Head Tariff
               </span>
               <div className="grid gap-3 sm:grid-cols-3">
                 {BUDGET_TIER_OPTIONS.map((option) => {
@@ -457,10 +475,10 @@ function LobbyContent() {
               </div>
             </div>
 
-            {/* Initial Vibe */}
+            {/* Atmosphere */}
             <div className="space-y-2">
               <span className="block text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase">
-                Initial Atmosphere
+                Atmosphere
               </span>
               <div className="grid gap-2.5 sm:grid-cols-3">
                 {VIBE_TAG_OPTIONS.map((vibe) => {
@@ -478,33 +496,6 @@ function LobbyContent() {
                       }`}
                     >
                       {vibe}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* My Dietary Preference */}
-            <div className="space-y-2">
-              <span className="block text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase">
-                My Dietary Preference
-              </span>
-              <div className="grid grid-cols-2 gap-3">
-                {(["VEG", "NON_VEG"] as const).map((pref) => {
-                  const active = hostDietary === pref;
-                  return (
-                    <button
-                      key={pref}
-                      type="button"
-                      data-testid={`create-dietary-${pref.toLowerCase()}`}
-                      onClick={() => setHostDietary(pref)}
-                      className={`cursor-pointer rounded-[4px] border py-2 text-xs font-semibold transition-colors ${
-                        active
-                          ? "border-[#F3F1EC] bg-[#F3F1EC] text-[#0A0A0C]"
-                          : "border-white/[0.1] bg-[#0A0A0C] text-[#9E9A93] hover:border-white/[0.25] hover:text-[#F3F1EC]"
-                      }`}
-                    >
-                      {pref === "VEG" ? "Pure Veg" : "Non-Veg"}
                     </button>
                   );
                 })}
