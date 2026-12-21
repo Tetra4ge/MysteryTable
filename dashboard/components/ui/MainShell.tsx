@@ -1,9 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
-export function MainShell({ children }: { children: ReactNode }) {
+function MainShellInner({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   if (pathname === "/") {
@@ -18,5 +18,17 @@ export function MainShell({ children }: { children: ReactNode }) {
     <main className={`mx-auto w-full flex-1 px-4 py-8 sm:px-6 ${widthClass}`}>
       {children}
     </main>
+  );
+}
+
+export function MainShell({ children }: { children: ReactNode }) {
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6" />
+      }
+    >
+      <MainShellInner>{children}</MainShellInner>
+    </Suspense>
   );
 }
