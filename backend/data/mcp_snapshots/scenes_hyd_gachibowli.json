@@ -1,0 +1,79 @@
+{
+  "source": "live_mcp_capture",
+  "campus_id": "hyd-gachibowli",
+  "captured_at": "2026-12-21T09:37:06+05:30",
+  "coordinates": {
+    "lat": 17.4456,
+    "lng": 78.3497,
+    "radius_km": 10.0
+  },
+  "discover_events": {
+    "events": [
+      {
+        "eventId": "100140699",
+        "eventName": " Kingdome NYE Royale 2027",
+        "venueName": "Kingdome Klub Room and Kitchen",
+        "area": "Nanakramguda",
+        "date": "Thu, 31 Dec",
+        "price": "Starts at \u20b92999"
+      },
+      {
+        "eventId": "100127139",
+        "eventName": "Ft Abhijeet at Dandy and Dandy",
+        "venueName": "Dandy & Dandy",
+        "area": "Madhapur",
+        "date": "Sun, 27 Dec",
+        "price": "Starts at \u20b91000"
+      },
+      {
+        "eventId": "100138836",
+        "eventName": "Ft Flipsyd at Big Bull",
+        "venueName": "Big Bull Club",
+        "area": "Financial District",
+        "date": "Sat, 26 Dec onwards",
+        "price": "Starts at \u20b91000"
+      },
+      {
+        "eventId": "100137988",
+        "eventName": "Ladies Night At TNT",
+        "venueName": "Tonic and Tunes | TNT - Terrace Lounge",
+        "area": "Vinayak Nagar",
+        "date": "Wed, 23 Dec onwards",
+        "price": "Free"
+      },
+      {
+        "eventId": "100120842",
+        "eventName": "International Women's Day Run Mana Hyderabad Half Marathon 2027",
+        "venueName": "Gachibowli Stadium",
+        "area": "Gachibowli",
+        "date": "Sun, 07 Mar",
+        "price": "Starts at \u20b9699"
+      },
+      {
+        "eventId": "100105414",
+        "eventName": "Buffet Experience At Turquoise",
+        "venueName": "Turquoise - Le Meridien Hyderabad",
+        "area": "Gachibowli",
+        "date": "Mon, 21 Dec onwards",
+        "price": "Starts at \u20b92359"
+      },
+      {
+        "eventId": "100107832",
+        "eventName": "Mini Golf Madness",
+        "venueName": "Mini Golf Madness - Hyderabad",
+        "area": "Hitec City",
+        "date": "Mon, 21 Dec onwards",
+        "price": "Starts at \u20b9849"
+      },
+      {
+        "eventId": "100141639",
+        "eventName": "New Year Gala 2027 - Radisson Hotel Gachibowli",
+        "venueName": "Radisson Hotel Hyderabad Hitec City",
+        "area": "Gachibowli",
+        "date": "Thu, 31 Dec onwards",
+        "price": "Starts at \u20b91999"
+      }
+    ],
+    "collectionChips": []
+  }
+}
