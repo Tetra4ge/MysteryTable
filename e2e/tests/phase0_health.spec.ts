@@ -42,6 +42,7 @@ test.describe('Phase 0: Dashboard -> FastAPI /health -> Supabase Smoke Check', (
 
     await expect(page.getByText(/MysteryTable/i).first()).toBeVisible();
 
+    await page.getByRole('button', { name: /System Diagnostics/i }).click();
     const healthBadge = page.getByTestId('system-health-badge');
     await expect(healthBadge).toBeVisible();
     await expect(healthBadge).toContainText(/Connected/i, { timeout: 10_000 });

@@ -292,15 +292,29 @@ async def run_yield_match(
 
     # 1. Discover candidates, then 2. enrich them with slots + restaurant details
     async def find_eligible(source: SwiggyMcpConnector) -> list[CandidateEnrichment]:
-        restaurants, inline_offers = await search_restaurants_dineout(
-            connector=source,
-            lat=campus_lat,
-            lng=campus_lng,
-            radius_km=radius_km,
-            query="cafe",
-            room_id=room_id,
-            campus_id=campus_id,
-        )
+        seen_ids: set[str] = set()
+        restaurants = []
+        inline_offers = []
+        for search_query in ("cafe", "Bakery", "Continental"):
+            batch, batch_offers = await search_restaurants_dineout(
+                connector=source,
+                lat=campus_lat,
+                lng=campus_lng,
+                radius_km=radius_km,
+                query=search_query,
+                room_id=room_id,
+                campus_id=campus_id,
+            )
+            inline_offers.extend(batch_offers)
+            for r in batch:
+                if r.venue_id not in seen_ids:
+                    seen_ids.add(r.venue_id)
+                    restaurants.append(r)
+            if any(
+                r.rating >= 4.2 and r.distance_km <= radius_km and r.venue_id not in excluded_ids
+                for r in restaurants
+            ):
+                break
         candidates = [
             r
             for r in restaurants

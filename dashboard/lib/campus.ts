@@ -19,6 +19,7 @@ const CUSTOM_HUBS_STORAGE_KEY = "mysterytable_custom_campus_hubs_v1";
 
 export const CITY_CENTER_PRESETS: CityPreset[] = [
   { city: "Coimbatore", lat: 11.0168, lng: 76.9558 },
+  { city: "Erode", lat: 11.3395, lng: 77.7204 },
   { city: "Bengaluru", lat: 12.9716, lng: 77.5946 },
   { city: "Chennai", lat: 13.0827, lng: 80.2707 },
   { city: "Delhi", lat: 28.6139, lng: 77.209 },
@@ -46,6 +47,22 @@ export const CAMPUS_HUBS: CampusHub[] = [
     collegesHint: "GCT, Bharathiar, Race Course, Brookefields",
   },
   {
+    campusId: "erd-broughroad",
+    name: "Brough Road / Central Erode",
+    city: "Erode",
+    lat: 11.3395,
+    lng: 77.7204,
+    collegesHint: "Erode Arts, Vasavi, Reliance Mall",
+  },
+  {
+    campusId: "erd-thindal",
+    name: "Perundurai Rd / Thindal",
+    city: "Erode",
+    lat: 11.325,
+    lng: 77.69,
+    collegesHint: "Velalar Tech, Kongu, Nandha",
+  },
+  {
     campusId: "blr-koramangala",
     name: "Koramangala / Indiranagar",
     city: "Bengaluru",
@@ -69,6 +86,22 @@ export const CAMPUS_HUBS: CampusHub[] = [
     lng: 77.2111,
     collegesHint: "SRCC, St. Stephen's, Hansraj, Hindu",
   },
+  {
+    campusId: "hyd-gachibowli",
+    name: "Gachibowli / Madhapur",
+    city: "Hyderabad",
+    lat: 17.4456,
+    lng: 78.3497,
+    collegesHint: "IIIT-H, UoH, ISB, CBIT",
+  },
+  {
+    campusId: "hyd-jubileehills",
+    name: "Jubilee / Banjara Hills",
+    city: "Hyderabad",
+    lat: 17.423,
+    lng: 78.426,
+    collegesHint: "St. Francis, Little Flower, Nizam, Villa Marie",
+  },
 ];
 
 const ALLOWLISTED_DOMAINS = new Set([
@@ -81,6 +114,16 @@ const ALLOWLISTED_DOMAINS = new Set([
   "kct.ac.in",
   "skct.edu.in",
   "amrita.edu",
+  "kongu.ac.in",
+  "kongu.edu",
+  "velalarengg.ac.in",
+  "nandhaengg.org",
+  "iiit.ac.in",
+  "uohyd.ac.in",
+  "isb.edu",
+  "cbit.ac.in",
+  "sfc.ac.in",
+  "bits-hyderabad.ac.in",
 ]);
 
 const ACADEMIC_SUFFIX_RE = /(\.edu|\.ac\.in|\.edu\.in)$/i;

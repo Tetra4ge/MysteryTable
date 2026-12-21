@@ -54,7 +54,10 @@ class Settings(BaseSettings):
 
     # Campus Gate Allowlist
     ALLOWED_CAMPUS_DOMAINS: str = (
-        "campus.ac.in,bits-pilani.ac.in,iiitb.ac.in,christuniversity.in"
+        "campus.ac.in,bits-pilani.ac.in,iiitb.ac.in,christuniversity.in,"
+        "psgtech.ac.in,cit.edu.in,kct.ac.in,skct.edu.in,amrita.edu,"
+        "kongu.ac.in,kongu.edu,velalarengg.ac.in,nandhaengg.org,"
+        "iiit.ac.in,uohyd.ac.in,isb.edu,cbit.ac.in,sfc.ac.in,bits-hyderabad.ac.in"
     )
 
     @computed_field

@@ -109,3 +109,5 @@ def test_validate_seed_snapshots_present_and_valid() -> None:
     assert "scenes_cbe_peelamedu.json" in names
     assert "dineout_cbe_rspuram.json" in names
     assert "scenes_cbe_rspuram.json" in names
+    assert "dineout_erd_broughroad.json" in names
+    assert "scenes_erd_broughroad.json" in names

@@ -69,8 +69,8 @@ export function RevealCardFlip({
                   <span className="font-semibold text-[#F3F1EC]">
                     {revealedPass.venue.rating.toFixed(1)}★ Rated
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#8F8B84]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#D6D2CA]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#E86A28]" />
                     Paid in Full · ₹0 Due at Table
                   </span>
                 </div>

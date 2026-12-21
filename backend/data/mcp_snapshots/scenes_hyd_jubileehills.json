@@ -1,0 +1,79 @@
+{
+  "source": "live_mcp_capture",
+  "campus_id": "hyd-jubileehills",
+  "captured_at": "2026-12-21T09:37:33+05:30",
+  "coordinates": {
+    "lat": 17.423,
+    "lng": 78.426,
+    "radius_km": 10.0
+  },
+  "discover_events": {
+    "events": [
+      {
+        "eventId": "100140699",
+        "eventName": " Kingdome NYE Royale 2027",
+        "venueName": "Kingdome Klub Room and Kitchen",
+        "area": "Nanakramguda",
+        "date": "Thu, 31 Dec",
+        "price": "Starts at \u20b92999"
+      },
+      {
+        "eventId": "100127139",
+        "eventName": "Ft Abhijeet at Dandy and Dandy",
+        "venueName": "Dandy & Dandy",
+        "area": "Madhapur",
+        "date": "Sun, 27 Dec",
+        "price": "Starts at \u20b91000"
+      },
+      {
+        "eventId": "100138836",
+        "eventName": "Ft Flipsyd at Big Bull",
+        "venueName": "Big Bull Club",
+        "area": "Financial District",
+        "date": "Sat, 26 Dec onwards",
+        "price": "Starts at \u20b91000"
+      },
+      {
+        "eventId": "100139998",
+        "eventName": "The Warmth of Christmas Eve at Tre-Forni Bar and Kitchen",
+        "venueName": "Tre-Forni-Italian-Park Hyatt",
+        "area": "Banjara Hills",
+        "date": "Thu, 24 Dec",
+        "price": "Free"
+      },
+      {
+        "eventId": "100105410",
+        "eventName": "Buffet Experience At The Dining Room",
+        "venueName": "The Dining Room-Buffet-Park Hyatt",
+        "area": "Banjara Hills",
+        "date": "Mon, 21 Dec onwards",
+        "price": "Starts at \u20b92773"
+      },
+      {
+        "eventId": "100140197",
+        "eventName": "House DJ Experience New Year's Eve Dinner at Rika",
+        "venueName": "Rika- Asian Bar & Kitchen-Park Hyatt ",
+        "area": "Banjara Hills",
+        "date": "Thu, 31 Dec",
+        "price": "Starts at \u20b98019"
+      },
+      {
+        "eventId": "100125254",
+        "eventName": "Filmy Fridays at Zythum Brewing Co",
+        "venueName": "Zythum Brewing Co",
+        "area": "Jubilee Hills",
+        "date": "Fri, 25 Dec",
+        "price": "Free"
+      },
+      {
+        "eventId": "100141573",
+        "eventName": "The Bollywood Affair Sufi And Bollywood Featuring Band Jazba At Sundog",
+        "venueName": "Sundog",
+        "area": "Jubilee Hills",
+        "date": "Thu, 24 Dec",
+        "price": "Free"
+      }
+    ],
+    "collectionChips": []
+  }
+}

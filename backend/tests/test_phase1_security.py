@@ -170,8 +170,14 @@ def test_auth_hubs_includes_coimbatore_and_custom_slug_helper():
     ids = {h["campus_id"] for h in hubs}
     assert "cbe-peelamedu" in ids
     assert "cbe-rspuram" in ids
+    assert "erd-broughroad" in ids
+    assert "erd-thindal" in ids
+    assert "hyd-gachibowli" in ids
+    assert "hyd-jubileehills" in ids
     assert "blr-koramangala" in ids
 
     assert sanitize_campus_id("custom-coimbatore-psg-tech") == "custom-coimbatore-psg-tech"
     assert sanitize_campus_id("cbe-peelamedu") == "cbe-peelamedu"
+    assert sanitize_campus_id("erd-broughroad") == "erd-broughroad"
+    assert sanitize_campus_id("hyd-gachibowli") == "hyd-gachibowli"
     assert sanitize_campus_id("invalid hub!!") == "blr-koramangala"

@@ -275,6 +275,25 @@ class RevealStatusResponse(BaseModel):
     revealed_pass: RevealedPassOut | None = None
 
 
+class CheckInVerifyRequest(BaseModel):
+    """QR redemption payload submitted for host-side HMAC verification."""
+
+    qr_payload: str = Field(min_length=1, max_length=256)
+
+
+class CheckInVerifyResponse(BaseModel):
+    """Verification outcome after checking HMAC signature and room check-in state."""
+
+    room_code: str
+    status: str
+    valid: bool
+    pax_count: int = Field(ge=1)
+    veg_count: int = Field(ge=0)
+    non_veg_count: int = Field(ge=0)
+    budget_tier_inr: int = Field(ge=0)
+    message: str
+
+
 class McpTraceStepOut(BaseModel):
     """One Swiggy MCP tool call, as shown in the judge inspector."""
 

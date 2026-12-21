@@ -1,0 +1,3364 @@
+{
+  "source": "live_mcp_capture",
+  "campus_id": "hyd-gachibowli",
+  "captured_at": "2026-12-21T09:37:04+05:30",
+  "coordinates": {
+    "lat": 17.4456,
+    "lng": 78.3497,
+    "radius_km": 10.0
+  },
+  "search_restaurants_dineout": {
+    "restaurants": [
+      {
+        "id": "1404795",
+        "name": "Vam Coffee House",
+        "cuisine": [
+          "Coffee",
+          "Italian"
+        ],
+        "locality": "Nallagandla",
+        "area": "",
+        "rating": {
+          "value": "4.5",
+          "count": 0
+        },
+        "costForTwo": "\u20b91200 for two",
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/8/542df11f-4211-4fad-80d1-c156041a3e14_Manch37218AMBIENCE34ab70868a2ae49f09f8659f24f0d5462.JPG",
+        "distance": "9 km",
+        "highlights": [],
+        "offers": [
+          {
+            "offerTitle": "Flat 15% off",
+            "offerDescription": ""
+          }
+        ],
+        "bankOffers": [],
+        "vendorHighlights": [],
+        "availableDeals": []
+      },
+      {
+        "id": "937787",
+        "name": "The Big Star Cafe",
+        "cuisine": [
+          "Coffee",
+          "American"
+        ],
+        "locality": "Financial District",
+        "area": "",
+        "rating": {
+          "value": "4.4",
+          "count": 0
+        },
+        "costForTwo": "\u20b91000 for two",
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/379d3a88-b6e8-499c-85d5-3f17feee4313_image27a1a07f6d9cd542e89c63d59787ebf70c.JPG",
+        "distance": "4.5 km",
+        "highlights": [],
+        "offers": [
+          {
+            "offerTitle": "20% cashback + 10% with bank offers",
+            "offerDescription": ""
+          }
+        ],
+        "bankOffers": [],
+        "vendorHighlights": [],
+        "availableDeals": []
+      },
+      {
+        "id": "1320827",
+        "name": " Caf\u00e9 OneTen",
+        "cuisine": [
+          "Continental"
+        ],
+        "locality": "Nallagandla",
+        "area": "",
+        "rating": {
+          "value": "4.6",
+          "count": 0
+        },
+        "costForTwo": "\u20b91400 for two",
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/02795c44-95ef-4690-9b9c-ad8da01f6be7_image10dd9cf2b7d841492bb46d42b4708a3903.JPG",
+        "distance": "7.5 km",
+        "highlights": [],
+        "offers": [
+          {
+            "offerTitle": "20% cashback + 10% with bank offers",
+            "offerDescription": ""
+          }
+        ],
+        "bankOffers": [],
+        "vendorHighlights": [],
+        "availableDeals": []
+      },
+      {
+        "id": "1099470",
+        "name": "Koki Coffee and Co.",
+        "cuisine": [
+          "Coffee",
+          "American"
+        ],
+        "locality": "Kokapet",
+        "area": "",
+        "rating": {
+          "value": "4.6",
+          "count": 0
+        },
+        "costForTwo": "\u20b91400 for two",
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/2867bcac-ab46-487a-bd3d-25f820a4d146_image1453ea36ac7704c4e932556a86d37e43a.JPG",
+        "distance": "8.5 km",
+        "highlights": [],
+        "offers": [
+          {
+            "offerTitle": "Flat 20% off",
+            "offerDescription": ""
+          }
+        ],
+        "bankOffers": [],
+        "vendorHighlights": [],
+        "availableDeals": []
+      },
+      {
+        "id": "1058646",
+        "name": "Cafe Flynn",
+        "cuisine": [
+          "Continental",
+          "Sandwich"
+        ],
+        "locality": "Nanakramguda",
+        "area": "",
+        "rating": {
+          "value": "4.5",
+          "count": 0
+        },
+        "costForTwo": "\u20b91200 for two",
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/3/7/a6f61fdb-1ed4-4446-a8b0-f3a7da84f9ca_image3962527859cda4e5f87e4f0bb7d86c58e.JPG",
+        "distance": "6.6 km",
+        "highlights": [],
+        "offers": [
+          {
+            "offerTitle": "20% cashback + 10% with bank offers",
+            "offerDescription": ""
+          }
+        ],
+        "bankOffers": [],
+        "vendorHighlights": [],
+        "availableDeals": [],
+        "isAd": true
+      },
+      {
+        "id": "1340702",
+        "name": "Sharetea",
+        "cuisine": [
+          "Beverages",
+          "Bubble Tea"
+        ],
+        "locality": "Gachibowli",
+        "area": "",
+        "rating": {
+          "value": "4.7",
+          "count": 0
+        },
+        "costForTwo": "\u20b9700 for two",
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/3/2/beeec7ee-c456-444b-b30c-3425e3c16c24_IMG44185b3ab717cafd499a8f8f1e30e343e070.JPG",
+        "distance": "1.8 km",
+        "highlights": [],
+        "offers": [
+          {
+            "offerTitle": "Flat 10% off",
+            "offerDescription": ""
+          }
+        ],
+        "bankOffers": [],
+        "vendorHighlights": [],
+        "availableDeals": []
+      },
+      {
+        "id": "1432137",
+        "name": "Kshana Coffee",
+        "cuisine": [
+          "Coffee",
+          "Italian"
+        ],
+        "locality": "Madhapur",
+        "area": "",
+        "rating": {
+          "value": "4.4",
+          "count": 0
+        },
+        "costForTwo": "\u20b91000 for two",
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/8/29/3e63309e-09d5-4918-927a-78e1c63536b1_Manch41704AMBIENCE4c426354470164f53b495200b85a4ecea.JPG",
+        "distance": "6.1 km",
+        "highlights": [],
+        "offers": [
+          {
+            "offerTitle": "Flat 15% off",
+            "offerDescription": ""
+          }
+        ],
+        "bankOffers": [],
+        "vendorHighlights": [],
+        "availableDeals": [],
+        "isAd": true
+      },
+      {
+        "id": "761351",
+        "name": "Coconut Juice Bar",
+        "cuisine": [
+          "Beverages"
+        ],
+        "locality": "Gachibowli",
+        "area": "",
+        "rating": {
+          "value": "4.1",
+          "count": 0
+        },
+        "costForTwo": "\u20b9200 for two",
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/v1693823180/314879eceea8b3ce8928aeeabe045618.webp",
+        "distance": "1.2 km",
+        "highlights": [],
+        "offers": [
+          {
+            "offerTitle": "Flat 40% off",
+            "offerDescription": ""
+          }
+        ],
+        "bankOffers": [],
+        "vendorHighlights": [],
+        "availableDeals": []
+      },
+      {
+        "id": "1326916",
+        "name": "The Bun-Wigi",
+        "cuisine": [
+          "Asian",
+          "Continental"
+        ],
+        "locality": "Banjara Hills",
+        "area": "",
+        "rating": {
+          "value": "4.6",
+          "count": 0
+        },
+        "costForTwo": "\u20b9800 for two",
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/9/f8d9a111-e421-4950-83fe-cb10d4bc984e_image91b99c9120f664eb1ac56199e01637b79.JPG",
+        "distance": "12.7 km",
+        "highlights": [],
+        "offers": [
+          {
+            "offerTitle": "Flat 15% off",
+            "offerDescription": ""
+          }
+        ],
+        "bankOffers": [],
+        "vendorHighlights": [],
+        "availableDeals": [],
+        "isAd": true
+      },
+      {
+        "id": "1450299",
+        "name": "Bean N Bowl",
+        "cuisine": [
+          "Continental",
+          "Italian"
+        ],
+        "locality": "Kondapur",
+        "area": "",
+        "rating": {
+          "value": "4.6",
+          "count": 0
+        },
+        "costForTwo": "\u20b91000 for two",
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/9/12/77279e30-e6d7-4268-a301-568047134d8e_Manch42925AMBIENCE1037ad27aeb724fae99be1be3bf3a66a0.JPG",
+        "distance": "3.7 km",
+        "highlights": [],
+        "offers": [
+          {
+            "offerTitle": "Flat 20% off",
+            "offerDescription": ""
+          }
+        ],
+        "bankOffers": [],
+        "vendorHighlights": [],
+        "availableDeals": []
+      }
+    ],
+    "message": "Found 28 restaurant(s) matching \"cafe\", showing 10. 18 more available, call again with offset=10.",
+    "latitude": 17.4456,
+    "longitude": 78.3497,
+    "total": 28,
+    "offset": 0,
+    "nextOffset": 10,
+    "queries_used": [
+      "cafe"
+    ]
+  },
+  "slots_by_venue": {
+    "1404795": {
+      "restaurantId": "1404795",
+      "date": "2026-12-22",
+      "message": "Found 441 available slot(s) for 2026-12-22",
+      "latitude": 17.4456,
+      "longitude": 78.3497
+    },
+    "937787": {
+      "restaurantId": "937787",
+      "date": "2026-12-22",
+      "message": "Found 476 available slot(s) for 2026-12-22",
+      "latitude": 17.4456,
+      "longitude": 78.3497
+    },
+    "1320827": {
+      "restaurantId": "1320827",
+      "date": "2026-12-22",
+      "message": "Found 406 available slot(s) for 2026-12-22",
+      "latitude": 17.4456,
+      "longitude": 78.3497
+    },
+    "1099470": {
+      "restaurantId": "1099470",
+      "date": "2026-12-22",
+      "message": "Found 384 available slot(s) for 2026-12-22",
+      "latitude": 17.4456,
+      "longitude": 78.3497
+    },
+    "1058646": {
+      "restaurantId": "1058646",
+      "date": "2026-12-22",
+      "message": "Found 392 available slot(s) for 2026-12-22",
+      "latitude": 17.4456,
+      "longitude": 78.3497
+    }
+  },
+  "details_by_venue": {
+    "1404795": {
+      "restaurantId": "1404795",
+      "restaurant": {
+        "id": "1404795",
+        "restaurantId": "1404795",
+        "name": "Vam Coffee House",
+        "cuisines": [
+          "Coffee",
+          "Italian"
+        ],
+        "locality": "Nallagandla, Hyderabad",
+        "area": "Nallagandla, Hyderabad",
+        "address": "9 km \u2022 Plot No. 17, Nallagandla, Tellapur, Serilingampalle M, Hyderabad, Telangana",
+        "avgRating": 4.5,
+        "totalRatings": "263 Google ratings",
+        "costForTwo": "\u20b91200 for two",
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/8/56d287ce-0fb6-4f3b-aff8-f5d08b507a50_images0Manch37218AMBIENCE2431bc3ea813e4ed38c883407488097a0.JPG",
+        "mastheadImageUrls": [
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/8/56d287ce-0fb6-4f3b-aff8-f5d08b507a50_images0Manch37218AMBIENCE2431bc3ea813e4ed38c883407488097a0.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/8/542df11f-4211-4fad-80d1-c156041a3e14_Manch37218AMBIENCE34ab70868a2ae49f09f8659f24f0d5462.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/10/e9b8e127-837c-4031-93eb-bac5e991a80d_71750c32089d8473588655c7ce30634e0.PNG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/10/2f98dba1-35d1-4cda-8072-96e23d3775cc_686910980353e40588f2114f6d8d93485.PNG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/10/694e24f7-d4bf-43d4-8b8a-163865bf2e03_103e3def16659c4403a880b904f8f59a53.PNG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/10/5b8fa692-f1d5-4d76-929e-a6fac0550081_354cdd7a165f748cea61338b5956084cb.PNG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/8/b37ea669-29bc-41da-ad09-08218f3bcfaf_Manch37218FOODSHOTS31d79e678d798471c9fe4783f24661af3.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/10/68491b04-5919-47a3-8a7c-bf197621e556_21d45752a02ea4679bf0482a8dfbcd24e.PNG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/10/5201a44c-32a7-4af9-9003-172eb7755589_7288d6254fcba4c39bbec5209ab1354e3.PNG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/a96764fd-ae1d-400f-a0cb-4487b04a91c1_image23180f055d2734c32a134ad782dd8a0a0.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/0f056c38-cc52-4b8f-9eb5-79fd0ce5ef32_image1b2647bdf9b5a43e28032b076a63963c4.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/5cf60740-616d-4f0e-a2f9-3a8003a78336_image03c7484443ea0427587f42b23f7f1276c.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/02647375-48a0-4b39-ae56-15eb37b1f2c7_fmLVxvouZrtGtkXCdsfouOrx7NeRcftvA213dc7c33c8e428a8d66b2dcbf4b164b.JPG"
+        ],
+        "timings": "Open till 11:45PM",
+        "deals": [
+          {
+            "id": "",
+            "title": "Flat 15% off on Total Bill",
+            "description": "",
+            "discountPercentage": 15,
+            "coverCharge": 0,
+            "slotGroupName": "Pre-booking offers",
+            "offerCategory": "prebooking",
+            "adjoiningSubtext": "with 1 Month at just \u20b91"
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off on Total Bill",
+            "description": "",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Pre-booking offers",
+            "offerCategory": "prebooking",
+            "adjoiningSubtext": "with 1 Month at just \u20b91"
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off on total bill",
+            "description": "Available on Mon-Sun",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Pre-booking offers",
+            "offerCategory": "prebooking"
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off on total bill",
+            "description": "Pay bill via Swiggy to get offer",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Walk-in offers",
+            "offerCategory": "walkin",
+            "secondarySubtext": "Valid all day | Pay bill via Swiggy to get this discount"
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use DINE150",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code DINE150 | Avail on final payable amount of \u20b9100 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/12/10/aa37dbcb-47f4-48c3-95d7-01587c70dc28_",
+            "terms": [
+              "Get Flat 10% OFF upto \u20b9150",
+              "Apply the coupon code DINE150 to avail the offer",
+              "Valid on your first bill payment on Swiggy Dineout",
+              "Discount can be availed on transaction amount of \u20b9100 or more ",
+              "This offer cannot be clubbed with any other offers running on Swiggy ",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b9130",
+            "description": "use PAYTMNEW",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code PAYTMNEW | Avail on final payable amount of \u20b999 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/9/25/3cc66f88-fcb8-4340-80c4-8ffbfa5a8de4_",
+            "terms": [
+              "Flat \u20b9130 cashback for New to Paytm users (users making their first-ever Paytm transaction after app download)",
+              "Offer is not applicable on transactions made via RuPay Credit Cards on UPI",
+              "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite",
+              "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+              "Scratch cards issued under this offer will expire 2 days after issuance",
+              "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+              "User will receive cashback only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+              "Paytm may update, modify, or discontinue the offer or its Terms & Conditions from time to time",
+              "Any such changes may be made without prior notice",
+              "For any offer-related queries, users may contact Paytm Customer Support",
+              "Other standard Terms & Conditions apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 15% off*",
+            "description": "use DINE100",
+            "discountPercentage": 15,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code DINE100 | Avail on final payable amount of \u20b9100 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/21/7425b507-e4d8-4d3e-b8f6-60139831932c_",
+            "terms": [
+              "Get Flat 15% OFF upto \u20b9100",
+              "Apply the coupon code DINE100 to avail the offer",
+              "Valid on your first bill payment on Swiggy Dineout",
+              "Discount can be availed on transaction amount of \u20b9100 or more ",
+              "This offer cannot be clubbed with any other offers running on Swiggy ",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b910",
+            "description": "use PAYTMUPI",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code PAYTMUPI | Avail on final payable amount of \u20b9100 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/e6caa470-a326-4b14-af9c-e590c048d3b8_",
+            "terms": [
+              "Flat \u20b910 cashback if no Paytm payment has been made anywhere in the last 60 days plus Gold Coins",
+              "A Paytm repeat user (user made payment using Paytm in the last 60 days) will receive a flat \u20b950 Paytm Voucher, redeemable instantly on subsequent recharges within the Paytm app",
+              "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite. Not applicable on transactions done via RuPay Credit Card on UPI",
+              "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+              "Scratch cards issued under this offer will expire 2 days after issuance",
+              "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+              "User will receive cashback or voucher only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+              "Paytm may update or discontinue the offer or its Terms & Conditions from time to time. Any changes may be made without prior notice",
+              "For any offer-related queries, users may contact Paytm Customer Support",
+              "Other standard Terms & Conditions apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use INFINIA1000",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code INFINIA1000 | Avail on final payable amount of \u20b95000 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/707e8fde-a3a0-4562-8dcd-dbad5f4e34a1_",
+            "terms": [
+              "Apply the coupon code INFINIA1000 to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a maximum discount of \u20b91000 per transaction",
+              "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b95000 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use HDFCCCEMI",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCCCEMI | Avail on final payable amount of \u20b93500 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/71aeb9bc-26d4-4c9d-a19f-55d362b1353a_",
+            "terms": [
+              "Apply the coupon code HDFCCCEMI to avail the offer",
+              "Applicable once per user per calendar month",
+              "User will get a maximum discount of \u20b9500 per transaction",
+              "Offer is available only for HDFC Bank Credit Card EMI transactions",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b93500 or more payable using HDFC Bank Credit Card EMI payment are eligible for the discount",
+              "The offer is an instant discount and will be provided upfront at the time of purchase",
+              "Refer the given link for detailed terms and conditions of EMI transactions - hdfcbank.com/personal/borrow/popular-loans/easy-emi/easyemi-on-consumer-durables",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use HDFCINFINIA",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCINFINIA | Avail on final payable amount of \u20b92500 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/4d8b951e-e05c-444c-8455-2006096839c6_",
+            "terms": [
+              "Apply the coupon code HDFCINFINIA to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a maximum discount of \u20b9400 per transaction",
+              "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b92500 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use HDFCDINERS",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCDINERS | Avail on final payable amount of \u20b93000 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/b1e1ad74-b5bb-4ac9-9859-7395cdbb7d7e_",
+            "terms": [
+              "Apply the coupon code HDFCDINERS to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a maximum discount of \u20b9400 per transaction",
+              "Offer is available only for HDFC Bank Diners Club Black/Biz Black Credit Cardholders",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b93000 or more payable using HDFC Bank Diners Club Black/Biz Black Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat \u20b9200 off",
+            "description": "use HDFCCARDS",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCCARDS | Avail on final payable amount of \u20b92000 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/1bd53bb9-6d41-489b-8b02-66811e77f00b_",
+            "terms": [
+              "Apply the coupon code HDFCCARDS to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a flat \u20b9200 discount per transaction",
+              "Offer is available for all HDFC Bank Credit Cardholders except HDFC Bank Infinia & Diners Club Black Credit Cards",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b92000 or more payable using HDFC Bank Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b9100",
+            "description": "use MBKDINE",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code MBKDINE | Avail on final payable amount of \u20b9499 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/9c90a048-2ba3-4f94-9f53-333ce48edc3c_",
+            "terms": [
+              "Flat \u20b9100 Cashback is valid on the first-ever MobiKwik UPI transaction (users making their first-ever MobiKwik transaction after app download)",
+              "Flat \u20b920 cashback for the existing MobiKwik UPI users",
+              "Applicable once per user during the offer period",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b9499 or more payable using MobiKwik UPI are eligible for cashback",
+              "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b950",
+            "description": "use MBKWALLET",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code MBKWALLET | Avail on final payable amount of \u20b91500 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/816e5fd0-315c-495d-91d9-9dafc3388599_",
+            "terms": [
+              "Apply the coupon code MBKWALLET to avail the offer",
+              "Applicable once per user during the offer period",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b91500 or more payable using MobiKwik Wallet are eligible for cashback",
+              "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b940",
+            "description": "use NAVIUPINEW",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code NAVIUPINEW | Avail on final payable amount of \u20b999 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/9/419f00f9-0362-495f-ac1c-567d5b5becc0_",
+            "terms": [
+              "Flat \u20b940 cashback for New to Navi users (users making their first-ever Navi UPI transaction after app download)",
+              "Offer is valid only once per user during the promotional duration",
+              "Cashback will be credited as Navi Coins, which can be redeemed for cashback",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback 5%*",
+            "description": "Swiggy Ornge HDFC Bank Credit Card",
+            "discountPercentage": 5,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/3b55138b-c0d9-420c-8e55-4ce51168a16b_",
+            "terms": [
+              "Valid only on Swiggy Ornge HDFC Bank Credit Card",
+              "Applicable on a minimum net transaction value of \u20b9249",
+              "Monthly cashback limit of \u20b91500 on Swiggy spends",
+              "Cashback will be processed in the next statement cycle",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback 10%*",
+            "description": "Swiggy HDFC Bank Credit Card",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/629f7054-7ecf-4387-bb90-075ab896de4b_",
+            "terms": [
+              "Valid only on Swiggy HDFC Bank Credit Card or Swiggy Blck HDFC Bank Credit Card",
+              "Monthly cashback limit of \u20b91500 on Swiggy spends",
+              "Cashback will be processed in the next statement cycle",
+              "Other T&Cs may apply"
+            ]
+          }
+        ],
+        "partnerType": "PR",
+        "ratingCount": 263
+      },
+      "offers": [
+        {
+          "id": "",
+          "title": "Flat 15% off on Total Bill",
+          "description": "",
+          "discountPercentage": 15,
+          "coverCharge": 0,
+          "slotGroupName": "Pre-booking offers",
+          "offerCategory": "prebooking",
+          "adjoiningSubtext": "with 1 Month at just \u20b91"
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off on Total Bill",
+          "description": "",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Pre-booking offers",
+          "offerCategory": "prebooking",
+          "adjoiningSubtext": "with 1 Month at just \u20b91"
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off on total bill",
+          "description": "Available on Mon-Sun",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Pre-booking offers",
+          "offerCategory": "prebooking"
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off on total bill",
+          "description": "Pay bill via Swiggy to get offer",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Walk-in offers",
+          "offerCategory": "walkin",
+          "secondarySubtext": "Valid all day | Pay bill via Swiggy to get this discount"
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use DINE150",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code DINE150 | Avail on final payable amount of \u20b9100 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/12/10/aa37dbcb-47f4-48c3-95d7-01587c70dc28_",
+          "terms": [
+            "Get Flat 10% OFF upto \u20b9150",
+            "Apply the coupon code DINE150 to avail the offer",
+            "Valid on your first bill payment on Swiggy Dineout",
+            "Discount can be availed on transaction amount of \u20b9100 or more ",
+            "This offer cannot be clubbed with any other offers running on Swiggy ",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b9130",
+          "description": "use PAYTMNEW",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code PAYTMNEW | Avail on final payable amount of \u20b999 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/9/25/3cc66f88-fcb8-4340-80c4-8ffbfa5a8de4_",
+          "terms": [
+            "Flat \u20b9130 cashback for New to Paytm users (users making their first-ever Paytm transaction after app download)",
+            "Offer is not applicable on transactions made via RuPay Credit Cards on UPI",
+            "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite",
+            "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+            "Scratch cards issued under this offer will expire 2 days after issuance",
+            "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+            "User will receive cashback only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+            "Paytm may update, modify, or discontinue the offer or its Terms & Conditions from time to time",
+            "Any such changes may be made without prior notice",
+            "For any offer-related queries, users may contact Paytm Customer Support",
+            "Other standard Terms & Conditions apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 15% off*",
+          "description": "use DINE100",
+          "discountPercentage": 15,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code DINE100 | Avail on final payable amount of \u20b9100 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/21/7425b507-e4d8-4d3e-b8f6-60139831932c_",
+          "terms": [
+            "Get Flat 15% OFF upto \u20b9100",
+            "Apply the coupon code DINE100 to avail the offer",
+            "Valid on your first bill payment on Swiggy Dineout",
+            "Discount can be availed on transaction amount of \u20b9100 or more ",
+            "This offer cannot be clubbed with any other offers running on Swiggy ",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b910",
+          "description": "use PAYTMUPI",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code PAYTMUPI | Avail on final payable amount of \u20b9100 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/e6caa470-a326-4b14-af9c-e590c048d3b8_",
+          "terms": [
+            "Flat \u20b910 cashback if no Paytm payment has been made anywhere in the last 60 days plus Gold Coins",
+            "A Paytm repeat user (user made payment using Paytm in the last 60 days) will receive a flat \u20b950 Paytm Voucher, redeemable instantly on subsequent recharges within the Paytm app",
+            "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite. Not applicable on transactions done via RuPay Credit Card on UPI",
+            "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+            "Scratch cards issued under this offer will expire 2 days after issuance",
+            "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+            "User will receive cashback or voucher only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+            "Paytm may update or discontinue the offer or its Terms & Conditions from time to time. Any changes may be made without prior notice",
+            "For any offer-related queries, users may contact Paytm Customer Support",
+            "Other standard Terms & Conditions apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use INFINIA1000",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code INFINIA1000 | Avail on final payable amount of \u20b95000 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/707e8fde-a3a0-4562-8dcd-dbad5f4e34a1_",
+          "terms": [
+            "Apply the coupon code INFINIA1000 to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a maximum discount of \u20b91000 per transaction",
+            "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b95000 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use HDFCCCEMI",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCCCEMI | Avail on final payable amount of \u20b93500 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/71aeb9bc-26d4-4c9d-a19f-55d362b1353a_",
+          "terms": [
+            "Apply the coupon code HDFCCCEMI to avail the offer",
+            "Applicable once per user per calendar month",
+            "User will get a maximum discount of \u20b9500 per transaction",
+            "Offer is available only for HDFC Bank Credit Card EMI transactions",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b93500 or more payable using HDFC Bank Credit Card EMI payment are eligible for the discount",
+            "The offer is an instant discount and will be provided upfront at the time of purchase",
+            "Refer the given link for detailed terms and conditions of EMI transactions - hdfcbank.com/personal/borrow/popular-loans/easy-emi/easyemi-on-consumer-durables",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use HDFCINFINIA",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCINFINIA | Avail on final payable amount of \u20b92500 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/4d8b951e-e05c-444c-8455-2006096839c6_",
+          "terms": [
+            "Apply the coupon code HDFCINFINIA to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a maximum discount of \u20b9400 per transaction",
+            "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b92500 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use HDFCDINERS",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCDINERS | Avail on final payable amount of \u20b93000 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/b1e1ad74-b5bb-4ac9-9859-7395cdbb7d7e_",
+          "terms": [
+            "Apply the coupon code HDFCDINERS to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a maximum discount of \u20b9400 per transaction",
+            "Offer is available only for HDFC Bank Diners Club Black/Biz Black Credit Cardholders",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b93000 or more payable using HDFC Bank Diners Club Black/Biz Black Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat \u20b9200 off",
+          "description": "use HDFCCARDS",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCCARDS | Avail on final payable amount of \u20b92000 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/1bd53bb9-6d41-489b-8b02-66811e77f00b_",
+          "terms": [
+            "Apply the coupon code HDFCCARDS to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a flat \u20b9200 discount per transaction",
+            "Offer is available for all HDFC Bank Credit Cardholders except HDFC Bank Infinia & Diners Club Black Credit Cards",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b92000 or more payable using HDFC Bank Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b9100",
+          "description": "use MBKDINE",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code MBKDINE | Avail on final payable amount of \u20b9499 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/9c90a048-2ba3-4f94-9f53-333ce48edc3c_",
+          "terms": [
+            "Flat \u20b9100 Cashback is valid on the first-ever MobiKwik UPI transaction (users making their first-ever MobiKwik transaction after app download)",
+            "Flat \u20b920 cashback for the existing MobiKwik UPI users",
+            "Applicable once per user during the offer period",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b9499 or more payable using MobiKwik UPI are eligible for cashback",
+            "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b950",
+          "description": "use MBKWALLET",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code MBKWALLET | Avail on final payable amount of \u20b91500 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/816e5fd0-315c-495d-91d9-9dafc3388599_",
+          "terms": [
+            "Apply the coupon code MBKWALLET to avail the offer",
+            "Applicable once per user during the offer period",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b91500 or more payable using MobiKwik Wallet are eligible for cashback",
+            "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b940",
+          "description": "use NAVIUPINEW",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code NAVIUPINEW | Avail on final payable amount of \u20b999 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/9/419f00f9-0362-495f-ac1c-567d5b5becc0_",
+          "terms": [
+            "Flat \u20b940 cashback for New to Navi users (users making their first-ever Navi UPI transaction after app download)",
+            "Offer is valid only once per user during the promotional duration",
+            "Cashback will be credited as Navi Coins, which can be redeemed for cashback",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback 5%*",
+          "description": "Swiggy Ornge HDFC Bank Credit Card",
+          "discountPercentage": 5,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/3b55138b-c0d9-420c-8e55-4ce51168a16b_",
+          "terms": [
+            "Valid only on Swiggy Ornge HDFC Bank Credit Card",
+            "Applicable on a minimum net transaction value of \u20b9249",
+            "Monthly cashback limit of \u20b91500 on Swiggy spends",
+            "Cashback will be processed in the next statement cycle",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback 10%*",
+          "description": "Swiggy HDFC Bank Credit Card",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/629f7054-7ecf-4387-bb90-075ab896de4b_",
+          "terms": [
+            "Valid only on Swiggy HDFC Bank Credit Card or Swiggy Blck HDFC Bank Credit Card",
+            "Monthly cashback limit of \u20b91500 on Swiggy spends",
+            "Cashback will be processed in the next statement cycle",
+            "Other T&Cs may apply"
+          ]
+        }
+      ],
+      "menuImages": [
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/47417017-0b0c-463f-bf0e-137717222c98_aaccbd4a0695b06d804afcbd436fbe04f836afc75f62.JPG",
+          "label": "Page 1"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/bc81edcc-4ace-4e56-bdf9-4c8fdfcc9f6a_bcaf5de7b48793b5f1f940a54e98a16a9efec5b66304.JPG",
+          "label": "Page 2"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/84d75e74-8c8f-44c2-a720-eeda89fc8782_5c74acb4680ff520cdec9228485e934800fb3acdcd69.JPG",
+          "label": "Page 3"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/7194555e-4f8c-4b67-a04d-af05802be190_872a18b0cd75059d1b937f5b4a79ba6729a0c7fca9f4.JPG",
+          "label": "Page 4"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/6a728f3d-a842-4361-9437-671892cd48e5_8576dcf20aee621ebe9aad33493fa2648961abcf16e4.JPG",
+          "label": "Page 5"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/e1767fe4-8b10-41e1-913b-01e34a660f1f_66a86982f1e1303673b9aed34c7d88fc327c38c1b0db.JPG",
+          "label": "Page 6"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/6c240ad9-f81d-40f6-a211-7b76cf6ac1e0_a2e7624b3dd120569c2990a242f6aa58ad23288e0def.JPG",
+          "label": "Page 7"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/fc42f3fe-c55e-4180-a66f-3cc72568bc7f_d34b9c3c740a14f5c8857bab464bae26d36bbe70a5ca.JPG",
+          "label": "Page 8"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/d8f31338-3328-4b91-a685-f9afd90b4e1e_e0fff7d10445851c184d78684f028d9f2a79a101e5f6.JPG",
+          "label": "Page 9"
+        }
+      ],
+      "menuImageGroups": [
+        {
+          "title": "Food \u2022 4 pages",
+          "images": [
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/47417017-0b0c-463f-bf0e-137717222c98_aaccbd4a0695b06d804afcbd436fbe04f836afc75f62.JPG",
+              "label": "Page 1"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/bc81edcc-4ace-4e56-bdf9-4c8fdfcc9f6a_bcaf5de7b48793b5f1f940a54e98a16a9efec5b66304.JPG",
+              "label": "Page 2"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/84d75e74-8c8f-44c2-a720-eeda89fc8782_5c74acb4680ff520cdec9228485e934800fb3acdcd69.JPG",
+              "label": "Page 3"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/7194555e-4f8c-4b67-a04d-af05802be190_872a18b0cd75059d1b937f5b4a79ba6729a0c7fca9f4.JPG",
+              "label": "Page 4"
+            }
+          ]
+        },
+        {
+          "title": "Dessert \u2022 1 page",
+          "images": [
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/6a728f3d-a842-4361-9437-671892cd48e5_8576dcf20aee621ebe9aad33493fa2648961abcf16e4.JPG",
+              "label": "Page 5"
+            }
+          ]
+        },
+        {
+          "title": "Beverage \u2022 4 pages",
+          "images": [
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/e1767fe4-8b10-41e1-913b-01e34a660f1f_66a86982f1e1303673b9aed34c7d88fc327c38c1b0db.JPG",
+              "label": "Page 6"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/6c240ad9-f81d-40f6-a211-7b76cf6ac1e0_a2e7624b3dd120569c2990a242f6aa58ad23288e0def.JPG",
+              "label": "Page 7"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/fc42f3fe-c55e-4180-a66f-3cc72568bc7f_d34b9c3c740a14f5c8857bab464bae26d36bbe70a5ca.JPG",
+              "label": "Page 8"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/12/16/d8f31338-3328-4b91-a685-f9afd90b4e1e_e0fff7d10445851c184d78684f028d9f2a79a101e5f6.JPG",
+              "label": "Page 9"
+            }
+          ]
+        }
+      ],
+      "amenities": [
+        "Reservation available",
+        "Parking available",
+        "Free wifi",
+        "Pet friendly",
+        "Smoking area",
+        "SwiggyPay accepted"
+      ],
+      "locationMapUrl": "https://www.google.com/maps/dir/?api=1&origin=17.4456,78.3497&destination=17.4579893,78.3067598&travelmode=driving",
+      "latitude": 17.4456,
+      "longitude": 78.3497
+    },
+    "937787": {
+      "restaurantId": "937787",
+      "restaurant": {
+        "id": "937787",
+        "restaurantId": "937787",
+        "name": "The Big Star Cafe",
+        "cuisines": [
+          "Coffee",
+          "American"
+        ],
+        "locality": "Financial District, Hyderabad",
+        "area": "Financial District, Hyderabad",
+        "address": "4.5 km \u2022 40&41, Phoenix Premia, Consulate Road, Nanakramguda, Financial District West Hyderabad 500032",
+        "avgRating": 4.4,
+        "totalRatings": "1K+ Google ratings",
+        "costForTwo": "\u20b91000 for two",
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/689c60a5-0ff0-4325-9c30-cfeeefa6f878_image18d3f59dc3a9e7495796ed47da0c970a06.JPG",
+        "mastheadImageUrls": [
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/689c60a5-0ff0-4325-9c30-cfeeefa6f878_image18d3f59dc3a9e7495796ed47da0c970a06.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/f74849fa-f1e9-40a2-bd65-9a6c41b35884_image11b24c0d66e48e40ebb86c1440aa6722d1.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/c1c45270-1197-40fe-a534-672448cc29a3_image28557e4c0b4f6c42208d9c7f52e14df5a8.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/b479cc31-ccd5-4713-a17f-6192a17f1759_image220931bd9f3f64411fa6b74ba21c92a020.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/2d9bdbc2-2072-46ce-885b-e620a6594388_image23f56314c689e648b3b22027d2a1266cef.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/379d3a88-b6e8-499c-85d5-3f17feee4313_image27a1a07f6d9cd542e89c63d59787ebf70c.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/8/20/effb0666-baf2-4cec-8f00-e54b05db3735_0030caaf04ffd29440b02894f248d1e987209b9883360934b3cae63ad7578eb3e99.PNG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/8/20/a35b35e1-3f2a-43a4-86b0-3d97ffb9129e_00544bf8c1e16d3323edc04d7b1677d552da4f36c6c9dde49c3b5da5c2ab9f90640.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/8/20/93faba2f-2453-4f3a-b5c0-81507c396140_00603d53ee2e2b56cc078890785fcd16ab179b9fd99962244dfb473b1381f354b8d.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/8/20/cb8eeefd-ecca-45d6-8ea0-f4458ae05a4a_00734562754abaad670f31688586eb4b6f6494221ab962b4923820460fe9e0174eb.PNG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/8/20/216a07dd-718a-472c-8847-95dc91050c1e_004a8fefda0e7f5a457921487e060c3c56a161af644013f42e8a7eb7c758d1cdddb.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/8/20/d37d243a-8d01-472e-a8fa-d98685879059_002ce37dcefd7e6f4b07507aca249d04204ad384a483151405baf758f8e71242229.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/444a8ab9-e318-4b46-a5b0-ab5415d35b6b_image49b3c1cc824fe43a6bf8f2019cc47330a.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/6fae9839-730a-4438-bac3-3beee71421cc_image13890df4f0eef84fb8a001f16941c23e31.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/c783c3c6-41bc-4980-9571-a9a291f7d982_image151d86342b09514890bbbdcc99910a2282.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/9d756ca1-5b7a-48b6-a904-f9519bd3c4a2_image0aca3100014ba432682872b5647ba2594.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/54004d8d-5fd2-4e59-bdad-f78f5e82ef3b_image5e346fb139693424d950f21f185fee7fb.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/da3d32b5-f1d3-4dc6-97f1-a026720d6d88_image146ac1f5300256412f98461acbdc20d964.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/244751f0-c426-44e2-bd0c-1d3318a371c7_image109cfaa97a502945b3bdffe6a7c7e3bbd0.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/8d43fafc-599e-4426-ae28-7ebcd13d1d7a_image17892ea4f56a6747e591948c6684a30c95.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/59c34fcb-e6c8-414e-9c33-c904a2f54bfc_image28cef589b550d4774b26c45640cf316ce.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/a0b43246-46f0-49e7-8908-a6ced9bfe464_image6935adc0f90a84aa5a2c3b2d7653d2469.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/53cd7de3-1ea9-4e17-bd7f-030ae1041b78_image8a058974e02414f5bb425fdcaf66209b4.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/316f1b62-9a88-4e45-a522-135f2255d691_image1a5eeb0742c2a454c88a6396ed6fee51d.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/c0aab28a-80ef-4d16-b3a3-344bd083cecb_image1665577652d70b49339a59d327d03838de.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/e6090b79-a431-4a86-b678-3d2a8211b863_image920d7c6ef4a9149faaf0ca00bc3a99b1e.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/a94cbc46-356a-4fab-9c96-39225c357c4d_image124606e4225b104e70916da2a4e6054cef.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/9908231c-5476-42c7-8b19-f79c014cd850_image21592f84a3e1a44b729d3b5d55f7292c8e.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/4c878649-b7c5-43dd-a750-f8063426aab6_image392377314e43b4215b26ac8bbb6266052.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/37c12cba-cdf7-462b-a4b0-4322449fd9eb_image7f28d4ceba4224e6fb304e2d53be99c1f.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/e38b4d7e-4e83-4a39-a9a2-28121f6eeba1_image20e56be727eae44b0992781d622699219e.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/7088272b-04a0-486e-9cd8-da409ea0b88e_image245e207fcad8ab4d2085adb9d4b8710f9a.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/44d70424-0b09-4262-aa39-480c13142861_image25f2122d9e071d4a34944cdd3d2cba08e3.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/86a5cb83-d292-4500-8267-55b7473aa0d0_image29aded6e08ec2e4672910af710e16a7abd.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/1d4ab847-e1c3-4d37-87c5-a9f251784361_image266eb4e67a59f4420eba44cc765874d6d8.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/bde9de4d-0453-4981-b129-f5f958d16f20_image1973597574e84b4478b74fc0e3e8d5c627.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/13/7254ef3c-678b-463c-8099-6d9dd6e88274_image309da4dd2231df4578a9c48ff7afa2e3f1.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/8/20/c85a1ff7-6b21-47a2-bc3a-2f2b73a217fc_f23bcb48fc548c43a8bce16adf387db8fe.PNG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/8/20/30fc221e-4fbe-43f2-a427-6bb7d3a0e22d_f380ef34b3713048debd231673d5acf678.PNG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/8/20/699453fb-741d-4506-be9e-791a4f15e621_f496c08e12fa7349bb897fe4404bcda74b.PNG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/8/20/588ce011-7f16-4b11-a716-8593b63aa36a_f1e353d3fd47d741989b40509c2bffba11.PNG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/8/20/9efe4cf9-d797-4207-9926-e60852d40802_f5d0a91b196e47496db755021ce40e78c9.PNG"
+        ],
+        "timings": "Open till 1AM",
+        "deals": [
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use DINE150",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code DINE150 | Avail on final payable amount of \u20b9100 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/12/10/aa37dbcb-47f4-48c3-95d7-01587c70dc28_",
+            "terms": [
+              "Get Flat 10% OFF upto \u20b9150",
+              "Apply the coupon code DINE150 to avail the offer",
+              "Valid on your first bill payment on Swiggy Dineout",
+              "Discount can be availed on transaction amount of \u20b9100 or more ",
+              "This offer cannot be clubbed with any other offers running on Swiggy ",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b9130",
+            "description": "use PAYTMNEW",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code PAYTMNEW | Avail on final payable amount of \u20b999 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/9/25/3cc66f88-fcb8-4340-80c4-8ffbfa5a8de4_",
+            "terms": [
+              "Flat \u20b9130 cashback for New to Paytm users (users making their first-ever Paytm transaction after app download)",
+              "Offer is not applicable on transactions made via RuPay Credit Cards on UPI",
+              "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite",
+              "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+              "Scratch cards issued under this offer will expire 2 days after issuance",
+              "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+              "User will receive cashback only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+              "Paytm may update, modify, or discontinue the offer or its Terms & Conditions from time to time",
+              "Any such changes may be made without prior notice",
+              "For any offer-related queries, users may contact Paytm Customer Support",
+              "Other standard Terms & Conditions apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 15% off*",
+            "description": "use DINE100",
+            "discountPercentage": 15,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code DINE100 | Avail on final payable amount of \u20b9100 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/21/7425b507-e4d8-4d3e-b8f6-60139831932c_",
+            "terms": [
+              "Get Flat 15% OFF upto \u20b9100",
+              "Apply the coupon code DINE100 to avail the offer",
+              "Valid on your first bill payment on Swiggy Dineout",
+              "Discount can be availed on transaction amount of \u20b9100 or more ",
+              "This offer cannot be clubbed with any other offers running on Swiggy ",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b910",
+            "description": "use PAYTMUPI",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code PAYTMUPI | Avail on final payable amount of \u20b9100 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/e6caa470-a326-4b14-af9c-e590c048d3b8_",
+            "terms": [
+              "Flat \u20b910 cashback if no Paytm payment has been made anywhere in the last 60 days plus Gold Coins",
+              "A Paytm repeat user (user made payment using Paytm in the last 60 days) will receive a flat \u20b950 Paytm Voucher, redeemable instantly on subsequent recharges within the Paytm app",
+              "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite. Not applicable on transactions done via RuPay Credit Card on UPI",
+              "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+              "Scratch cards issued under this offer will expire 2 days after issuance",
+              "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+              "User will receive cashback or voucher only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+              "Paytm may update or discontinue the offer or its Terms & Conditions from time to time. Any changes may be made without prior notice",
+              "For any offer-related queries, users may contact Paytm Customer Support",
+              "Other standard Terms & Conditions apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use INFINIA1000",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code INFINIA1000 | Avail on final payable amount of \u20b95000 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/707e8fde-a3a0-4562-8dcd-dbad5f4e34a1_",
+            "terms": [
+              "Apply the coupon code INFINIA1000 to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a maximum discount of \u20b91000 per transaction",
+              "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b95000 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use HDFCCCEMI",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCCCEMI | Avail on final payable amount of \u20b93500 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/71aeb9bc-26d4-4c9d-a19f-55d362b1353a_",
+            "terms": [
+              "Apply the coupon code HDFCCCEMI to avail the offer",
+              "Applicable once per user per calendar month",
+              "User will get a maximum discount of \u20b9500 per transaction",
+              "Offer is available only for HDFC Bank Credit Card EMI transactions",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b93500 or more payable using HDFC Bank Credit Card EMI payment are eligible for the discount",
+              "The offer is an instant discount and will be provided upfront at the time of purchase",
+              "Refer the given link for detailed terms and conditions of EMI transactions - hdfcbank.com/personal/borrow/popular-loans/easy-emi/easyemi-on-consumer-durables",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use HDFCINFINIA",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCINFINIA | Avail on final payable amount of \u20b92500 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/4d8b951e-e05c-444c-8455-2006096839c6_",
+            "terms": [
+              "Apply the coupon code HDFCINFINIA to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a maximum discount of \u20b9400 per transaction",
+              "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b92500 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use HDFCDINERS",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCDINERS | Avail on final payable amount of \u20b93000 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/b1e1ad74-b5bb-4ac9-9859-7395cdbb7d7e_",
+            "terms": [
+              "Apply the coupon code HDFCDINERS to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a maximum discount of \u20b9400 per transaction",
+              "Offer is available only for HDFC Bank Diners Club Black/Biz Black Credit Cardholders",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b93000 or more payable using HDFC Bank Diners Club Black/Biz Black Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat \u20b9200 off",
+            "description": "use HDFCCARDS",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCCARDS | Avail on final payable amount of \u20b92000 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/1bd53bb9-6d41-489b-8b02-66811e77f00b_",
+            "terms": [
+              "Apply the coupon code HDFCCARDS to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a flat \u20b9200 discount per transaction",
+              "Offer is available for all HDFC Bank Credit Cardholders except HDFC Bank Infinia & Diners Club Black Credit Cards",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b92000 or more payable using HDFC Bank Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b9100",
+            "description": "use MBKDINE",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code MBKDINE | Avail on final payable amount of \u20b9499 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/9c90a048-2ba3-4f94-9f53-333ce48edc3c_",
+            "terms": [
+              "Flat \u20b9100 Cashback is valid on the first-ever MobiKwik UPI transaction (users making their first-ever MobiKwik transaction after app download)",
+              "Flat \u20b920 cashback for the existing MobiKwik UPI users",
+              "Applicable once per user during the offer period",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b9499 or more payable using MobiKwik UPI are eligible for cashback",
+              "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b950",
+            "description": "use MBKWALLET",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code MBKWALLET | Avail on final payable amount of \u20b91500 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/816e5fd0-315c-495d-91d9-9dafc3388599_",
+            "terms": [
+              "Apply the coupon code MBKWALLET to avail the offer",
+              "Applicable once per user during the offer period",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b91500 or more payable using MobiKwik Wallet are eligible for cashback",
+              "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b940",
+            "description": "use NAVIUPINEW",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code NAVIUPINEW | Avail on final payable amount of \u20b999 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/9/419f00f9-0362-495f-ac1c-567d5b5becc0_",
+            "terms": [
+              "Flat \u20b940 cashback for New to Navi users (users making their first-ever Navi UPI transaction after app download)",
+              "Offer is valid only once per user during the promotional duration",
+              "Cashback will be credited as Navi Coins, which can be redeemed for cashback",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback 5%*",
+            "description": "Swiggy Ornge HDFC Bank Credit Card",
+            "discountPercentage": 5,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/3b55138b-c0d9-420c-8e55-4ce51168a16b_",
+            "terms": [
+              "Valid only on Swiggy Ornge HDFC Bank Credit Card",
+              "Applicable on a minimum net transaction value of \u20b9249",
+              "Monthly cashback limit of \u20b91500 on Swiggy spends",
+              "Cashback will be processed in the next statement cycle",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback 10%*",
+            "description": "Swiggy HDFC Bank Credit Card",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/629f7054-7ecf-4387-bb90-075ab896de4b_",
+            "terms": [
+              "Valid only on Swiggy HDFC Bank Credit Card or Swiggy Blck HDFC Bank Credit Card",
+              "Monthly cashback limit of \u20b91500 on Swiggy spends",
+              "Cashback will be processed in the next statement cycle",
+              "Other T&Cs may apply"
+            ]
+          }
+        ],
+        "partnerType": "PR",
+        "ratingCount": 1836
+      },
+      "offers": [
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use DINE150",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code DINE150 | Avail on final payable amount of \u20b9100 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/12/10/aa37dbcb-47f4-48c3-95d7-01587c70dc28_",
+          "terms": [
+            "Get Flat 10% OFF upto \u20b9150",
+            "Apply the coupon code DINE150 to avail the offer",
+            "Valid on your first bill payment on Swiggy Dineout",
+            "Discount can be availed on transaction amount of \u20b9100 or more ",
+            "This offer cannot be clubbed with any other offers running on Swiggy ",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b9130",
+          "description": "use PAYTMNEW",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code PAYTMNEW | Avail on final payable amount of \u20b999 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/9/25/3cc66f88-fcb8-4340-80c4-8ffbfa5a8de4_",
+          "terms": [
+            "Flat \u20b9130 cashback for New to Paytm users (users making their first-ever Paytm transaction after app download)",
+            "Offer is not applicable on transactions made via RuPay Credit Cards on UPI",
+            "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite",
+            "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+            "Scratch cards issued under this offer will expire 2 days after issuance",
+            "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+            "User will receive cashback only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+            "Paytm may update, modify, or discontinue the offer or its Terms & Conditions from time to time",
+            "Any such changes may be made without prior notice",
+            "For any offer-related queries, users may contact Paytm Customer Support",
+            "Other standard Terms & Conditions apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 15% off*",
+          "description": "use DINE100",
+          "discountPercentage": 15,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code DINE100 | Avail on final payable amount of \u20b9100 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/21/7425b507-e4d8-4d3e-b8f6-60139831932c_",
+          "terms": [
+            "Get Flat 15% OFF upto \u20b9100",
+            "Apply the coupon code DINE100 to avail the offer",
+            "Valid on your first bill payment on Swiggy Dineout",
+            "Discount can be availed on transaction amount of \u20b9100 or more ",
+            "This offer cannot be clubbed with any other offers running on Swiggy ",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b910",
+          "description": "use PAYTMUPI",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code PAYTMUPI | Avail on final payable amount of \u20b9100 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/e6caa470-a326-4b14-af9c-e590c048d3b8_",
+          "terms": [
+            "Flat \u20b910 cashback if no Paytm payment has been made anywhere in the last 60 days plus Gold Coins",
+            "A Paytm repeat user (user made payment using Paytm in the last 60 days) will receive a flat \u20b950 Paytm Voucher, redeemable instantly on subsequent recharges within the Paytm app",
+            "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite. Not applicable on transactions done via RuPay Credit Card on UPI",
+            "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+            "Scratch cards issued under this offer will expire 2 days after issuance",
+            "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+            "User will receive cashback or voucher only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+            "Paytm may update or discontinue the offer or its Terms & Conditions from time to time. Any changes may be made without prior notice",
+            "For any offer-related queries, users may contact Paytm Customer Support",
+            "Other standard Terms & Conditions apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use INFINIA1000",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code INFINIA1000 | Avail on final payable amount of \u20b95000 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/707e8fde-a3a0-4562-8dcd-dbad5f4e34a1_",
+          "terms": [
+            "Apply the coupon code INFINIA1000 to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a maximum discount of \u20b91000 per transaction",
+            "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b95000 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use HDFCCCEMI",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCCCEMI | Avail on final payable amount of \u20b93500 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/71aeb9bc-26d4-4c9d-a19f-55d362b1353a_",
+          "terms": [
+            "Apply the coupon code HDFCCCEMI to avail the offer",
+            "Applicable once per user per calendar month",
+            "User will get a maximum discount of \u20b9500 per transaction",
+            "Offer is available only for HDFC Bank Credit Card EMI transactions",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b93500 or more payable using HDFC Bank Credit Card EMI payment are eligible for the discount",
+            "The offer is an instant discount and will be provided upfront at the time of purchase",
+            "Refer the given link for detailed terms and conditions of EMI transactions - hdfcbank.com/personal/borrow/popular-loans/easy-emi/easyemi-on-consumer-durables",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use HDFCINFINIA",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCINFINIA | Avail on final payable amount of \u20b92500 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/4d8b951e-e05c-444c-8455-2006096839c6_",
+          "terms": [
+            "Apply the coupon code HDFCINFINIA to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a maximum discount of \u20b9400 per transaction",
+            "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b92500 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use HDFCDINERS",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCDINERS | Avail on final payable amount of \u20b93000 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/b1e1ad74-b5bb-4ac9-9859-7395cdbb7d7e_",
+          "terms": [
+            "Apply the coupon code HDFCDINERS to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a maximum discount of \u20b9400 per transaction",
+            "Offer is available only for HDFC Bank Diners Club Black/Biz Black Credit Cardholders",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b93000 or more payable using HDFC Bank Diners Club Black/Biz Black Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat \u20b9200 off",
+          "description": "use HDFCCARDS",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCCARDS | Avail on final payable amount of \u20b92000 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/1bd53bb9-6d41-489b-8b02-66811e77f00b_",
+          "terms": [
+            "Apply the coupon code HDFCCARDS to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a flat \u20b9200 discount per transaction",
+            "Offer is available for all HDFC Bank Credit Cardholders except HDFC Bank Infinia & Diners Club Black Credit Cards",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b92000 or more payable using HDFC Bank Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b9100",
+          "description": "use MBKDINE",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code MBKDINE | Avail on final payable amount of \u20b9499 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/9c90a048-2ba3-4f94-9f53-333ce48edc3c_",
+          "terms": [
+            "Flat \u20b9100 Cashback is valid on the first-ever MobiKwik UPI transaction (users making their first-ever MobiKwik transaction after app download)",
+            "Flat \u20b920 cashback for the existing MobiKwik UPI users",
+            "Applicable once per user during the offer period",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b9499 or more payable using MobiKwik UPI are eligible for cashback",
+            "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b950",
+          "description": "use MBKWALLET",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code MBKWALLET | Avail on final payable amount of \u20b91500 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/816e5fd0-315c-495d-91d9-9dafc3388599_",
+          "terms": [
+            "Apply the coupon code MBKWALLET to avail the offer",
+            "Applicable once per user during the offer period",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b91500 or more payable using MobiKwik Wallet are eligible for cashback",
+            "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b940",
+          "description": "use NAVIUPINEW",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code NAVIUPINEW | Avail on final payable amount of \u20b999 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/9/419f00f9-0362-495f-ac1c-567d5b5becc0_",
+          "terms": [
+            "Flat \u20b940 cashback for New to Navi users (users making their first-ever Navi UPI transaction after app download)",
+            "Offer is valid only once per user during the promotional duration",
+            "Cashback will be credited as Navi Coins, which can be redeemed for cashback",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback 5%*",
+          "description": "Swiggy Ornge HDFC Bank Credit Card",
+          "discountPercentage": 5,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/3b55138b-c0d9-420c-8e55-4ce51168a16b_",
+          "terms": [
+            "Valid only on Swiggy Ornge HDFC Bank Credit Card",
+            "Applicable on a minimum net transaction value of \u20b9249",
+            "Monthly cashback limit of \u20b91500 on Swiggy spends",
+            "Cashback will be processed in the next statement cycle",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback 10%*",
+          "description": "Swiggy HDFC Bank Credit Card",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/629f7054-7ecf-4387-bb90-075ab896de4b_",
+          "terms": [
+            "Valid only on Swiggy HDFC Bank Credit Card or Swiggy Blck HDFC Bank Credit Card",
+            "Monthly cashback limit of \u20b91500 on Swiggy spends",
+            "Cashback will be processed in the next statement cycle",
+            "Other T&Cs may apply"
+          ]
+        }
+      ],
+      "menuImages": [
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/6/9/89f35236-cdfe-4e2c-8f85-35278de41029_image1d417ee16d8ce453d8ee5c41c9a5d7d7e.JPG",
+          "label": "Page 1"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/6/9/b93395ea-436a-4816-92c3-a983b1ea10f3_image39579762d90d74df29e2a3ddc6045ee0c.JPG",
+          "label": "Page 2"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/6/9/cc4f09e3-e0cb-4c71-93df-83c8ea2fe47d_image0f36905630dcf498fa558f07d5f83cd3d.JPG",
+          "label": "Page 3"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/6/13/6c82b394-cb03-49ec-9c32-fa2537812de9_images05122eb12b0d440288cfa5865a7c5621f4bea07ac0167407daf75c1bfdaf8a680.JPG",
+          "label": "Page 4"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/6/13/5b71135c-5d2b-460f-aa61-ca38535304c8_images0e78322a56eaa49ba8ce1d16e9afe5d65e503c65943ad483aa0b7255ec27851b6.JPG",
+          "label": "Page 5"
+        }
+      ],
+      "menuImageGroups": [
+        {
+          "title": "Food \u2022 3 pages",
+          "images": [
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/6/9/89f35236-cdfe-4e2c-8f85-35278de41029_image1d417ee16d8ce453d8ee5c41c9a5d7d7e.JPG",
+              "label": "Page 1"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/6/9/b93395ea-436a-4816-92c3-a983b1ea10f3_image39579762d90d74df29e2a3ddc6045ee0c.JPG",
+              "label": "Page 2"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/6/9/cc4f09e3-e0cb-4c71-93df-83c8ea2fe47d_image0f36905630dcf498fa558f07d5f83cd3d.JPG",
+              "label": "Page 3"
+            }
+          ]
+        },
+        {
+          "title": "Beverage \u2022 2 pages",
+          "images": [
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/6/13/6c82b394-cb03-49ec-9c32-fa2537812de9_images05122eb12b0d440288cfa5865a7c5621f4bea07ac0167407daf75c1bfdaf8a680.JPG",
+              "label": "Page 4"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/6/13/5b71135c-5d2b-460f-aa61-ca38535304c8_images0e78322a56eaa49ba8ce1d16e9afe5d65e503c65943ad483aa0b7255ec27851b6.JPG",
+              "label": "Page 5"
+            }
+          ]
+        }
+      ],
+      "amenities": [
+        "Reservation available",
+        "Parking available",
+        "Valet parking",
+        "Free wifi",
+        "Pet friendly",
+        "Smoking area",
+        "SwiggyPay accepted"
+      ],
+      "locationMapUrl": "https://www.google.com/maps/dir/?api=1&origin=17.4456,78.3497&destination=17.424144,78.333728&travelmode=driving",
+      "latitude": 17.4456,
+      "longitude": 78.3497
+    },
+    "1320827": {
+      "restaurantId": "1320827",
+      "restaurant": {
+        "id": "1320827",
+        "restaurantId": "1320827",
+        "name": " Caf\u00e9 OneTen",
+        "cuisines": [
+          "Continental"
+        ],
+        "locality": "Nallagandla, Hyderabad",
+        "area": "Nallagandla, Hyderabad",
+        "address": "7.5 km \u2022 Huda Layout, Nallagandla, Hyderabad, Telangana",
+        "avgRating": 4.6,
+        "totalRatings": "433 Google ratings",
+        "costForTwo": "\u20b91400 for two",
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/c0f0e6f2-dd61-4ce1-a497-896f9b293652_image16fa503c2cd134ad683864059c486cfd3.JPG",
+        "mastheadImageUrls": [
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/c0f0e6f2-dd61-4ce1-a497-896f9b293652_image16fa503c2cd134ad683864059c486cfd3.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/b28dac8b-9b52-4dbe-a522-e66b22fc8ea2_image272f90199e0b6846f0be83764588fb06e3.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/02795c44-95ef-4690-9b9c-ad8da01f6be7_image10dd9cf2b7d841492bb46d42b4708a3903.JPG"
+        ],
+        "timings": "Open till 10:30PM",
+        "deals": [
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use DINE150",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code DINE150 | Avail on final payable amount of \u20b9100 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/12/10/aa37dbcb-47f4-48c3-95d7-01587c70dc28_",
+            "terms": [
+              "Get Flat 10% OFF upto \u20b9150",
+              "Apply the coupon code DINE150 to avail the offer",
+              "Valid on your first bill payment on Swiggy Dineout",
+              "Discount can be availed on transaction amount of \u20b9100 or more ",
+              "This offer cannot be clubbed with any other offers running on Swiggy ",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b9130",
+            "description": "use PAYTMNEW",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code PAYTMNEW | Avail on final payable amount of \u20b999 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/9/25/3cc66f88-fcb8-4340-80c4-8ffbfa5a8de4_",
+            "terms": [
+              "Flat \u20b9130 cashback for New to Paytm users (users making their first-ever Paytm transaction after app download)",
+              "Offer is not applicable on transactions made via RuPay Credit Cards on UPI",
+              "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite",
+              "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+              "Scratch cards issued under this offer will expire 2 days after issuance",
+              "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+              "User will receive cashback only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+              "Paytm may update, modify, or discontinue the offer or its Terms & Conditions from time to time",
+              "Any such changes may be made without prior notice",
+              "For any offer-related queries, users may contact Paytm Customer Support",
+              "Other standard Terms & Conditions apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 15% off*",
+            "description": "use DINE100",
+            "discountPercentage": 15,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code DINE100 | Avail on final payable amount of \u20b9100 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/21/7425b507-e4d8-4d3e-b8f6-60139831932c_",
+            "terms": [
+              "Get Flat 15% OFF upto \u20b9100",
+              "Apply the coupon code DINE100 to avail the offer",
+              "Valid on your first bill payment on Swiggy Dineout",
+              "Discount can be availed on transaction amount of \u20b9100 or more ",
+              "This offer cannot be clubbed with any other offers running on Swiggy ",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b910",
+            "description": "use PAYTMUPI",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code PAYTMUPI | Avail on final payable amount of \u20b9100 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/e6caa470-a326-4b14-af9c-e590c048d3b8_",
+            "terms": [
+              "Flat \u20b910 cashback if no Paytm payment has been made anywhere in the last 60 days plus Gold Coins",
+              "A Paytm repeat user (user made payment using Paytm in the last 60 days) will receive a flat \u20b950 Paytm Voucher, redeemable instantly on subsequent recharges within the Paytm app",
+              "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite. Not applicable on transactions done via RuPay Credit Card on UPI",
+              "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+              "Scratch cards issued under this offer will expire 2 days after issuance",
+              "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+              "User will receive cashback or voucher only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+              "Paytm may update or discontinue the offer or its Terms & Conditions from time to time. Any changes may be made without prior notice",
+              "For any offer-related queries, users may contact Paytm Customer Support",
+              "Other standard Terms & Conditions apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use INFINIA1000",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code INFINIA1000 | Avail on final payable amount of \u20b95000 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/707e8fde-a3a0-4562-8dcd-dbad5f4e34a1_",
+            "terms": [
+              "Apply the coupon code INFINIA1000 to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a maximum discount of \u20b91000 per transaction",
+              "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b95000 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use HDFCCCEMI",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCCCEMI | Avail on final payable amount of \u20b93500 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/71aeb9bc-26d4-4c9d-a19f-55d362b1353a_",
+            "terms": [
+              "Apply the coupon code HDFCCCEMI to avail the offer",
+              "Applicable once per user per calendar month",
+              "User will get a maximum discount of \u20b9500 per transaction",
+              "Offer is available only for HDFC Bank Credit Card EMI transactions",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b93500 or more payable using HDFC Bank Credit Card EMI payment are eligible for the discount",
+              "The offer is an instant discount and will be provided upfront at the time of purchase",
+              "Refer the given link for detailed terms and conditions of EMI transactions - hdfcbank.com/personal/borrow/popular-loans/easy-emi/easyemi-on-consumer-durables",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use HDFCINFINIA",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCINFINIA | Avail on final payable amount of \u20b92500 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/4d8b951e-e05c-444c-8455-2006096839c6_",
+            "terms": [
+              "Apply the coupon code HDFCINFINIA to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a maximum discount of \u20b9400 per transaction",
+              "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b92500 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use HDFCDINERS",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCDINERS | Avail on final payable amount of \u20b93000 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/b1e1ad74-b5bb-4ac9-9859-7395cdbb7d7e_",
+            "terms": [
+              "Apply the coupon code HDFCDINERS to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a maximum discount of \u20b9400 per transaction",
+              "Offer is available only for HDFC Bank Diners Club Black/Biz Black Credit Cardholders",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b93000 or more payable using HDFC Bank Diners Club Black/Biz Black Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat \u20b9200 off",
+            "description": "use HDFCCARDS",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCCARDS | Avail on final payable amount of \u20b92000 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/1bd53bb9-6d41-489b-8b02-66811e77f00b_",
+            "terms": [
+              "Apply the coupon code HDFCCARDS to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a flat \u20b9200 discount per transaction",
+              "Offer is available for all HDFC Bank Credit Cardholders except HDFC Bank Infinia & Diners Club Black Credit Cards",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b92000 or more payable using HDFC Bank Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b9100",
+            "description": "use MBKDINE",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code MBKDINE | Avail on final payable amount of \u20b9499 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/9c90a048-2ba3-4f94-9f53-333ce48edc3c_",
+            "terms": [
+              "Flat \u20b9100 Cashback is valid on the first-ever MobiKwik UPI transaction (users making their first-ever MobiKwik transaction after app download)",
+              "Flat \u20b920 cashback for the existing MobiKwik UPI users",
+              "Applicable once per user during the offer period",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b9499 or more payable using MobiKwik UPI are eligible for cashback",
+              "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b950",
+            "description": "use MBKWALLET",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code MBKWALLET | Avail on final payable amount of \u20b91500 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/816e5fd0-315c-495d-91d9-9dafc3388599_",
+            "terms": [
+              "Apply the coupon code MBKWALLET to avail the offer",
+              "Applicable once per user during the offer period",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b91500 or more payable using MobiKwik Wallet are eligible for cashback",
+              "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b940",
+            "description": "use NAVIUPINEW",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code NAVIUPINEW | Avail on final payable amount of \u20b999 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/9/419f00f9-0362-495f-ac1c-567d5b5becc0_",
+            "terms": [
+              "Flat \u20b940 cashback for New to Navi users (users making their first-ever Navi UPI transaction after app download)",
+              "Offer is valid only once per user during the promotional duration",
+              "Cashback will be credited as Navi Coins, which can be redeemed for cashback",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback 5%*",
+            "description": "Swiggy Ornge HDFC Bank Credit Card",
+            "discountPercentage": 5,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/3b55138b-c0d9-420c-8e55-4ce51168a16b_",
+            "terms": [
+              "Valid only on Swiggy Ornge HDFC Bank Credit Card",
+              "Applicable on a minimum net transaction value of \u20b9249",
+              "Monthly cashback limit of \u20b91500 on Swiggy spends",
+              "Cashback will be processed in the next statement cycle",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback 10%*",
+            "description": "Swiggy HDFC Bank Credit Card",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Add-on offers",
+            "offerCategory": "addon",
+            "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/629f7054-7ecf-4387-bb90-075ab896de4b_",
+            "terms": [
+              "Valid only on Swiggy HDFC Bank Credit Card or Swiggy Blck HDFC Bank Credit Card",
+              "Monthly cashback limit of \u20b91500 on Swiggy spends",
+              "Cashback will be processed in the next statement cycle",
+              "Other T&Cs may apply"
+            ]
+          }
+        ],
+        "partnerType": "PR",
+        "ratingCount": 433
+      },
+      "offers": [
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use DINE150",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code DINE150 | Avail on final payable amount of \u20b9100 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/12/10/aa37dbcb-47f4-48c3-95d7-01587c70dc28_",
+          "terms": [
+            "Get Flat 10% OFF upto \u20b9150",
+            "Apply the coupon code DINE150 to avail the offer",
+            "Valid on your first bill payment on Swiggy Dineout",
+            "Discount can be availed on transaction amount of \u20b9100 or more ",
+            "This offer cannot be clubbed with any other offers running on Swiggy ",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b9130",
+          "description": "use PAYTMNEW",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code PAYTMNEW | Avail on final payable amount of \u20b999 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/9/25/3cc66f88-fcb8-4340-80c4-8ffbfa5a8de4_",
+          "terms": [
+            "Flat \u20b9130 cashback for New to Paytm users (users making their first-ever Paytm transaction after app download)",
+            "Offer is not applicable on transactions made via RuPay Credit Cards on UPI",
+            "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite",
+            "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+            "Scratch cards issued under this offer will expire 2 days after issuance",
+            "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+            "User will receive cashback only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+            "Paytm may update, modify, or discontinue the offer or its Terms & Conditions from time to time",
+            "Any such changes may be made without prior notice",
+            "For any offer-related queries, users may contact Paytm Customer Support",
+            "Other standard Terms & Conditions apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 15% off*",
+          "description": "use DINE100",
+          "discountPercentage": 15,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code DINE100 | Avail on final payable amount of \u20b9100 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/21/7425b507-e4d8-4d3e-b8f6-60139831932c_",
+          "terms": [
+            "Get Flat 15% OFF upto \u20b9100",
+            "Apply the coupon code DINE100 to avail the offer",
+            "Valid on your first bill payment on Swiggy Dineout",
+            "Discount can be availed on transaction amount of \u20b9100 or more ",
+            "This offer cannot be clubbed with any other offers running on Swiggy ",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b910",
+          "description": "use PAYTMUPI",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code PAYTMUPI | Avail on final payable amount of \u20b9100 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/e6caa470-a326-4b14-af9c-e590c048d3b8_",
+          "terms": [
+            "Flat \u20b910 cashback if no Paytm payment has been made anywhere in the last 60 days plus Gold Coins",
+            "A Paytm repeat user (user made payment using Paytm in the last 60 days) will receive a flat \u20b950 Paytm Voucher, redeemable instantly on subsequent recharges within the Paytm app",
+            "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite. Not applicable on transactions done via RuPay Credit Card on UPI",
+            "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+            "Scratch cards issued under this offer will expire 2 days after issuance",
+            "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+            "User will receive cashback or voucher only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+            "Paytm may update or discontinue the offer or its Terms & Conditions from time to time. Any changes may be made without prior notice",
+            "For any offer-related queries, users may contact Paytm Customer Support",
+            "Other standard Terms & Conditions apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use INFINIA1000",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code INFINIA1000 | Avail on final payable amount of \u20b95000 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/707e8fde-a3a0-4562-8dcd-dbad5f4e34a1_",
+          "terms": [
+            "Apply the coupon code INFINIA1000 to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a maximum discount of \u20b91000 per transaction",
+            "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b95000 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use HDFCCCEMI",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCCCEMI | Avail on final payable amount of \u20b93500 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/71aeb9bc-26d4-4c9d-a19f-55d362b1353a_",
+          "terms": [
+            "Apply the coupon code HDFCCCEMI to avail the offer",
+            "Applicable once per user per calendar month",
+            "User will get a maximum discount of \u20b9500 per transaction",
+            "Offer is available only for HDFC Bank Credit Card EMI transactions",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b93500 or more payable using HDFC Bank Credit Card EMI payment are eligible for the discount",
+            "The offer is an instant discount and will be provided upfront at the time of purchase",
+            "Refer the given link for detailed terms and conditions of EMI transactions - hdfcbank.com/personal/borrow/popular-loans/easy-emi/easyemi-on-consumer-durables",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use HDFCINFINIA",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCINFINIA | Avail on final payable amount of \u20b92500 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/4d8b951e-e05c-444c-8455-2006096839c6_",
+          "terms": [
+            "Apply the coupon code HDFCINFINIA to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a maximum discount of \u20b9400 per transaction",
+            "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b92500 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use HDFCDINERS",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCDINERS | Avail on final payable amount of \u20b93000 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/b1e1ad74-b5bb-4ac9-9859-7395cdbb7d7e_",
+          "terms": [
+            "Apply the coupon code HDFCDINERS to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a maximum discount of \u20b9400 per transaction",
+            "Offer is available only for HDFC Bank Diners Club Black/Biz Black Credit Cardholders",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b93000 or more payable using HDFC Bank Diners Club Black/Biz Black Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat \u20b9200 off",
+          "description": "use HDFCCARDS",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCCARDS | Avail on final payable amount of \u20b92000 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/1bd53bb9-6d41-489b-8b02-66811e77f00b_",
+          "terms": [
+            "Apply the coupon code HDFCCARDS to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a flat \u20b9200 discount per transaction",
+            "Offer is available for all HDFC Bank Credit Cardholders except HDFC Bank Infinia & Diners Club Black Credit Cards",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b92000 or more payable using HDFC Bank Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b9100",
+          "description": "use MBKDINE",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code MBKDINE | Avail on final payable amount of \u20b9499 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/9c90a048-2ba3-4f94-9f53-333ce48edc3c_",
+          "terms": [
+            "Flat \u20b9100 Cashback is valid on the first-ever MobiKwik UPI transaction (users making their first-ever MobiKwik transaction after app download)",
+            "Flat \u20b920 cashback for the existing MobiKwik UPI users",
+            "Applicable once per user during the offer period",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b9499 or more payable using MobiKwik UPI are eligible for cashback",
+            "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b950",
+          "description": "use MBKWALLET",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code MBKWALLET | Avail on final payable amount of \u20b91500 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/816e5fd0-315c-495d-91d9-9dafc3388599_",
+          "terms": [
+            "Apply the coupon code MBKWALLET to avail the offer",
+            "Applicable once per user during the offer period",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b91500 or more payable using MobiKwik Wallet are eligible for cashback",
+            "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b940",
+          "description": "use NAVIUPINEW",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code NAVIUPINEW | Avail on final payable amount of \u20b999 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/9/419f00f9-0362-495f-ac1c-567d5b5becc0_",
+          "terms": [
+            "Flat \u20b940 cashback for New to Navi users (users making their first-ever Navi UPI transaction after app download)",
+            "Offer is valid only once per user during the promotional duration",
+            "Cashback will be credited as Navi Coins, which can be redeemed for cashback",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback 5%*",
+          "description": "Swiggy Ornge HDFC Bank Credit Card",
+          "discountPercentage": 5,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/3b55138b-c0d9-420c-8e55-4ce51168a16b_",
+          "terms": [
+            "Valid only on Swiggy Ornge HDFC Bank Credit Card",
+            "Applicable on a minimum net transaction value of \u20b9249",
+            "Monthly cashback limit of \u20b91500 on Swiggy spends",
+            "Cashback will be processed in the next statement cycle",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback 10%*",
+          "description": "Swiggy HDFC Bank Credit Card",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Add-on offers",
+          "offerCategory": "addon",
+          "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/629f7054-7ecf-4387-bb90-075ab896de4b_",
+          "terms": [
+            "Valid only on Swiggy HDFC Bank Credit Card or Swiggy Blck HDFC Bank Credit Card",
+            "Monthly cashback limit of \u20b91500 on Swiggy spends",
+            "Cashback will be processed in the next statement cycle",
+            "Other T&Cs may apply"
+          ]
+        }
+      ],
+      "menuImages": [
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/ed1b33c6-23dd-4824-8a4a-eeaced018735_image42c17ec9c0bd64bee857f5a57010a32ef.JPG",
+          "label": "Page 1"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/738cc338-ad09-416f-ab63-8690e46c2d62_image677bf9087c68e433085e0980b23c1f8eb.JPG",
+          "label": "Page 3"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/2a5d21e0-19b2-4bc3-b1dc-148bf91ad93f_image12a789c9ac42044d70992e744cc3f78b37.JPG",
+          "label": "Page 8"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/424971b6-52b7-4275-b5fa-0521b347cd90_image1651dc523a0b634955929c5501924f905d.JPG",
+          "label": "Page 10"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/5714a5e6-a289-4b5a-8107-5b4cc1e3216b_image21360fc571f0f14e55b1d05c9227ac81fc.JPG",
+          "label": "Page 12"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/32d03f4d-f11f-4541-94f9-50fbc55ebccc_image1392e3d58026e484b8c632c5c3da4f574.JPG",
+          "label": "Page 2"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/e8bf98da-961f-40e6-932e-c26713282e35_image208504bcf095e407fa6162a475a50d8d2.JPG",
+          "label": "Page 4"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/a964079e-4f61-48b5-80e3-3b2986d92cc0_image14fe1801a63fe9410e9adb019daa420d23.JPG",
+          "label": "Page 5"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/2beaf3d8-2ec0-4169-bdf0-d9acf58cc0fb_image771310ec3b01f41daa4581de4a39ac502.JPG",
+          "label": "Page 6"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/ec00f1dd-e3d3-4d4b-9b57-9cc5029927a5_image9d4c3c78040f747269271b7c1b0041800.JPG",
+          "label": "Page 7"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/ab4425e4-51f1-4080-bffe-9a2a9febc45c_image20b73bba1ca37d446a817bdf9edd0bd0f1.JPG",
+          "label": "Page 11"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/cd89c26c-ba7e-462f-bd1f-2bee405d4524_image22ee4041cd2cbd442e849f199a8c40a78b.JPG",
+          "label": "Page 13"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/50e3a0ad-0eb5-479c-8a01-626d91dd8582_image26d31e50013cfc472fafbcd8d567a04045.JPG",
+          "label": "Page 14"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/f900b0a7-bb99-4722-916c-c1642f1cb31c_image25228890f6005940d7b4bc2811e2adedd8.JPG",
+          "label": "Page 15"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/00891d21-9fe3-4323-90cd-be7ee48d76af_image2939472f8cf4af413dadc8fe9c3f2089e1.JPG",
+          "label": "Page 16"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/083fdf28-12af-444e-8004-f8a3b9bf1afa_image199b5a7540f0794d83a43409575ae9bc6a.JPG",
+          "label": "Page 9"
+        }
+      ],
+      "menuImageGroups": [
+        {
+          "title": "Beverage \u2022 5 pages",
+          "images": [
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/ed1b33c6-23dd-4824-8a4a-eeaced018735_image42c17ec9c0bd64bee857f5a57010a32ef.JPG",
+              "label": "Page 1"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/738cc338-ad09-416f-ab63-8690e46c2d62_image677bf9087c68e433085e0980b23c1f8eb.JPG",
+              "label": "Page 3"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/2a5d21e0-19b2-4bc3-b1dc-148bf91ad93f_image12a789c9ac42044d70992e744cc3f78b37.JPG",
+              "label": "Page 8"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/424971b6-52b7-4275-b5fa-0521b347cd90_image1651dc523a0b634955929c5501924f905d.JPG",
+              "label": "Page 10"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/5714a5e6-a289-4b5a-8107-5b4cc1e3216b_image21360fc571f0f14e55b1d05c9227ac81fc.JPG",
+              "label": "Page 12"
+            }
+          ]
+        },
+        {
+          "title": "Food \u2022 10 pages",
+          "images": [
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/32d03f4d-f11f-4541-94f9-50fbc55ebccc_image1392e3d58026e484b8c632c5c3da4f574.JPG",
+              "label": "Page 2"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/e8bf98da-961f-40e6-932e-c26713282e35_image208504bcf095e407fa6162a475a50d8d2.JPG",
+              "label": "Page 4"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/a964079e-4f61-48b5-80e3-3b2986d92cc0_image14fe1801a63fe9410e9adb019daa420d23.JPG",
+              "label": "Page 5"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/2beaf3d8-2ec0-4169-bdf0-d9acf58cc0fb_image771310ec3b01f41daa4581de4a39ac502.JPG",
+              "label": "Page 6"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/ec00f1dd-e3d3-4d4b-9b57-9cc5029927a5_image9d4c3c78040f747269271b7c1b0041800.JPG",
+              "label": "Page 7"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/ab4425e4-51f1-4080-bffe-9a2a9febc45c_image20b73bba1ca37d446a817bdf9edd0bd0f1.JPG",
+              "label": "Page 11"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/cd89c26c-ba7e-462f-bd1f-2bee405d4524_image22ee4041cd2cbd442e849f199a8c40a78b.JPG",
+              "label": "Page 13"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/50e3a0ad-0eb5-479c-8a01-626d91dd8582_image26d31e50013cfc472fafbcd8d567a04045.JPG",
+              "label": "Page 14"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/f900b0a7-bb99-4722-916c-c1642f1cb31c_image25228890f6005940d7b4bc2811e2adedd8.JPG",
+              "label": "Page 15"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/00891d21-9fe3-4323-90cd-be7ee48d76af_image2939472f8cf4af413dadc8fe9c3f2089e1.JPG",
+              "label": "Page 16"
+            }
+          ]
+        },
+        {
+          "title": "Dessert \u2022 1 page",
+          "images": [
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/2/2/083fdf28-12af-444e-8004-f8a3b9bf1afa_image199b5a7540f0794d83a43409575ae9bc6a.JPG",
+              "label": "Page 9"
+            }
+          ]
+        }
+      ],
+      "amenities": [
+        "Reservation available",
+        "Valet parking",
+        "Free wifi",
+        "SwiggyPay accepted"
+      ],
+      "locationMapUrl": "https://www.google.com/maps/dir/?api=1&origin=17.4456,78.3497&destination=17.4721662,78.3050103&travelmode=driving",
+      "latitude": 17.4456,
+      "longitude": 78.3497
+    },
+    "1099470": {
+      "restaurantId": "1099470",
+      "restaurant": {
+        "id": "1099470",
+        "restaurantId": "1099470",
+        "name": "Koki Coffee and Co.",
+        "cuisines": [
+          "Coffee",
+          "American"
+        ],
+        "locality": "Kokapet, Hyderabad",
+        "area": "Kokapet, Hyderabad",
+        "address": "8.5 km \u2022 Plot No. 1B, 1st Floor, One Golden Mile, Golden Mile Road, Kokapet, Hyderabad, Telangana",
+        "avgRating": 4.6,
+        "totalRatings": "343 Google ratings",
+        "costForTwo": "\u20b91400 for two",
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/2867bcac-ab46-487a-bd3d-25f820a4d146_image1453ea36ac7704c4e932556a86d37e43a.JPG",
+        "mastheadImageUrls": [
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/2867bcac-ab46-487a-bd3d-25f820a4d146_image1453ea36ac7704c4e932556a86d37e43a.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/f1869382-5a9f-4498-bfe9-ba42df5d0801_image75ef0c845336b4fb99b976858936e94ba.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/0fac25e3-3593-4eed-b40d-b126c711992e_image10fb95a9afe48f406fb0c03bdf9b09b322.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/042a89b7-fb09-4251-8f50-9502055062a4_image2998e27dc0da846bc9d1d2877d162c939.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/6dc3c5a7-92cf-414f-80dc-58873c087c9a_image41b293053d3fc41788eec8e275ab1c20a.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/1d136fd6-272e-43fd-b7b6-996a6ac322cc_image117df87163fbb74cc4aeaa734f055baa5b.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/d8a940e5-ebaa-47b1-92ce-c63bd2875440_image146b635b028183416a8d65f40bad76b620.JPG"
+        ],
+        "timings": "Open till 10:30PM",
+        "deals": [
+          {
+            "id": "",
+            "title": "Flat 20% off on Total Bill",
+            "description": "",
+            "discountPercentage": 20,
+            "coverCharge": 0,
+            "slotGroupName": "Pre-booking offers",
+            "offerCategory": "prebooking",
+            "adjoiningSubtext": "with 1 Month at just \u20b91"
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off on Weekdays",
+            "description": "",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "Pre-booking offers",
+            "offerCategory": "prebooking",
+            "adjoiningSubtext": "with 1 Month at just \u20b91"
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use DINE150",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code DINE150 | Avail on final payable amount of \u20b9100 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/12/10/aa37dbcb-47f4-48c3-95d7-01587c70dc28_",
+            "terms": [
+              "Get Flat 10% OFF upto \u20b9150",
+              "Apply the coupon code DINE150 to avail the offer",
+              "Valid on your first bill payment on Swiggy Dineout",
+              "Discount can be availed on transaction amount of \u20b9100 or more ",
+              "This offer cannot be clubbed with any other offers running on Swiggy ",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b9130",
+            "description": "use PAYTMNEW",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code PAYTMNEW | Avail on final payable amount of \u20b999 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/9/25/3cc66f88-fcb8-4340-80c4-8ffbfa5a8de4_",
+            "terms": [
+              "Flat \u20b9130 cashback for New to Paytm users (users making their first-ever Paytm transaction after app download)",
+              "Offer is not applicable on transactions made via RuPay Credit Cards on UPI",
+              "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite",
+              "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+              "Scratch cards issued under this offer will expire 2 days after issuance",
+              "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+              "User will receive cashback only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+              "Paytm may update, modify, or discontinue the offer or its Terms & Conditions from time to time",
+              "Any such changes may be made without prior notice",
+              "For any offer-related queries, users may contact Paytm Customer Support",
+              "Other standard Terms & Conditions apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 15% off*",
+            "description": "use DINE100",
+            "discountPercentage": 15,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code DINE100 | Avail on final payable amount of \u20b9100 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/21/7425b507-e4d8-4d3e-b8f6-60139831932c_",
+            "terms": [
+              "Get Flat 15% OFF upto \u20b9100",
+              "Apply the coupon code DINE100 to avail the offer",
+              "Valid on your first bill payment on Swiggy Dineout",
+              "Discount can be availed on transaction amount of \u20b9100 or more ",
+              "This offer cannot be clubbed with any other offers running on Swiggy ",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b910",
+            "description": "use PAYTMUPI",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code PAYTMUPI | Avail on final payable amount of \u20b9100 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/e6caa470-a326-4b14-af9c-e590c048d3b8_",
+            "terms": [
+              "Flat \u20b910 cashback if no Paytm payment has been made anywhere in the last 60 days plus Gold Coins",
+              "A Paytm repeat user (user made payment using Paytm in the last 60 days) will receive a flat \u20b950 Paytm Voucher, redeemable instantly on subsequent recharges within the Paytm app",
+              "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite. Not applicable on transactions done via RuPay Credit Card on UPI",
+              "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+              "Scratch cards issued under this offer will expire 2 days after issuance",
+              "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+              "User will receive cashback or voucher only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+              "Paytm may update or discontinue the offer or its Terms & Conditions from time to time. Any changes may be made without prior notice",
+              "For any offer-related queries, users may contact Paytm Customer Support",
+              "Other standard Terms & Conditions apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use INFINIA1000",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code INFINIA1000 | Avail on final payable amount of \u20b95000 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/707e8fde-a3a0-4562-8dcd-dbad5f4e34a1_",
+            "terms": [
+              "Apply the coupon code INFINIA1000 to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a maximum discount of \u20b91000 per transaction",
+              "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b95000 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use HDFCCCEMI",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCCCEMI | Avail on final payable amount of \u20b93500 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/71aeb9bc-26d4-4c9d-a19f-55d362b1353a_",
+            "terms": [
+              "Apply the coupon code HDFCCCEMI to avail the offer",
+              "Applicable once per user per calendar month",
+              "User will get a maximum discount of \u20b9500 per transaction",
+              "Offer is available only for HDFC Bank Credit Card EMI transactions",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b93500 or more payable using HDFC Bank Credit Card EMI payment are eligible for the discount",
+              "The offer is an instant discount and will be provided upfront at the time of purchase",
+              "Refer the given link for detailed terms and conditions of EMI transactions - hdfcbank.com/personal/borrow/popular-loans/easy-emi/easyemi-on-consumer-durables",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use HDFCINFINIA",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCINFINIA | Avail on final payable amount of \u20b92500 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/4d8b951e-e05c-444c-8455-2006096839c6_",
+            "terms": [
+              "Apply the coupon code HDFCINFINIA to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a maximum discount of \u20b9400 per transaction",
+              "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b92500 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat 10% off*",
+            "description": "use HDFCDINERS",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCDINERS | Avail on final payable amount of \u20b93000 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/b1e1ad74-b5bb-4ac9-9859-7395cdbb7d7e_",
+            "terms": [
+              "Apply the coupon code HDFCDINERS to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a maximum discount of \u20b9400 per transaction",
+              "Offer is available only for HDFC Bank Diners Club Black/Biz Black Credit Cardholders",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b93000 or more payable using HDFC Bank Diners Club Black/Biz Black Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Flat \u20b9200 off",
+            "description": "use HDFCCARDS",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code HDFCCARDS | Avail on final payable amount of \u20b92000 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/1bd53bb9-6d41-489b-8b02-66811e77f00b_",
+            "terms": [
+              "Apply the coupon code HDFCCARDS to avail the offer",
+              "Applicable twice per user per calendar month",
+              "User will get a flat \u20b9200 discount per transaction",
+              "Offer is available for all HDFC Bank Credit Cardholders except HDFC Bank Infinia & Diners Club Black Credit Cards",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b92000 or more payable using HDFC Bank Credit Card are eligible for the discount",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b9100",
+            "description": "use MBKDINE",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code MBKDINE | Avail on final payable amount of \u20b9499 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/9c90a048-2ba3-4f94-9f53-333ce48edc3c_",
+            "terms": [
+              "Flat \u20b9100 Cashback is valid on the first-ever MobiKwik UPI transaction (users making their first-ever MobiKwik transaction after app download)",
+              "Flat \u20b920 cashback for the existing MobiKwik UPI users",
+              "Applicable once per user during the offer period",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b9499 or more payable using MobiKwik UPI are eligible for cashback",
+              "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b950",
+            "description": "use MBKWALLET",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code MBKWALLET | Avail on final payable amount of \u20b91500 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/816e5fd0-315c-495d-91d9-9dafc3388599_",
+            "terms": [
+              "Apply the coupon code MBKWALLET to avail the offer",
+              "Applicable once per user during the offer period",
+              "Transaction amount (amount after deduction of restaurant discounts) of \u20b91500 or more payable using MobiKwik Wallet are eligible for cashback",
+              "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback \u20b940",
+            "description": "use NAVIUPINEW",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Use coupon code NAVIUPINEW | Avail on final payable amount of \u20b999 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/9/419f00f9-0362-495f-ac1c-567d5b5becc0_",
+            "terms": [
+              "Flat \u20b940 cashback for New to Navi users (users making their first-ever Navi UPI transaction after app download)",
+              "Offer is valid only once per user during the promotional duration",
+              "Cashback will be credited as Navi Coins, which can be redeemed for cashback",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback 5%*",
+            "description": "Swiggy Ornge HDFC Bank Credit Card",
+            "discountPercentage": 5,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/3b55138b-c0d9-420c-8e55-4ce51168a16b_",
+            "terms": [
+              "Valid only on Swiggy Ornge HDFC Bank Credit Card",
+              "Applicable on a minimum net transaction value of \u20b9249",
+              "Monthly cashback limit of \u20b91500 on Swiggy spends",
+              "Cashback will be processed in the next statement cycle",
+              "Other T&Cs may apply"
+            ]
+          },
+          {
+            "id": "",
+            "title": "Cashback 10%*",
+            "description": "Swiggy HDFC Bank Credit Card",
+            "discountPercentage": 10,
+            "coverCharge": 0,
+            "slotGroupName": "ADD-ON OFFERS",
+            "offerCategory": "addon",
+            "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+            "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/629f7054-7ecf-4387-bb90-075ab896de4b_",
+            "terms": [
+              "Valid only on Swiggy HDFC Bank Credit Card or Swiggy Blck HDFC Bank Credit Card",
+              "Monthly cashback limit of \u20b91500 on Swiggy spends",
+              "Cashback will be processed in the next statement cycle",
+              "Other T&Cs may apply"
+            ]
+          }
+        ],
+        "partnerType": "PR",
+        "ratingCount": 343
+      },
+      "offers": [
+        {
+          "id": "",
+          "title": "Flat 20% off on Total Bill",
+          "description": "",
+          "discountPercentage": 20,
+          "coverCharge": 0,
+          "slotGroupName": "Pre-booking offers",
+          "offerCategory": "prebooking",
+          "adjoiningSubtext": "with 1 Month at just \u20b91"
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off on Weekdays",
+          "description": "",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "Pre-booking offers",
+          "offerCategory": "prebooking",
+          "adjoiningSubtext": "with 1 Month at just \u20b91"
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use DINE150",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code DINE150 | Avail on final payable amount of \u20b9100 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/12/10/aa37dbcb-47f4-48c3-95d7-01587c70dc28_",
+          "terms": [
+            "Get Flat 10% OFF upto \u20b9150",
+            "Apply the coupon code DINE150 to avail the offer",
+            "Valid on your first bill payment on Swiggy Dineout",
+            "Discount can be availed on transaction amount of \u20b9100 or more ",
+            "This offer cannot be clubbed with any other offers running on Swiggy ",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b9130",
+          "description": "use PAYTMNEW",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code PAYTMNEW | Avail on final payable amount of \u20b999 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/9/25/3cc66f88-fcb8-4340-80c4-8ffbfa5a8de4_",
+          "terms": [
+            "Flat \u20b9130 cashback for New to Paytm users (users making their first-ever Paytm transaction after app download)",
+            "Offer is not applicable on transactions made via RuPay Credit Cards on UPI",
+            "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite",
+            "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+            "Scratch cards issued under this offer will expire 2 days after issuance",
+            "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+            "User will receive cashback only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+            "Paytm may update, modify, or discontinue the offer or its Terms & Conditions from time to time",
+            "Any such changes may be made without prior notice",
+            "For any offer-related queries, users may contact Paytm Customer Support",
+            "Other standard Terms & Conditions apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 15% off*",
+          "description": "use DINE100",
+          "discountPercentage": 15,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code DINE100 | Avail on final payable amount of \u20b9100 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/21/7425b507-e4d8-4d3e-b8f6-60139831932c_",
+          "terms": [
+            "Get Flat 15% OFF upto \u20b9100",
+            "Apply the coupon code DINE100 to avail the offer",
+            "Valid on your first bill payment on Swiggy Dineout",
+            "Discount can be availed on transaction amount of \u20b9100 or more ",
+            "This offer cannot be clubbed with any other offers running on Swiggy ",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b910",
+          "description": "use PAYTMUPI",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code PAYTMUPI | Avail on final payable amount of \u20b9100 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/e6caa470-a326-4b14-af9c-e590c048d3b8_",
+          "terms": [
+            "Flat \u20b910 cashback if no Paytm payment has been made anywhere in the last 60 days plus Gold Coins",
+            "A Paytm repeat user (user made payment using Paytm in the last 60 days) will receive a flat \u20b950 Paytm Voucher, redeemable instantly on subsequent recharges within the Paytm app",
+            "To avail the offer, the user must complete a payment on the merchant app/website using Paytm UPI or Paytm UPI Lite. Not applicable on transactions done via RuPay Credit Card on UPI",
+            "Users will receive cashback via scratch cards in the \u201cCashback & Offers\u201d section of the Paytm app",
+            "Scratch cards issued under this offer will expire 2 days after issuance",
+            "After scratching, cashback will be credited to the user\u2019s UPI-linked bank account within 24 hours",
+            "User will receive cashback or voucher only once, applicable on either Food or Instamart or Dineout or Toing payment whichever is first",
+            "Paytm may update or discontinue the offer or its Terms & Conditions from time to time. Any changes may be made without prior notice",
+            "For any offer-related queries, users may contact Paytm Customer Support",
+            "Other standard Terms & Conditions apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use INFINIA1000",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code INFINIA1000 | Avail on final payable amount of \u20b95000 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/707e8fde-a3a0-4562-8dcd-dbad5f4e34a1_",
+          "terms": [
+            "Apply the coupon code INFINIA1000 to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a maximum discount of \u20b91000 per transaction",
+            "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b95000 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use HDFCCCEMI",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCCCEMI | Avail on final payable amount of \u20b93500 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/71aeb9bc-26d4-4c9d-a19f-55d362b1353a_",
+          "terms": [
+            "Apply the coupon code HDFCCCEMI to avail the offer",
+            "Applicable once per user per calendar month",
+            "User will get a maximum discount of \u20b9500 per transaction",
+            "Offer is available only for HDFC Bank Credit Card EMI transactions",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b93500 or more payable using HDFC Bank Credit Card EMI payment are eligible for the discount",
+            "The offer is an instant discount and will be provided upfront at the time of purchase",
+            "Refer the given link for detailed terms and conditions of EMI transactions - hdfcbank.com/personal/borrow/popular-loans/easy-emi/easyemi-on-consumer-durables",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use HDFCINFINIA",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCINFINIA | Avail on final payable amount of \u20b92500 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/4d8b951e-e05c-444c-8455-2006096839c6_",
+          "terms": [
+            "Apply the coupon code HDFCINFINIA to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a maximum discount of \u20b9400 per transaction",
+            "Offer is available only for HDFC Bank Infinia Credit Cardholders",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b92500 or more payable using an HDFC Bank Infinia Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat 10% off*",
+          "description": "use HDFCDINERS",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCDINERS | Avail on final payable amount of \u20b93000 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/b1e1ad74-b5bb-4ac9-9859-7395cdbb7d7e_",
+          "terms": [
+            "Apply the coupon code HDFCDINERS to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a maximum discount of \u20b9400 per transaction",
+            "Offer is available only for HDFC Bank Diners Club Black/Biz Black Credit Cardholders",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b93000 or more payable using HDFC Bank Diners Club Black/Biz Black Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Flat \u20b9200 off",
+          "description": "use HDFCCARDS",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code HDFCCARDS | Avail on final payable amount of \u20b92000 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/1bd53bb9-6d41-489b-8b02-66811e77f00b_",
+          "terms": [
+            "Apply the coupon code HDFCCARDS to avail the offer",
+            "Applicable twice per user per calendar month",
+            "User will get a flat \u20b9200 discount per transaction",
+            "Offer is available for all HDFC Bank Credit Cardholders except HDFC Bank Infinia & Diners Club Black Credit Cards",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b92000 or more payable using HDFC Bank Credit Card are eligible for the discount",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b9100",
+          "description": "use MBKDINE",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code MBKDINE | Avail on final payable amount of \u20b9499 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/9c90a048-2ba3-4f94-9f53-333ce48edc3c_",
+          "terms": [
+            "Flat \u20b9100 Cashback is valid on the first-ever MobiKwik UPI transaction (users making their first-ever MobiKwik transaction after app download)",
+            "Flat \u20b920 cashback for the existing MobiKwik UPI users",
+            "Applicable once per user during the offer period",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b9499 or more payable using MobiKwik UPI are eligible for cashback",
+            "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b950",
+          "description": "use MBKWALLET",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code MBKWALLET | Avail on final payable amount of \u20b91500 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/30/816e5fd0-315c-495d-91d9-9dafc3388599_",
+          "terms": [
+            "Apply the coupon code MBKWALLET to avail the offer",
+            "Applicable once per user during the offer period",
+            "Transaction amount (amount after deduction of restaurant discounts) of \u20b91500 or more payable using MobiKwik Wallet are eligible for cashback",
+            "Cashback can be claimed through a Scratch card on the MobiKwik app in the rewards section & the Scratch card will be valid for 7 days only",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback \u20b940",
+          "description": "use NAVIUPINEW",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Use coupon code NAVIUPINEW | Avail on final payable amount of \u20b999 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/9/419f00f9-0362-495f-ac1c-567d5b5becc0_",
+          "terms": [
+            "Flat \u20b940 cashback for New to Navi users (users making their first-ever Navi UPI transaction after app download)",
+            "Offer is valid only once per user during the promotional duration",
+            "Cashback will be credited as Navi Coins, which can be redeemed for cashback",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback 5%*",
+          "description": "Swiggy Ornge HDFC Bank Credit Card",
+          "discountPercentage": 5,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/3b55138b-c0d9-420c-8e55-4ce51168a16b_",
+          "terms": [
+            "Valid only on Swiggy Ornge HDFC Bank Credit Card",
+            "Applicable on a minimum net transaction value of \u20b9249",
+            "Monthly cashback limit of \u20b91500 on Swiggy spends",
+            "Cashback will be processed in the next statement cycle",
+            "Other T&Cs may apply"
+          ]
+        },
+        {
+          "id": "",
+          "title": "Cashback 10%*",
+          "description": "Swiggy HDFC Bank Credit Card",
+          "discountPercentage": 10,
+          "coverCharge": 0,
+          "slotGroupName": "ADD-ON OFFERS",
+          "offerCategory": "addon",
+          "secondarySubtext": "Avail on final payable amount of \u20b9249 or more",
+          "offerLogo": "https://media-assets.swiggy.com/swiggy/image/upload/MARKETING_BANNERS/IMAGES/OFFERS/2026/11/12/629f7054-7ecf-4387-bb90-075ab896de4b_",
+          "terms": [
+            "Valid only on Swiggy HDFC Bank Credit Card or Swiggy Blck HDFC Bank Credit Card",
+            "Monthly cashback limit of \u20b91500 on Swiggy spends",
+            "Cashback will be processed in the next statement cycle",
+            "Other T&Cs may apply"
+          ]
+        }
+      ],
+      "menuImages": [
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/fa95aec8-f495-4ffa-8ff5-01c486e9c395_image30304e2ac60c049a38483192d9b401c88.JPG",
+          "label": "Page 1"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/7c236d32-33f0-46eb-b563-6483e7096bf8_image6cda9404fb2944c9d854ea0923bbe11e6.JPG",
+          "label": "Page 2"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/fe1168ec-8e18-4691-bc5c-a44bbd2fcaa1_image126b45ba09bb0b4a10b827a1519726887e.JPG",
+          "label": "Page 6"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/976f9f18-2895-4295-a0df-3e04a6e5b68b_image1584f35be54d6d4492a2f087b5943dfac2.JPG",
+          "label": "Page 9"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/8f6199eb-455e-4919-8f33-2a10edaa3e62_image055f28a03a45341ae99ad9eb8d47ccb68.JPG",
+          "label": "Page 3"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/5087ab30-8384-404a-b845-fc7cf7b3db9e_image5f1b197ea90934c2db0bda09fc6cba2b6.JPG",
+          "label": "Page 4"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/138d7c88-3ad4-481d-b29b-1005cc71c4e4_image817455b228bc247eb8b16a205ba7113cd.JPG",
+          "label": "Page 5"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/1f9ce5ac-c796-4e39-be6d-2aaad855b098_image946eab0c5f49b486d8b2ee0b29f477ae3.JPG",
+          "label": "Page 7"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/31b7f4ea-50b7-4689-9484-d683f8af2fef_image13cfb7144cc5254269a947d5b06cba240d.JPG",
+          "label": "Page 8"
+        }
+      ],
+      "menuImageGroups": [
+        {
+          "title": "Beverage \u2022 4 pages",
+          "images": [
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/fa95aec8-f495-4ffa-8ff5-01c486e9c395_image30304e2ac60c049a38483192d9b401c88.JPG",
+              "label": "Page 1"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/7c236d32-33f0-46eb-b563-6483e7096bf8_image6cda9404fb2944c9d854ea0923bbe11e6.JPG",
+              "label": "Page 2"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/fe1168ec-8e18-4691-bc5c-a44bbd2fcaa1_image126b45ba09bb0b4a10b827a1519726887e.JPG",
+              "label": "Page 6"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/976f9f18-2895-4295-a0df-3e04a6e5b68b_image1584f35be54d6d4492a2f087b5943dfac2.JPG",
+              "label": "Page 9"
+            }
+          ]
+        },
+        {
+          "title": "Food \u2022 4 pages",
+          "images": [
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/8f6199eb-455e-4919-8f33-2a10edaa3e62_image055f28a03a45341ae99ad9eb8d47ccb68.JPG",
+              "label": "Page 3"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/5087ab30-8384-404a-b845-fc7cf7b3db9e_image5f1b197ea90934c2db0bda09fc6cba2b6.JPG",
+              "label": "Page 4"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/138d7c88-3ad4-481d-b29b-1005cc71c4e4_image817455b228bc247eb8b16a205ba7113cd.JPG",
+              "label": "Page 5"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/1f9ce5ac-c796-4e39-be6d-2aaad855b098_image946eab0c5f49b486d8b2ee0b29f477ae3.JPG",
+              "label": "Page 7"
+            }
+          ]
+        },
+        {
+          "title": "Dessert \u2022 1 page",
+          "images": [
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/5/21/31b7f4ea-50b7-4689-9484-d683f8af2fef_image13cfb7144cc5254269a947d5b06cba240d.JPG",
+              "label": "Page 8"
+            }
+          ]
+        }
+      ],
+      "amenities": [
+        "Reservation available",
+        "Parking available",
+        "Valet parking",
+        "Free wifi",
+        "SwiggyPay accepted"
+      ],
+      "locationMapUrl": "https://www.google.com/maps/dir/?api=1&origin=17.4456,78.3497&destination=17.40085,78.33871&travelmode=driving",
+      "latitude": 17.4456,
+      "longitude": 78.3497
+    },
+    "1058646": {
+      "restaurantId": "1058646",
+      "restaurant": {
+        "id": "1058646",
+        "restaurantId": "1058646",
+        "name": "Cafe Flynn",
+        "cuisines": [
+          "Continental",
+          "Sandwich"
+        ],
+        "locality": "Nanakramguda, Hyderabad",
+        "area": "Nanakramguda, Hyderabad",
+        "address": "6.6 km \u2022 Plot No.1, Ground Floor, Chaitanya Enclave, Khajaguda, Makthakousarali, Hyderabad, Telangana",
+        "avgRating": 4.5,
+        "totalRatings": "420 Google ratings",
+        "costForTwo": "\u20b91200 for two",
+        "imageUrl": "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/3/7/a6f61fdb-1ed4-4446-a8b0-f3a7da84f9ca_image3962527859cda4e5f87e4f0bb7d86c58e.JPG",
+        "mastheadImageUrls": [
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/3/7/a6f61fdb-1ed4-4446-a8b0-f3a7da84f9ca_image3962527859cda4e5f87e4f0bb7d86c58e.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/3/7/05f2eb8a-65f2-435a-a82e-90d7ea218269_image0d4b4b7450deb40708d83efbd691ebaee.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/3/7/75e3e2bc-e488-4a71-8c7d-7ea6124de47e_image89fc6b640d66147e5a30de82d9e6eae00.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/3/7/58c87019-3ee9-430c-aaf2-79cdc124d1fa_image12b5ebe9ec81994be3bc22c97fd56e2eb3.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/3/7/879fcfea-6f1e-4ba2-8743-dc8f6f5f6e3a_image6facf099ce69f4a88bf0bae153bb2e40c.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/3/7/af1bea4d-f7f6-4a64-a3ec-fee462c9ba4b_image70ca83bb705e14b96a0aa335ca82b39b3.JPG",
+          "https://media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2025/3/7/d85aed0c-db6e-4572-949e-a88ed89a71e6_image49eeb360d8a30411a9521f0703dc1b95d.JPG"
+        ],
+        "timings": "Open till 11PM",
+        "deals": [
+          {
+            "id": "",
+            "title": "Reserve Now",
+            "description": "",
+            "discountPercentage": 0,
+            "coverCharge": 0,
+            "slotGroupName": "Pre-booking offers",
+            "offerCategory": "prebooking",
+            "adjoiningSubtext": "with 1 Month at just \u20b91"
+          }
+        ],
+        "partnerType": "PR",
+        "ratingCount": 420
+      },
+      "offers": [
+        {
+          "id": "",
+          "title": "Reserve Now",
+          "description": "",
+          "discountPercentage": 0,
+          "coverCharge": 0,
+          "slotGroupName": "Pre-booking offers",
+          "offerCategory": "prebooking",
+          "adjoiningSubtext": "with 1 Month at just \u20b91"
+        }
+      ],
+      "menuImages": [
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/576bf923-ee25-4be4-b386-f094f95d9a52_FlynnNewMenu2581e0305bf9a44dc998ab7530801c9ef.JPG",
+          "label": "Page 1"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/9f98b5ad-94b4-46b6-8712-a83c58153dbb_FlynnNewMenu35da302ba9dd047dd8655927bede47471.JPG",
+          "label": "Page 2"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/90ad0775-641a-489c-8d07-17255867eb57_FlynnNewMenu4351c8599016040e7a2cd2b54fe9dfcbd.JPG",
+          "label": "Page 3"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/806f73f7-dab7-45ad-9fed-17fc5ef11a2a_FlynnNewMenu5a56a566c4b6f4f13b1120cc19077739f.JPG",
+          "label": "Page 4"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/991e34ea-c488-4476-804f-8786344e999c_FlynnNewMenu71f073a472cee42f1839df48ac423fda0.JPG",
+          "label": "Page 5"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/ed38d476-436d-4243-ba1e-e4244364007f_FlynnNewMenu8a3a83c563fe14cb683db01ecb27de97f.JPG",
+          "label": "Page 6"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/3c5047ed-178a-498c-9e48-9c101389d4f7_FlynnNewMenu9e8413a78d3c34fbd88d38623d8f20697.JPG",
+          "label": "Page 7"
+        },
+        {
+          "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/b2b2bc19-f931-42cd-a928-7b060bec759b_FlynnNewMenu10e532b9b3153c49e28f217c129053fe50.JPG",
+          "label": "Page 8"
+        }
+      ],
+      "menuImageGroups": [
+        {
+          "title": "Food \u2022 5 pages",
+          "images": [
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/576bf923-ee25-4be4-b386-f094f95d9a52_FlynnNewMenu2581e0305bf9a44dc998ab7530801c9ef.JPG",
+              "label": "Page 1"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/9f98b5ad-94b4-46b6-8712-a83c58153dbb_FlynnNewMenu35da302ba9dd047dd8655927bede47471.JPG",
+              "label": "Page 2"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/90ad0775-641a-489c-8d07-17255867eb57_FlynnNewMenu4351c8599016040e7a2cd2b54fe9dfcbd.JPG",
+              "label": "Page 3"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/806f73f7-dab7-45ad-9fed-17fc5ef11a2a_FlynnNewMenu5a56a566c4b6f4f13b1120cc19077739f.JPG",
+              "label": "Page 4"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/991e34ea-c488-4476-804f-8786344e999c_FlynnNewMenu71f073a472cee42f1839df48ac423fda0.JPG",
+              "label": "Page 5"
+            }
+          ]
+        },
+        {
+          "title": "Beverage \u2022 3 pages",
+          "images": [
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/ed38d476-436d-4243-ba1e-e4244364007f_FlynnNewMenu8a3a83c563fe14cb683db01ecb27de97f.JPG",
+              "label": "Page 6"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/3c5047ed-178a-498c-9e48-9c101389d4f7_FlynnNewMenu9e8413a78d3c34fbd88d38623d8f20697.JPG",
+              "label": "Page 7"
+            },
+            {
+              "imageUrl": "https://dineout-media-assets.swiggy.com/swiggy/image/upload/DINEOUT_ALL_RESTAURANTS/IMAGES/RESTAURANT_IMAGE_SERVICE/2026/7/9/b2b2bc19-f931-42cd-a928-7b060bec759b_FlynnNewMenu10e532b9b3153c49e28f217c129053fe50.JPG",
+              "label": "Page 8"
+            }
+          ]
+        }
+      ],
+      "amenities": [
+        "Reservation available",
+        "Parking available",
+        "Valet parking",
+        "Free wifi",
+        "Smoking area",
+        "SwiggyPay accepted"
+      ],
+      "locationMapUrl": "https://www.google.com/maps/dir/?api=1&origin=17.4456,78.3497&destination=17.41790597,78.36223967&travelmode=driving",
+      "latitude": 17.4456,
+      "longitude": 78.3497
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import { getSupabaseBrowserClient, isSupabaseBrowserConfigured } from "@/lib/supabaseClient";
 import type {
   CancelDineCashResponse,
+  CheckInVerifyResponse,
   HealthResponse,
   LockPassResponse,
   McpTraceBundle,
@@ -253,4 +254,19 @@ export async function fetchMcpTrace(roomCode: string): Promise<McpTraceBundle> {
     requireAuth: true,
     timeoutMs: 10000,
   });
+}
+
+export async function verifyCheckInQr(
+  roomCode: string,
+  qrPayload: string
+): Promise<CheckInVerifyResponse> {
+  return apiFetch<CheckInVerifyResponse>(
+    `/api/reveals/${encodeURIComponent(roomCode)}/check-in`,
+    {
+      method: "POST",
+      body: JSON.stringify({ qr_payload: qrPayload }),
+      requireAuth: true,
+      timeoutMs: 10000,
+    }
+  );
 }

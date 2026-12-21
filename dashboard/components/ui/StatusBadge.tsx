@@ -10,8 +10,8 @@ export type BadgeVariant =
   | "neutral";
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
-  healthy: "border-white/[0.1] bg-[#141417] text-[#E6E3DC]",
-  degraded: "border-amber-400/25 bg-[#161411] text-amber-200",
+  healthy: "border-white/[0.12] bg-[#141417] text-[#E6E3DC]",
+  degraded: "border-white/[0.14] bg-[#171412] text-[#F3D2BC]",
   offline: "border-rose-400/25 bg-[#161112] text-rose-200",
   mystery: "border-white/[0.12] bg-[#161514] text-[#F3F1EC]",
   scenes: "border-white/[0.12] bg-[#141418] text-[#E6E3DC]",
@@ -19,8 +19,8 @@ const VARIANT_CLASSES: Record<BadgeVariant, string> = {
 };
 
 const DOT_CLASSES: Record<BadgeVariant, string> = {
-  healthy: "bg-emerald-400",
-  degraded: "bg-amber-400",
+  healthy: "bg-[#E6E3DC]",
+  degraded: "bg-[#E86A28]",
   offline: "bg-rose-400",
   mystery: "bg-[#E86A28]",
   scenes: "bg-violet-400",

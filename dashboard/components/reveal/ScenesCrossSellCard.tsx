@@ -1,7 +1,7 @@
 import type { ScenesEvent } from "@/types/squad";
 
 const LINK_CLASS =
-  "inline-flex rounded-[4px] bg-[#7C3AED] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#8B5CF6]";
+  "inline-flex rounded-[4px] border border-white/[0.16] bg-[#141417] px-3.5 py-2 text-xs font-semibold text-[#F3F1EC] transition hover:border-[#E86A28] hover:text-[#E86A28]";
 
 export function ScenesCrossSellCard({
   event,
@@ -17,9 +17,9 @@ export function ScenesCrossSellCard({
       : null;
 
   return (
-    <div data-testid="scenes-cross-sell-card" className="space-y-2">
-      <span className="inline-block rounded-full bg-[#7C3AED]/20 px-2.5 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#C4B5FD] uppercase">
-        Swiggy Scenes Pairing • Continue the Evening
+    <div data-testid="scenes-cross-sell-card" className="space-y-2.5">
+      <span className="text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase">
+        Swiggy Scenes Pairing · Continue the Evening
       </span>
 
       {event ? (

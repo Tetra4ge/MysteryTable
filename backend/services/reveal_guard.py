@@ -12,9 +12,19 @@ from fastapi import HTTPException, status
 from core.config import settings
 from core.supabase_admin import get_supabase_admin
 from mcp_client import SwiggyMcpConnector, scenes_tools
-from models.schemas import RevealStatusResponse, RevealedPassOut, RevealedVenueView, ScenesEvent
+from models.schemas import (
+    CheckInVerifyResponse,
+    RevealStatusResponse,
+    RevealedPassOut,
+    RevealedVenueView,
+    ScenesEvent,
+)
 from routers.squads import _load_room_bundle_sync, _parse_iso_utc, broadcast_room_event
-from services.clue_masker import build_signed_qr_payload, decrypt_venue_payload
+from services.clue_masker import (
+    build_signed_qr_payload,
+    decrypt_venue_payload,
+    verify_qr_payload,
+)
 from services.yield_matcher import compute_dietary_split
 
 logger = logging.getLogger("mysterytable.services.reveal_guard")
@@ -251,4 +261,77 @@ async def get_or_trigger_reveal(
         server_time=datetime.now(timezone.utc).isoformat(),
         seconds_remaining=0,
         revealed_pass=revealed_pass,
+    )
+
+
+def _mark_room_checked_in_sync(room_id: str) -> None:
+    admin = get_supabase_admin()
+    admin.table("squad_rooms").update({"status": "CHECKED_IN"}).eq("id", room_id).execute()
+
+
+async def verify_and_check_in_room(
+    room_code: str,
+    qr_payload: str,
+    caller_user_id: str,
+) -> CheckInVerifyResponse:
+    """Verify HMAC-signed QR payload for an unveiled room and transition status to CHECKED_IN."""
+    bundle = await asyncio.to_thread(_load_room_bundle_sync, room_code)
+    if bundle is None:
+        raise _http_error(status.HTTP_404_NOT_FOUND, "ROOM_NOT_FOUND", "Squad room not found.")
+
+    room, members, match_row = bundle
+    is_member = str(room["host_id"]) == caller_user_id or any(
+        str(m.get("user_id") or "") == caller_user_id for m in members
+    )
+    if not is_member:
+        raise _http_error(
+            status.HTTP_403_FORBIDDEN,
+            "NOT_A_SQUAD_MEMBER",
+            "Only joined squad members can verify this pass.",
+        )
+
+    room_status = str(room["status"])
+    canonical_code = str(room["room_code"]).strip().upper()
+    if match_row is None or room_status not in ("UNVEILED_T45", "CHECKED_IN"):
+        raise _http_error(
+            status.HTTP_409_CONFLICT,
+            "PASS_NOT_UNVEILED",
+            "Check-in opens once the venue is unveiled at T-45.",
+        )
+
+    cleaned = qr_payload.strip()
+    parts = cleaned.split("|")
+    payload_room = parts[1].strip().upper() if len(parts) == 6 else ""
+    if payload_room != canonical_code or not verify_qr_payload(cleaned):
+        raise _http_error(
+            status.HTTP_400_BAD_REQUEST,
+            "INVALID_QR_SIGNATURE",
+            "QR signature check failed. Pass may be tampered with or from another room.",
+        )
+
+    veg_count, non_veg_count = compute_dietary_split(members)
+    pax_count = max(1, len(members))
+    budget_tier = int(room["budget_tier_inr"])
+
+    if room_status != "CHECKED_IN":
+        await asyncio.to_thread(_mark_room_checked_in_sync, str(room["id"]))
+        await broadcast_room_event(
+            room_code=canonical_code,
+            event="ROOM_UPDATED",
+            payload={"room_code": canonical_code, "status": "CHECKED_IN"},
+        )
+
+    return CheckInVerifyResponse(
+        room_code=canonical_code,
+        status="CHECKED_IN",
+        valid=True,
+        pax_count=pax_count,
+        veg_count=veg_count,
+        non_veg_count=non_veg_count,
+        budget_tier_inr=budget_tier,
+        message=(
+            "Pass already checked in — table confirmed."
+            if room_status == "CHECKED_IN"
+            else f"Verified: {pax_count} prepaid guests ({veg_count} Veg, {non_veg_count} Non-Veg)."
+        ),
     )

@@ -39,6 +39,22 @@ CAMPUS_HUBS: dict[str, CampusHub] = {
         lng=76.9516,
         colleges_hint="GCT, Bharathiar, Race Course, Brookefields",
     ),
+    "erd-broughroad": CampusHub(
+        campus_id="erd-broughroad",
+        name="Brough Road / Central Erode",
+        city="Erode",
+        lat=11.3395,
+        lng=77.7204,
+        colleges_hint="Erode Arts, Vasavi, Reliance Mall",
+    ),
+    "erd-thindal": CampusHub(
+        campus_id="erd-thindal",
+        name="Perundurai Rd / Thindal",
+        city="Erode",
+        lat=11.3250,
+        lng=77.6900,
+        colleges_hint="Velalar Tech, Kongu, Nandha",
+    ),
     "blr-koramangala": CampusHub(
         campus_id="blr-koramangala",
         name="Koramangala / Indiranagar",
@@ -62,6 +78,22 @@ CAMPUS_HUBS: dict[str, CampusHub] = {
         lat=28.6880,
         lng=77.2111,
         colleges_hint="SRCC, St. Stephen's, Hansraj, Hindu",
+    ),
+    "hyd-gachibowli": CampusHub(
+        campus_id="hyd-gachibowli",
+        name="Gachibowli / Madhapur",
+        city="Hyderabad",
+        lat=17.4456,
+        lng=78.3497,
+        colleges_hint="IIIT-H, UoH, ISB, CBIT",
+    ),
+    "hyd-jubileehills": CampusHub(
+        campus_id="hyd-jubileehills",
+        name="Jubilee / Banjara Hills",
+        city="Hyderabad",
+        lat=17.4230,
+        lng=78.4260,
+        colleges_hint="St. Francis, Little Flower, Nizam, Villa Marie",
     ),
 }
 

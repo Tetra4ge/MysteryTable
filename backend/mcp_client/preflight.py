@@ -266,6 +266,7 @@ async def capture_campus_snapshots(
                 if "limit" in props:
                     search_args["limit"] = min(30, max(1, search_limit))
                 search_res = await dineout_session.call_tool("search_restaurants_dineout", search_args)
+                await asyncio.sleep(0.35)
                 raw_payload = extract_tool_payload(search_res)
                 if isinstance(raw_payload, dict):
                     last_search_payload = raw_payload
@@ -317,6 +318,7 @@ async def capture_campus_snapshots(
                         )
                     except Exception:
                         slots_by_venue[vid] = {"slots": []}
+                    await asyncio.sleep(0.35)
                 if details_tool is not None:
                     detail_args = _map_args_from_schema(
                         details_tool,
@@ -328,6 +330,7 @@ async def capture_campus_snapshots(
                         )
                     except Exception:
                         details_by_venue[vid] = {"offers": []}
+                    await asyncio.sleep(0.35)
 
             dineout_path = SNAPSHOTS_DIR / f"dineout_{campus_id.replace('-', '_')}.json"
             dineout_path.write_text(
@@ -425,6 +428,43 @@ async def _async_main(args: argparse.Namespace) -> int:
             file=sys.stderr,
         )
 
+    if args.capture:
+        query_list = tuple(q.strip() for q in args.queries.split(",") if q.strip()) or ("cafe",)
+        try:
+            saved = await capture_campus_snapshots(
+                campus_id=args.campus_id,
+                lat=args.lat,
+                lng=args.lng,
+                radius_km=args.radius_km,
+                party_size=args.party_size,
+                queries=query_list,
+                search_limit=args.search_limit,
+                enrich_limit=args.enrich_limit,
+            )
+            print(
+                json.dumps(
+                    {"captured_snapshots": {k: str(v) for k, v in saved.items()}},
+                    indent=2,
+                )
+            )
+            return 0
+        except Exception as exc:
+            print(
+                json.dumps(
+                    {
+                        "status": "error",
+                        "detail": f"{type(exc).__name__}: {exc}",
+                        "hint": (
+                            "Swiggy MCP may be temporarily rate-limiting (HTTP 429) or "
+                            "SWIGGY_MCP_AUTH_TOKEN may need refresh via npx @modelcontextprotocol/inspector."
+                        ),
+                    },
+                    indent=2,
+                ),
+                file=sys.stderr,
+            )
+            return 1
+
     dineout_report = await probe_mcp_server(
         server_name="swiggy-dineout",
         url=settings.SWIGGY_DINEOUT_MCP_URL,
@@ -442,25 +482,6 @@ async def _async_main(args: argparse.Namespace) -> int:
 
     if dineout_report["status"] != "connected" or scenes_report["status"] != "connected":
         return 1
-
-    if args.capture:
-        query_list = tuple(q.strip() for q in args.queries.split(",") if q.strip()) or ("cafe",)
-        saved = await capture_campus_snapshots(
-            campus_id=args.campus_id,
-            lat=args.lat,
-            lng=args.lng,
-            radius_km=args.radius_km,
-            party_size=args.party_size,
-            queries=query_list,
-            search_limit=args.search_limit,
-            enrich_limit=args.enrich_limit,
-        )
-        print(
-            json.dumps(
-                {"captured_snapshots": {k: str(v) for k, v in saved.items()}},
-                indent=2,
-            )
-        )
 
     return 0
 
