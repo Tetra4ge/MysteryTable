@@ -109,6 +109,8 @@ class SwiggyMcpConnector:
         ]
         if slug.startswith("cbe_") or "coimbatore" in slug:
             candidates.append(self.snapshots_dir / f"{prefix}_cbe_peelamedu.json")
+        if slug.startswith("erd_") or "erode" in slug:
+            candidates.append(self.snapshots_dir / f"{prefix}_erd_broughroad.json")
         candidates.append(self.snapshots_dir / f"{prefix}_blr_koramangala.json")
         for path in candidates:
             if path.exists():

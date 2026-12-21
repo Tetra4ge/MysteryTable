@@ -348,7 +348,7 @@ function LoginGateContent() {
             : "Welcome back"}
         </h1>
         <p className="text-sm leading-relaxed text-[#8F8B84]">
-          Fixed ₹199 / ₹299 / ₹399 Dineout + Scenes tables for verified students across Coimbatore, Bengaluru, Delhi & custom campus hubs.
+          Fixed ₹199 / ₹299 / ₹399 Dineout + Scenes tables for verified students across Coimbatore, Erode, Bengaluru, Delhi &amp; custom campus hubs.
         </p>
       </div>
 

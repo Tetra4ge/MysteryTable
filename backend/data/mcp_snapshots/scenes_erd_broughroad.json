@@ -1,0 +1,14 @@
+{
+  "source": "live_mcp_capture",
+  "campus_id": "erd-broughroad",
+  "captured_at": "2026-12-21T09:13:13+05:30",
+  "coordinates": {
+    "lat": 11.3395,
+    "lng": 77.7204,
+    "radius_km": 10.0
+  },
+  "discover_events": {
+    "events": [],
+    "collectionChips": []
+  }
+}

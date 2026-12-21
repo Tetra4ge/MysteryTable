@@ -19,6 +19,7 @@ const CUSTOM_HUBS_STORAGE_KEY = "mysterytable_custom_campus_hubs_v1";
 
 export const CITY_CENTER_PRESETS: CityPreset[] = [
   { city: "Coimbatore", lat: 11.0168, lng: 76.9558 },
+  { city: "Erode", lat: 11.3395, lng: 77.7204 },
   { city: "Bengaluru", lat: 12.9716, lng: 77.5946 },
   { city: "Chennai", lat: 13.0827, lng: 80.2707 },
   { city: "Delhi", lat: 28.6139, lng: 77.209 },
@@ -44,6 +45,22 @@ export const CAMPUS_HUBS: CampusHub[] = [
     lat: 11.0072,
     lng: 76.9516,
     collegesHint: "GCT, Bharathiar, Race Course, Brookefields",
+  },
+  {
+    campusId: "erd-broughroad",
+    name: "Brough Road / Central Erode",
+    city: "Erode",
+    lat: 11.3395,
+    lng: 77.7204,
+    collegesHint: "Erode Arts, Vasavi, Reliance Mall",
+  },
+  {
+    campusId: "erd-thindal",
+    name: "Perundurai Rd / Thindal",
+    city: "Erode",
+    lat: 11.325,
+    lng: 77.69,
+    collegesHint: "Velalar Tech, Kongu, Nandha",
   },
   {
     campusId: "blr-koramangala",
@@ -81,6 +98,10 @@ const ALLOWLISTED_DOMAINS = new Set([
   "kct.ac.in",
   "skct.edu.in",
   "amrita.edu",
+  "kongu.ac.in",
+  "kongu.edu",
+  "velalarengg.ac.in",
+  "nandhaengg.org",
 ]);
 
 const ACADEMIC_SUFFIX_RE = /(\.edu|\.ac\.in|\.edu\.in)$/i;
