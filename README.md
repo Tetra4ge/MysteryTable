@@ -1,11 +1,14 @@
 <div align="center">
 
+<img src="./Images/1.png" alt="Swiggy MysteryTable — Landing Page Hero and Live Mystery Pass Preview" width="100%" />
+
 # Swiggy MysteryTable
 
 ### Airline-Style Opaque Yield Management for College Group Dining on Swiggy Dineout & Scenes
 
 **Built for Swiggy Food for Thought 2.0 Hackathon**
 
+[![Status](https://img.shields.io/badge/Status-Production-E86A28?style=for-the-badge)](#)
 [![License](https://img.shields.io/badge/License-Apache_2.0-orange?style=for-the-badge&logo=apache)](./LICENSE)
 [![Event](https://img.shields.io/badge/Hackathon-Swiggy_Food_for_Thought_2.0-FC8019?style=for-the-badge&logo=swiggy&logoColor=white)](#)
 [![Evaluation](https://img.shields.io/badge/Scoring-70%25_Business_%7C_30%25_Prototype-059669?style=for-the-badge)](#judging--evaluation-alignment)
@@ -17,6 +20,7 @@
 ## Table of Contents
 
 - [Overview & Core Insight](#overview--core-insight)
+- [Screenshots](#screenshots)
 - [Why "Opaque Mystery" Works](#why-opaque-mystery-works)
 - [Three-Sided Value Loop](#three-sided-value-loop)
 - [End-to-End User Journey](#end-to-end-user-journey)
@@ -45,6 +49,25 @@
 | **College Students** | High **Swiggy Food** frequency, very low **Dineout** adoption due to bill anxiety, split friction, and unpredictable ₹450+ per-head dine-in tabs | Fixed, prepaid, all-inclusive per-head passes (**₹199 / ₹299 / ₹399**) for squads of 2–8 with zero post-meal bill splitting |
 | **Campus Cafes & Restaurants** | Sit **~70% empty** on weekday afternoons (**2:30 PM – 6:30 PM**), yet cannot slash public Dineout discounts without diluting brand equity | Quietly fill off-peak seats via **verified student-only** fixed tasting combos where the restaurant name stays hidden until **T-45 minutes** |
 | **Swiggy Ecosystem** | Food-only campus cohorts rarely graduate into Dineout & Scenes multi-product users | Turns afternoon food cravings into a **Dineout + Scenes** social ritual, lifting AOV from ~₹180 solo delivery to **₹800–₹1,200** group dining |
+
+---
+
+## Screenshots
+
+| All-Inclusive Meal Tiers | Squad Lobby |
+| :---: | :---: |
+| <img src="./Images/2.png" alt="All-Inclusive Meal Tiers" width="100%" /> | <img src="./Images/3.png" alt="Squad Lobby" width="100%" /> |
+| <sub>Fixed ₹199 / ₹299 / ₹399 tiers with Veg &amp; Non-Veg breakdowns and included beverages.</sub> | <sub>Create a squad room (campus hub, slot, size, dietary, tariff, vibe) or join by invite code.</sub> |
+
+| Live Squad Room &amp; Voting | Per-Head Pass Checkout |
+| :---: | :---: |
+| <img src="./Images/4.png" alt="Live Squad Room and Voting" width="100%" /> | <img src="./Images/5.png" alt="Per-Head Pass Checkout Modal" width="100%" /> |
+| <sub>4-step progress rail, live member roster, dietary/vibe voting, and Swiggy MCP match trigger.</sub> | <sub>Fixed ₹399 share (demo checkout), meal allocation, and ₹359 (90%) pre-reveal DineCash refund math.</sub> |
+
+| Locked Countdown &amp; Blurred Zone | T-45 Reveal, QR Pass &amp; Scenes Pairing |
+| :---: | :---: |
+| <img src="./Images/6.png" alt="Locked Mystery Countdown and Blurred Map Zone" width="100%" /> | <img src="./Images/7.png" alt="T-45 Unveiled Venue, QR Pass, and Swiggy Scenes Pairing" width="100%" /> |
+| <sub>Live countdown to T-45, sanitized clues, jittered Leaflet radius zone, Re-Roll &amp; Cancel guardrails, and Time-Warp bar.</sub> | <sub>Decrypted venue reveal, exact pin with Google Maps directions, HMAC-signed check-in QR, and paired Swiggy Scenes event.</sub> |
 
 ---
 
