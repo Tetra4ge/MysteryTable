@@ -119,6 +119,7 @@ export function SystemHealthCard() {
                 Supabase DB
               </span>
               <StatusBadge
+                data-testid="system-health-badge"
                 variant={
                   health.checks.supabase_db.status === "connected"
                     ? "healthy"
