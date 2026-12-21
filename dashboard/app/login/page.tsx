@@ -62,10 +62,14 @@ function LoginGateContent() {
   const [signInMode, setSignInMode] = useState<"password" | "otp">("password");
   const [signUpStep, setSignUpStep] = useState<SignUpStep>("email");
 
+  const sharedHub = useMemo(() => parseHubFromSearchParams(searchParams), [searchParams]);
   const [customHubs, setCustomHubs] = useState<CampusHub[]>([]);
-  const [selectedCampus, setSelectedCampus] = useState(DEFAULT_CAMPUS_ID);
-  const [invitedHub, setInvitedHub] = useState<CampusHub | null>(null);
+  const [manualCampus, setManualCampus] = useState<string | null>(null);
+  const [clearedInvite, setClearedInvite] = useState(false);
   const [showCreateHub, setShowCreateHub] = useState(false);
+
+  const selectedCampus = manualCampus ?? sharedHub?.campusId ?? DEFAULT_CAMPUS_ID;
+  const invitedHub = clearedInvite ? null : sharedHub;
 
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
@@ -79,17 +83,16 @@ function LoginGateContent() {
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    let loaded = loadCustomHubs();
-    const shared = parseHubFromSearchParams(searchParams);
-    if (shared) {
-      if (shared.isCustom) {
-        loaded = saveCustomHub(shared);
-      }
-      setInvitedHub(shared);
-      setSelectedCampus(shared.campusId);
-    }
-    setCustomHubs(loaded);
-  }, [searchParams]);
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (!active) return;
+      const loaded = sharedHub?.isCustom ? saveCustomHub(sharedHub) : loadCustomHubs();
+      setCustomHubs(loaded);
+    });
+    return () => {
+      active = false;
+    };
+  }, [sharedHub]);
 
   const hubGroups = useMemo(
     () => groupHubsByCity(getAllCampusHubs(customHubs)),
@@ -111,8 +114,8 @@ function LoginGateContent() {
   function handleCustomHubCreated(hub: CampusHub) {
     const updated = saveCustomHub(hub);
     setCustomHubs(updated);
-    setSelectedCampus(hub.campusId);
-    setInvitedHub(null);
+    setManualCampus(hub.campusId);
+    setClearedInvite(true);
   }
 
   async function handlePasswordSignIn(event: FormEvent) {
@@ -310,7 +313,7 @@ function LoginGateContent() {
           id="campus-select"
           data-testid="campus-select"
           value={selectedCampus}
-          onChange={(e) => setSelectedCampus(e.target.value)}
+          onChange={(e) => setManualCampus(e.target.value)}
           disabled={busy || demoBusy !== null}
           className="w-full appearance-none rounded-[4px] border border-white/[0.1] bg-[#0A0A0C] py-2.5 pl-3.5 pr-9 text-sm text-[#F3F1EC] focus:border-white/[0.35] focus:outline-none disabled:opacity-60"
         >
@@ -646,7 +649,7 @@ function LoginGateContent() {
             </span>
           </div>
           <p className="text-xs leading-relaxed text-[#8F8B84]">
-            Jump straight in with pre-verified student accounts for multi-browser squad testing.
+            Two symmetric student accounts — create a room with either account and join with the other.
           </p>
           <div className="grid gap-2.5 sm:grid-cols-2">
             <button
@@ -656,7 +659,7 @@ function LoginGateContent() {
               onClick={() => void handleDemoLogin("a")}
               className="flex cursor-pointer items-center justify-center rounded-[4px] border border-white/[0.1] bg-[#141417] px-3 py-2.5 text-xs font-medium text-[#F3F1EC] transition hover:border-white/[0.28] disabled:opacity-60"
             >
-              {demoBusy === "a" ? "Signing in..." : "Sign in as Student A (Host)"}
+              {demoBusy === "a" ? "Signing in..." : "Sign in as Student A"}
             </button>
             <button
               type="button"
@@ -665,7 +668,7 @@ function LoginGateContent() {
               onClick={() => void handleDemoLogin("b")}
               className="flex cursor-pointer items-center justify-center rounded-[4px] border border-white/[0.1] bg-[#141417] px-3 py-2.5 text-xs font-medium text-[#F3F1EC] transition hover:border-white/[0.28] disabled:opacity-60"
             >
-              {demoBusy === "b" ? "Signing in..." : "Sign in as Student B (Mate)"}
+              {demoBusy === "b" ? "Signing in..." : "Sign in as Student B"}
             </button>
           </div>
         </div>

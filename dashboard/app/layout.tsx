@@ -38,7 +38,7 @@ export default function RootLayout({
         <SmoothScrollProvider>
           <AuthProvider>
             <Navbar />
-            <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 [&:has([data-trace-open])]:max-w-7xl [&:has([data-landing-root])]:max-w-none [&:has([data-landing-root])]:px-0 [&:has([data-landing-root])]:py-0">
+            <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 [&:has([data-trace-open])]:max-w-7xl [&:has([data-landing-root])]:max-w-none [&:has([data-landing-root])]:px-0 [&:has([data-landing-root])]:py-0">
               {children}
             </main>
           </AuthProvider>
