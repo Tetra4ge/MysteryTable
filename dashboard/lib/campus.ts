@@ -86,6 +86,22 @@ export const CAMPUS_HUBS: CampusHub[] = [
     lng: 77.2111,
     collegesHint: "SRCC, St. Stephen's, Hansraj, Hindu",
   },
+  {
+    campusId: "hyd-gachibowli",
+    name: "Gachibowli / Madhapur",
+    city: "Hyderabad",
+    lat: 17.4456,
+    lng: 78.3497,
+    collegesHint: "IIIT-H, UoH, ISB, CBIT",
+  },
+  {
+    campusId: "hyd-jubileehills",
+    name: "Jubilee / Banjara Hills",
+    city: "Hyderabad",
+    lat: 17.423,
+    lng: 78.426,
+    collegesHint: "St. Francis, Little Flower, Nizam, Villa Marie",
+  },
 ];
 
 const ALLOWLISTED_DOMAINS = new Set([
@@ -102,6 +118,12 @@ const ALLOWLISTED_DOMAINS = new Set([
   "kongu.edu",
   "velalarengg.ac.in",
   "nandhaengg.org",
+  "iiit.ac.in",
+  "uohyd.ac.in",
+  "isb.edu",
+  "cbit.ac.in",
+  "sfc.ac.in",
+  "bits-hyderabad.ac.in",
 ]);
 
 const ACADEMIC_SUFFIX_RE = /(\.edu|\.ac\.in|\.edu\.in)$/i;

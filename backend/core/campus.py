@@ -79,6 +79,22 @@ CAMPUS_HUBS: dict[str, CampusHub] = {
         lng=77.2111,
         colleges_hint="SRCC, St. Stephen's, Hansraj, Hindu",
     ),
+    "hyd-gachibowli": CampusHub(
+        campus_id="hyd-gachibowli",
+        name="Gachibowli / Madhapur",
+        city="Hyderabad",
+        lat=17.4456,
+        lng=78.3497,
+        colleges_hint="IIIT-H, UoH, ISB, CBIT",
+    ),
+    "hyd-jubileehills": CampusHub(
+        campus_id="hyd-jubileehills",
+        name="Jubilee / Banjara Hills",
+        city="Hyderabad",
+        lat=17.4230,
+        lng=78.4260,
+        colleges_hint="St. Francis, Little Flower, Nizam, Villa Marie",
+    ),
 }
 
 
