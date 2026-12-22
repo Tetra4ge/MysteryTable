@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, ArrowRight, Check, ChevronDown, X } from "lucide-react";
-import { HowItWorksMotion } from "@/components/landing/HowItWorksMotion";
+import { MorphingJourneyShowcase } from "@/components/landing/MorphingJourneyShowcase";
 import { MealMonolithShowcase } from "@/components/landing/MealMonolithShowcase";
 import { MysteryCityShowcase } from "@/components/landing/MysteryCityShowcase";
 import { SystemHealthCard } from "@/components/ui/SystemHealthCard";
@@ -214,25 +214,19 @@ export function EditorialLanding() {
       ====================================================================== */}
       <section
         id="how-it-works"
-        className="border-t border-white/[0.08] mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28"
+        className="mx-auto max-w-6xl border-t border-white/[0.08] px-4 py-20 sm:px-6 sm:py-24"
       >
-        <div className="mb-12 flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end">
-          <div>
-            <p className="text-[11px] font-medium tracking-[0.22em] text-[#8F8B84] uppercase">
-              02 · How It Works
-            </p>
-            <h2 className="font-display mt-3 text-4xl leading-tight font-normal tracking-[-0.025em] text-[#F3F1EC] sm:text-5xl">
-              Four quick steps from{" "}
-              <span className="text-[#E86A28] italic">invite</span> to café table.
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#8F8B84]">
-            Tap any step below to see what happens inside your group — from sharing a
-            code to walking into your reserved table.
+        <div className="mb-8 border-b border-white/[0.08] pb-6">
+          <p className="text-[11px] font-medium tracking-[0.22em] text-[#8F8B84] uppercase">
+            02 · How It Works
           </p>
+          <h2 className="font-display mt-3 text-4xl leading-tight font-normal tracking-[-0.025em] text-[#F3F1EC] sm:text-5xl">
+            Four moves to your{" "}
+            <span className="text-[#E86A28] italic">table.</span>
+          </h2>
         </div>
 
-        <HowItWorksMotion />
+        <MorphingJourneyShowcase />
       </section>
 
       {/* =====================================================================
