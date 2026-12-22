@@ -73,9 +73,9 @@ const CAFE_COLOR_REVEALED = new THREE.Color("#E86A28");
 const CAFE_COLOR_SEALED = new THREE.Color("#363642");
 const CAFE_BASE_REVEALED = new THREE.Color("#3A2B24");
 const CAFE_BASE_SEALED = new THREE.Color("#2B2B35");
-const DEFAULT_CAMERA_POS = new THREE.Vector3(6.9, 5.2, 7.6);
-const DEFAULT_TARGET = new THREE.Vector3(0.0, 0.42, 0.0);
-const REVEALED_TARGET = new THREE.Vector3(0.45, 0.58, -0.18);
+const DEFAULT_CAMERA_POS = new THREE.Vector3(8.7, 6.5, 9.7);
+const DEFAULT_TARGET = new THREE.Vector3(0.0, -0.22, 0.0);
+const REVEALED_TARGET = new THREE.Vector3(0.28, 0.14, -0.08);
 
 function createQrCanvasTexture(): THREE.CanvasTexture {
   const size = 256;
@@ -927,9 +927,10 @@ export function MysteryCityScene({
     <Canvas
       shadows
       dpr={[1, 2]}
-      camera={{ position: [6.9, 5.2, 7.6], fov: 34, near: 0.1, far: 60 }}
-      gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
+      camera={{ position: [8.7, 6.5, 9.7], fov: 34, near: 0.1, far: 60 }}
+      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       onCreated={({ gl }) => {
+        gl.setClearColor(0x000000, 0);
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.15;
         gl.domElement.addEventListener("webglcontextlost", (e) => {
@@ -939,8 +940,6 @@ export function MysteryCityScene({
       }}
       className="h-full w-full touch-pan-y"
     >
-      <color attach="background" args={["#0A0A0C"]} />
-      <fog attach="fog" args={["#0A0A0C", 15, 32]} />
 
       {/* Crisp studio architectural lighting */}
       <hemisphereLight args={["#E8E4DC", "#191922", 0.92]} />
@@ -976,9 +975,9 @@ export function MysteryCityScene({
 
       <ContactShadows
         position={[0, -0.58, 0]}
-        opacity={0.58}
-        scale={16}
-        blur={2.4}
+        opacity={0.46}
+        scale={14}
+        blur={2.8}
         far={5}
         color="#000000"
       />

@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown, ArrowRight, Check, ChevronDown, X } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, X } from "lucide-react";
 import { MorphingJourneyShowcase } from "@/components/landing/MorphingJourneyShowcase";
+import type { MonolithTier } from "@/components/landing/MealMonolithScene";
 import { MealMonolithShowcase } from "@/components/landing/MealMonolithShowcase";
 import { MysteryCityShowcase } from "@/components/landing/MysteryCityShowcase";
 import { SystemHealthCard } from "@/components/ui/SystemHealthCard";
@@ -29,7 +30,7 @@ const TASTING_TIERS: TastingTier[] = [
     name: "Chill Byte",
     price: 199,
     menuValue: 410,
-    tagline: "Afternoon break between classes — light bites and craft cold coffee.",
+    tagline: "Afternoon break — light bites and cold coffee.",
     vegCourse: "Warm Mushroom Crostini or Peri-Peri Paneer Bowl",
     nonVegCourse: "Grilled Chicken Sliders with Garlic Herb Sauce",
     pairing: "House Cold Brew, Iced Matcha, or Peach Fizz",
@@ -41,7 +42,7 @@ const TASTING_TIERS: TastingTier[] = [
     price: 299,
     menuValue: 580,
     note: "Most Popular",
-    tagline: "Our signature shared meal curated for squads of three to six.",
+    tagline: "Signature shared meal for squads of three to six.",
     vegCourse: "Wood-Fired Sourdough Flatbread & Truffle Parm Fries",
     nonVegCourse: "Smoky Chipotle Chicken Platter & Herb Potato Wedges",
     pairing: "Espresso Shake, Belgian Dark Mocha, or Mango Cooler",
@@ -52,7 +53,7 @@ const TASTING_TIERS: TastingTier[] = [
     name: "Rooftop Social",
     price: 399,
     menuValue: 760,
-    tagline: "Unhurried two-course hangout ending with shared dessert.",
+    tagline: "Two-course hangout ending with shared dessert.",
     vegCourse: "Burrata & Roasted Tomato Pasta with Garlic Focaccia",
     nonVegCourse: "Slow-Roasted Peri Chicken with Herbed Butter Rice",
     pairing: "Craft Mocktail Flight & Shared Burnt Cheesecake",
@@ -118,14 +119,6 @@ export function EditorialLanding() {
             >
               Create or Join Squad
             </Link>
-
-            <a
-              href="#interactive-city"
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-medium tracking-[0.18em] text-[#8F8B84] uppercase transition hover:text-[#F3F1EC]"
-            >
-              <span>Explore in 3D</span>
-              <ArrowDown className="h-3.5 w-3.5" />
-            </a>
           </div>
 
           {/* Plain-English At-a-Glance Strip */}
@@ -163,7 +156,12 @@ export function EditorialLanding() {
           transition={{ duration: 0.75, delay: 0.08, ease: EASE_OUT }}
           className="lg:col-span-5"
         >
-          <MealMonolithShowcase />
+          <MealMonolithShowcase
+            tier={activeTier.price as MonolithTier}
+            onTierChange={(next) =>
+              setSelectedTierId(String(next) as "199" | "299" | "399")
+            }
+          />
         </motion.div>
       </section>
 
@@ -199,10 +197,8 @@ export function EditorialLanding() {
               <span className="text-[#E86A28] italic">Watch it unlock.</span>
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#8F8B84]">
-            Orbit with your trackpad or mouse, then toggle{" "}
-            <strong className="text-[#F3F1EC]">Unlock at T-45</strong> to see the frosted
-            mystery zone lift, the café light up, and your QR pass rise from the roof.
+          <p className="max-w-sm text-sm leading-relaxed text-[#8F8B84] lg:shrink-0 lg:text-right lg:whitespace-nowrap">
+            Drag to orbit, then unlock to reveal the café and QR.
           </p>
         </div>
 
@@ -247,9 +243,8 @@ export function EditorialLanding() {
                 <span className="text-[#8F8B84] italic">Zero surprises on the bill.</span>
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#8F8B84]">
-              Every friend pays one flat rate up front. Both Veg and Non-Veg plates are
-              prepared for whoever picked them.
+            <p className="max-w-sm text-sm leading-relaxed text-[#8F8B84] lg:shrink-0 lg:text-right lg:whitespace-nowrap">
+              Veg and Non-Veg included. Zero bill surprises.
             </p>
           </div>
 
@@ -265,8 +260,8 @@ export function EditorialLanding() {
                     onClick={() => setSelectedTierId(tier.id)}
                     className={`group flex w-full cursor-pointer items-start justify-between gap-4 border-l-2 py-5 pr-3 pl-5 text-left transition-colors duration-200 ${
                       selected
-                        ? "border-l-[#E86A28] bg-[#101013]"
-                        : "border-l-transparent hover:bg-[#101013]/60"
+                        ? "border-l-[#E86A28]"
+                        : "border-l-transparent hover:border-l-white/[0.2]"
                     }`}
                   >
                     <div>
@@ -315,9 +310,9 @@ export function EditorialLanding() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.25, ease: EASE_OUT }}
-                  className="divide-y divide-white/[0.08] rounded-[4px] border border-white/[0.1] bg-[#101013]"
+                  className="divide-y divide-white/[0.08] border-y border-white/[0.08]"
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-4 px-7 py-6 sm:px-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-4 py-6 sm:px-2">
                     <div>
                       <span className="text-[10px] font-medium tracking-[0.2em] text-[#8F8B84] uppercase">
                         Tier {activeTier.numeral} · Per Person
@@ -337,7 +332,7 @@ export function EditorialLanding() {
                   </div>
 
                   <div className="grid divide-y divide-white/[0.08] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-                    <div className="p-6 sm:p-7">
+                    <div className="py-6 sm:px-2 sm:pr-6">
                       <span className="text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase">
                         If You Pick Veg
                       </span>
@@ -346,7 +341,7 @@ export function EditorialLanding() {
                       </p>
                     </div>
 
-                    <div className="p-6 sm:p-7">
+                    <div className="py-6 sm:px-2 sm:pl-6">
                       <span className="text-[10px] font-semibold tracking-[0.18em] text-[#E86A28] uppercase">
                         If You Pick Non-Veg
                       </span>
@@ -356,18 +351,18 @@ export function EditorialLanding() {
                     </div>
                   </div>
 
-                  <div className="px-7 py-5 sm:px-8">
+                  <div className="py-5 sm:px-2">
                     <span className="text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase">
                       Drink Included
                     </span>
                     <p className="mt-1.5 text-sm text-[#D6D2CA]">{activeTier.pairing}</p>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-4 bg-[#0C0C0F] px-7 py-4 text-xs text-[#8F8B84] sm:px-8">
+                  <div className="flex flex-wrap items-center justify-between gap-4 py-4 text-xs text-[#8F8B84] sm:px-2">
                     <span>GST &amp; café service already included — ₹0 left to pay.</span>
                     <Link
                       href="/lobby"
-                      className="inline-flex items-center gap-1.5 font-medium text-[#F3F1EC] transition hover:text-[#E86A28]"
+                      className="inline-flex items-center gap-1.5 border-b border-transparent pb-0.5 font-medium text-[#F3F1EC] transition hover:border-[#E86A28] hover:text-[#E86A28]"
                     >
                       <span>Start a Room</span>
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -401,20 +396,26 @@ export function EditorialLanding() {
               </p>
 
               {/* Interactive Squad Size Toggle */}
-              <div className="mt-7 space-y-2.5">
+              <div className="mt-7 space-y-3">
                 <span className="block text-[10px] font-semibold tracking-[0.18em] text-[#8F8B84] uppercase">
                   Try with your group size ({activeTier.name} · ₹{activeTier.price}/friend)
                 </span>
-                <div className="inline-flex rounded-[4px] border border-white/[0.12] bg-[#101013] p-1">
+                <div
+                  role="tablist"
+                  aria-label="Select group size"
+                  className="flex flex-wrap items-center gap-5 border-b border-white/[0.08]"
+                >
                   {([2, 4, 6, 8] as const).map((sz) => (
                     <button
                       key={sz}
                       type="button"
+                      role="tab"
+                      aria-selected={compareSize === sz}
                       onClick={() => setCompareSize(sz)}
-                      className={`cursor-pointer rounded-[3px] px-4 py-1.5 text-xs font-medium tabular-nums transition-colors ${
+                      className={`-mb-px cursor-pointer border-b-2 pb-2 text-xs font-medium tabular-nums transition-colors ${
                         compareSize === sz
-                          ? "bg-[#F3F1EC] text-[#0A0A0C]"
-                          : "text-[#8F8B84] hover:text-[#F3F1EC]"
+                          ? "border-[#E86A28] text-[#F3F1EC]"
+                          : "border-transparent text-[#6E6B65] hover:text-[#D6D2CA]"
                       }`}
                     >
                       {sz} Friends
@@ -424,28 +425,28 @@ export function EditorialLanding() {
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-              <div className="rounded-[4px] border border-white/[0.08] bg-[#101013] p-6">
+            <div className="grid gap-10 sm:grid-cols-2 lg:col-span-7">
+              <div className="border-t border-white/[0.12] pt-6">
                 <span className="text-[10px] font-semibold tracking-[0.18em] text-[#6E6B65] uppercase">
                   Normal Café Outing
                 </span>
-                <div className="mt-3 text-3xl font-medium text-[#8F8B84] line-through tabular-nums">
+                <div className="mt-3 text-4xl font-normal text-[#8F8B84] line-through tabular-nums">
                   ₹{normalGroupTotal.toLocaleString("en-IN")}
                 </div>
-                <p className="mt-1 text-xs text-[#6E6B65]">
+                <p className="mt-1.5 text-xs text-[#6E6B65]">
                   Total for {compareSize} friends + GST later
                 </p>
 
-                <ul className="mt-5 space-y-2.5 border-t border-white/[0.08] pt-4 text-xs text-[#8F8B84]">
-                  <li className="flex items-start gap-2">
+                <ul className="mt-6 space-y-3 border-t border-white/[0.08] pt-5 text-xs text-[#8F8B84]">
+                  <li className="flex items-start gap-2.5">
                     <X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6E6B65]" />
                     <span>30 mins spent arguing over where to go</span>
                   </li>
-                  <li className="flex items-start gap-2">
+                  <li className="flex items-start gap-2.5">
                     <X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6E6B65]" />
                     <span>Awkward calculator math splitting the bill</span>
                   </li>
-                  <li className="flex items-start gap-2">
+                  <li className="flex items-start gap-2.5">
                     <X className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6E6B65]" />
                     <span>One friend always stuck collecting UPI</span>
                   </li>
@@ -457,33 +458,33 @@ export function EditorialLanding() {
                 initial={{ opacity: 0.7, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25, ease: EASE_OUT }}
-                className="rounded-[4px] border border-[#E86A28]/60 bg-[#141110] p-6"
+                className="border-t-2 border-[#E86A28] pt-6"
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-[10px] font-semibold tracking-[0.18em] text-[#E86A28] uppercase">
                     With MysteryTable
                   </span>
-                  <span className="rounded-[3px] border border-white/[0.12] bg-[#0A0A0C] px-2.5 py-0.5 text-[10px] font-semibold text-[#F3F1EC] tabular-nums">
+                  <span className="font-mono text-[11px] font-medium text-[#E86A28] tabular-nums">
                     Save ₹{groupSavings.toLocaleString("en-IN")}
                   </span>
                 </div>
-                <div className="mt-3 text-3xl font-semibold text-[#F3F1EC] tabular-nums">
+                <div className="mt-3 text-4xl font-semibold text-[#F3F1EC] tabular-nums">
                   ₹{mysteryGroupTotal.toLocaleString("en-IN")}
                 </div>
-                <p className="mt-1 text-xs text-[#A8A49C] tabular-nums">
+                <p className="mt-1.5 text-xs text-[#A8A49C] tabular-nums">
                   ₹{activeTier.price} per friend · Paid upfront
                 </p>
 
-                <ul className="mt-5 space-y-2.5 border-t border-white/[0.1] pt-4 text-xs text-[#E6E3DC]">
-                  <li className="flex items-start gap-2">
+                <ul className="mt-6 space-y-3 border-t border-white/[0.08] pt-5 text-xs text-[#E6E3DC]">
+                  <li className="flex items-start gap-2.5">
                     <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E86A28]" />
                     <span>Café picked in seconds (1 free re-roll if unsure)</span>
                   </li>
-                  <li className="flex items-start gap-2">
+                  <li className="flex items-start gap-2.5">
                     <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E86A28]" />
                     <span>Veg &amp; Non-Veg plates ready before you sit</span>
                   </li>
-                  <li className="flex items-start gap-2">
+                  <li className="flex items-start gap-2.5">
                     <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E86A28]" />
                     <span>Walk in, scan 1 QR, and eat — ₹0 bill at exit</span>
                   </li>
@@ -548,7 +549,7 @@ export function EditorialLanding() {
               <button
                 type="button"
                 onClick={() => setShowDiagnostics((prev) => !prev)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-[4px] border border-white/[0.09] px-3 py-1 text-[11px] font-medium text-[#8F8B84] transition hover:border-white/[0.2] hover:text-[#F3F1EC]"
+                className="inline-flex cursor-pointer items-center gap-1.5 border-b border-transparent pb-0.5 text-[11px] font-medium text-[#8F8B84] transition hover:border-white/[0.25] hover:text-[#F3F1EC]"
               >
                 <span>System Diagnostics</span>
                 <ChevronDown

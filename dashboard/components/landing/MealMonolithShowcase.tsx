@@ -64,8 +64,24 @@ function StaticMonolithFallback({ tier }: { tier: MonolithTier }) {
   );
 }
 
-export function MealMonolithShowcase() {
-  const [tier, setTier] = useState<MonolithTier>(299);
+export interface MealMonolithShowcaseProps {
+  tier?: MonolithTier;
+  onTierChange?: (tier: MonolithTier) => void;
+}
+
+export function MealMonolithShowcase({
+  tier: controlledTier,
+  onTierChange,
+}: MealMonolithShowcaseProps) {
+  const [internalTier, setInternalTier] = useState<MonolithTier>(299);
+  const tier = controlledTier ?? internalTier;
+  const setTier = (next: MonolithTier) => {
+    if (onTierChange) {
+      onTierChange(next);
+    } else {
+      setInternalTier(next);
+    }
+  };
   const [exploded, setExploded] = useState(true);
   const [hoveredPart, setHoveredPart] = useState<MonolithPart>(null);
   const [webglLost, setWebglLost] = useState(false);
@@ -91,42 +107,51 @@ export function MealMonolithShowcase() {
         )}
 
         {hoveredPart && (
-          <div className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[4px] bg-[#141418]/92 px-3 py-1 text-[11px] font-medium text-[#F3F1EC] backdrop-blur-sm">
+          <div className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 whitespace-nowrap border-b border-[#E86A28] bg-[#0A0A0C]/75 px-3 py-1 text-[11px] font-medium tracking-wide text-[#F3F1EC] backdrop-blur-sm">
             {PART_LABELS[hoveredPart]}
           </div>
         )}
       </div>
 
-      {/* Borderless floating tier & explode controls */}
-      <div className="mt-1 flex flex-wrap items-center justify-between gap-3 px-2">
-        <div className="flex items-center gap-1.5">
-          {([199, 299, 399] as const).map((price) => (
-            <button
-              key={price}
-              type="button"
-              onClick={() => {
-                setTier(price);
-                setExploded(true);
-              }}
-              className={`cursor-pointer rounded-[3px] px-3 py-1 text-xs font-medium tabular-nums transition-colors ${
-                tier === price
-                  ? "bg-[#F3F1EC] text-[#0A0A0C]"
-                  : "text-[#8F8B84] hover:text-[#F3F1EC]"
-              }`}
-            >
-              ₹{price}
-            </button>
-          ))}
+      {/* Unified borderless hairline tier & explode controls */}
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] px-1 pt-3.5">
+        <div
+          role="tablist"
+          aria-label="Select fixed meal tier"
+          className="flex items-center gap-4"
+        >
+          {([199, 299, 399] as const).map((price) => {
+            const active = tier === price;
+            return (
+              <button
+                key={price}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  setTier(price);
+                  setExploded(true);
+                }}
+                className={`cursor-pointer border-b-2 pb-1 text-xs font-medium tabular-nums transition-colors ${
+                  active
+                    ? "border-[#E86A28] text-[#F3F1EC]"
+                    : "border-transparent text-[#6E6B65] hover:text-[#D6D2CA]"
+                }`}
+              >
+                ₹{price}
+              </button>
+            );
+          })}
         </div>
 
         <button
           type="button"
           data-testid="toggle-explode-btn"
           onClick={() => setExploded((prev) => !prev)}
-          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+          className={`inline-flex cursor-pointer items-center gap-1.5 border-b border-transparent pb-1 text-xs font-medium transition-colors ${
             exploded
-              ? "bg-white/[0.1] text-[#F3F1EC] hover:bg-white/[0.18]"
-              : "bg-[#E86A28] text-[#0A0A0C] hover:bg-[#f27a38]"
+              ? "text-[#D6D2CA] hover:border-white/[0.3] hover:text-[#F3F1EC]"
+              : "text-[#E86A28] hover:border-[#E86A28] hover:text-[#F3F1EC]"
           }`}
         >
           {exploded ? (
@@ -143,7 +168,7 @@ export function MealMonolithShowcase() {
         </button>
       </div>
 
-      <div className="mt-2 flex items-center justify-between px-2 text-[11px] text-[#6E6B65]">
+      <div className="mt-2.5 flex items-center justify-between px-1 text-[11px] text-[#6E6B65]">
         <span>
           <span className="text-[#D6D2CA]">{TIER_SUMMARY[tier].name}</span> ·{" "}
           {TIER_SUMMARY[tier].layers}

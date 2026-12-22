@@ -2,8 +2,10 @@
 
 import { Component, useEffect, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
+import { motion } from "framer-motion";
 import { Move3d } from "lucide-react";
 import type { JourneyStep } from "@/components/landing/MorphingJourneyScene";
+import { useInViewOnce } from "@/components/landing/useInViewOnce";
 
 const MorphingJourneyScene = dynamic(
   () =>
@@ -49,19 +51,21 @@ export function MorphingJourneyShowcase() {
   const [step, setStep] = useState<JourneyStep>(0);
   const [paused, setPaused] = useState(false);
   const [webglLost, setWebglLost] = useState(false);
+  const { ref: containerRef, hasEntered } = useInViewOnce<HTMLDivElement>();
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || !hasEntered) return;
     const id = setInterval(() => {
       setStep((prev) => ((prev + 1) % 4) as JourneyStep);
     }, 4200);
     return () => clearInterval(id);
-  }, [paused]);
+  }, [paused, hasEntered]);
 
   const current = STEP_META[step];
 
   return (
     <div
+      ref={containerRef}
       data-testid="morphing-journey-showcase"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -95,7 +99,7 @@ export function MorphingJourneyShowcase() {
         )}
       </div>
 
-      {/* Minimal 4-step tab bar + single short line */}
+      {/* Minimal 4-step tab bar + auto-advance hairline + single short line */}
       <div className="mx-auto mt-2 flex max-w-2xl flex-col items-center gap-4">
         <div
           role="tablist"
@@ -114,16 +118,36 @@ export function MorphingJourneyShowcase() {
                   setPaused(true);
                   setStep(item.id);
                 }}
-                className={`cursor-pointer border-b-2 px-3 py-1.5 text-xs font-medium tracking-wide transition-colors ${
+                className={`relative cursor-pointer px-3 py-1.5 text-xs font-medium tracking-wide transition-colors ${
                   active
-                    ? "border-[#E86A28] text-[#F3F1EC]"
-                    : "border-transparent text-[#6E6B65] hover:text-[#D6D2CA]"
+                    ? "text-[#F3F1EC]"
+                    : "text-[#6E6B65] hover:text-[#D6D2CA]"
                 }`}
               >
                 <span className="mr-1.5 font-mono text-[10px] text-[#E86A28]">
                   {item.num}
                 </span>
                 {item.label}
+                {active && (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] bg-white/[0.1]"
+                    />
+                    <motion.span
+                      aria-hidden="true"
+                      key={paused ? `paused-${step}` : `playing-${step}`}
+                      initial={{ scaleX: paused ? 1 : 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={
+                        paused
+                          ? { duration: 0.2 }
+                          : { duration: 4.2, ease: "linear" }
+                      }
+                      className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] origin-left bg-[#E86A28]"
+                    />
+                  </>
+                )}
               </button>
             );
           })}
@@ -132,7 +156,7 @@ export function MorphingJourneyShowcase() {
         <p className="text-center text-sm text-[#8F8B84]">
           {current.caption}
           <span className="ml-3 hidden text-xs text-[#5A5752] sm:inline">
-            · Drag to rotate
+            · Drag to rotate · Sample preview
           </span>
         </p>
       </div>
