@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, ArrowRight, Check, ChevronDown, X } from "lucide-react";
 import { HowItWorksMotion } from "@/components/landing/HowItWorksMotion";
-import { MysteryBoxShowcase } from "@/components/landing/MysteryBoxShowcase";
+import { MealMonolithShowcase } from "@/components/landing/MealMonolithShowcase";
 import { MysteryCityShowcase } from "@/components/landing/MysteryCityShowcase";
 import { SystemHealthCard } from "@/components/ui/SystemHealthCard";
 
@@ -163,7 +163,7 @@ export function EditorialLanding() {
           transition={{ duration: 0.75, delay: 0.08, ease: EASE_OUT }}
           className="lg:col-span-5"
         >
-          <MysteryBoxShowcase />
+          <MealMonolithShowcase />
         </motion.div>
       </section>
 
