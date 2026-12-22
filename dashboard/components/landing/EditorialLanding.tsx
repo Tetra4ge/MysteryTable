@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, ArrowRight, Check, ChevronDown, X } from "lucide-react";
 import { HowItWorksMotion } from "@/components/landing/HowItWorksMotion";
+import { MysteryCityShowcase } from "@/components/landing/MysteryCityShowcase";
 import { MysteryPassShowcase } from "@/components/landing/MysteryPassShowcase";
 import { SystemHealthCard } from "@/components/ui/SystemHealthCard";
 
@@ -119,10 +120,10 @@ export function EditorialLanding() {
             </Link>
 
             <a
-              href="#how-it-works"
+              href="#interactive-city"
               className="inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-medium tracking-[0.18em] text-[#8F8B84] uppercase transition hover:text-[#F3F1EC]"
             >
-              <span>See How It Works</span>
+              <span>Explore in 3D</span>
               <ArrowDown className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -182,16 +183,43 @@ export function EditorialLanding() {
       </div>
 
       {/* =====================================================================
-          BAND 01: ANIMATED 4-STEP VISUAL WALKTHROUGH (PLAIN LANGUAGE)
+          BAND 01: INTERACTIVE 3D ARCHITECTURAL CITY SLICE
+      ====================================================================== */}
+      <section
+        id="interactive-city"
+        className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24"
+      >
+        <div className="mb-10 flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end">
+          <div>
+            <p className="text-[11px] font-medium tracking-[0.22em] text-[#8F8B84] uppercase">
+              01 · Interactive 3D Map Reveal
+            </p>
+            <h2 className="font-display mt-3 text-4xl leading-tight font-normal tracking-[-0.025em] text-[#F3F1EC] sm:text-5xl">
+              Drag the neighborhood.{" "}
+              <span className="text-[#E86A28] italic">Watch it unlock.</span>
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-[#8F8B84]">
+            Orbit with your trackpad or mouse, then toggle{" "}
+            <strong className="text-[#F3F1EC]">Unlock at T-45</strong> to see the frosted
+            mystery zone lift, the café light up, and your QR pass rise from the roof.
+          </p>
+        </div>
+
+        <MysteryCityShowcase />
+      </section>
+
+      {/* =====================================================================
+          BAND 02: ANIMATED 4-STEP VISUAL WALKTHROUGH (PLAIN LANGUAGE)
       ====================================================================== */}
       <section
         id="how-it-works"
-        className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28"
+        className="border-t border-white/[0.08] mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28"
       >
         <div className="mb-12 flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end">
           <div>
             <p className="text-[11px] font-medium tracking-[0.22em] text-[#8F8B84] uppercase">
-              01 · How It Works
+              02 · How It Works
             </p>
             <h2 className="font-display mt-3 text-4xl leading-tight font-normal tracking-[-0.025em] text-[#F3F1EC] sm:text-5xl">
               Four quick steps from{" "}
@@ -218,7 +246,7 @@ export function EditorialLanding() {
           <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 lg:flex-row lg:items-end">
             <div>
               <p className="text-[11px] font-medium tracking-[0.22em] text-[#8F8B84] uppercase">
-                02 · What&apos;s Included
+                03 · What&apos;s Included
               </p>
               <h2 className="font-display mt-3 text-4xl leading-tight font-normal tracking-[-0.025em] text-[#F3F1EC] sm:text-5xl">
                 Three fixed prices.{" "}
@@ -366,7 +394,7 @@ export function EditorialLanding() {
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
               <p className="text-[11px] font-medium tracking-[0.22em] text-[#8F8B84] uppercase">
-                03 · Why It&apos;s Half the Price
+                04 · Why It&apos;s Half the Price
               </p>
               <h2 className="font-display mt-3 text-4xl leading-tight font-normal tracking-[-0.025em] text-[#F3F1EC] sm:text-5xl">
                 Quiet afternoon seats,{" "}
