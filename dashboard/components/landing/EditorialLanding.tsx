@@ -3,12 +3,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check, ChevronDown, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import { MorphingJourneyShowcase } from "@/components/landing/MorphingJourneyShowcase";
 import type { MonolithTier } from "@/components/landing/MealMonolithScene";
 import { MealMonolithShowcase } from "@/components/landing/MealMonolithShowcase";
 import { MysteryCityShowcase } from "@/components/landing/MysteryCityShowcase";
-import { SystemHealthCard } from "@/components/ui/SystemHealthCard";
 
 interface TastingTier {
   id: "199" | "299" | "399";
@@ -65,7 +64,6 @@ const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export function EditorialLanding() {
   const [selectedTierId, setSelectedTierId] = useState<"199" | "299" | "399">("299");
   const [compareSize, setCompareSize] = useState<2 | 4 | 6 | 8>(4);
-  const [showDiagnostics, setShowDiagnostics] = useState(false);
 
   const activeTier =
     TASTING_TIERS.find((tier) => tier.id === selectedTierId) ?? TASTING_TIERS[1];
@@ -546,34 +544,17 @@ export function EditorialLanding() {
               <Link href="/lobby" className="transition hover:text-[#F3F1EC]">
                 Squad Lobby
               </Link>
-              <button
-                type="button"
-                onClick={() => setShowDiagnostics((prev) => !prev)}
-                className="inline-flex cursor-pointer items-center gap-1.5 border-b border-transparent pb-0.5 text-[11px] font-medium text-[#8F8B84] transition hover:border-white/[0.25] hover:text-[#F3F1EC]"
+              <a
+                href="https://github.com/Tetra4ge"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 border-b border-transparent pb-0.5 text-[#8F8B84] transition hover:border-[#E86A28] hover:text-[#F3F1EC]"
               >
-                <span>System Diagnostics</span>
-                <ChevronDown
-                  className={`h-3 w-3 transition-transform duration-200 ${
-                    showDiagnostics ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
+                <span>GitHub · Tetra4ge</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </a>
             </div>
           </div>
-
-          <AnimatePresence>
-            {showDiagnostics && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.25, ease: EASE_OUT }}
-                className="mx-auto max-w-6xl overflow-hidden pt-5"
-              >
-                <SystemHealthCard />
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
       </footer>
     </div>
